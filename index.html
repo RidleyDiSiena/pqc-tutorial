@@ -423,6 +423,7 @@ body.phone-land .view-panel{left:auto;width:min(460px,70vw);max-height:calc(100d
 @media (max-width:640px){.tabs.tutorial{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs.reference{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Crypto 4 Kids: big type, round corners, the theme's warm colours */
 body[data-sec="kids"]{--sec:var(--tangerine);--sec-2:var(--pink)}
+body.astro .deck-btn[data-sec="tls"]{--c:var(--sec-gl2) !important} body.astro[data-sec="tls"]{--sec:var(--sec-gl2);--sec-2:var(--sec-tut)}
 body.astro .deck-btn[data-sec="kids"]{--c:var(--tangerine) !important} body.astro[data-sec="kids"]{--sec:var(--tangerine);--sec-2:var(--pink)}
 .tabs.kids{grid-template-columns:repeat(8,minmax(0,1fr))} .tabs.kids .tab-btn{padding:9px 10px 8px;border-radius:16px 16px 6px 6px} .tabs.kids .tab-btn .fun{font-size:14px}
 @media (max-width:900px){.tabs.kids{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -542,6 +543,45 @@ ol.steps.up+.verdict,.verdict+ol.steps.up{margin-top:10px} .ledger .sub .up{colo
 .table3 .thing h4{margin:0 0 6px;font-family:"Righteous",sans-serif;font-weight:400;font-size:17px;color:var(--c)}
 .table3 .thing .tls{font:11px/1.3 "Share Tech Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .table3 .thing p{margin:0;font-size:14px;color:var(--ink)}
+/* The Eight Squares: the chessboard of the handshake, and the rabbit-hole drill-down */
+.chess{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:2px solid var(--line);border-radius:12px;overflow:hidden;width:100%}
+.sqr{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px;font:10px/1.1 "Share Tech Mono",monospace;color:var(--faint);transition:background .3s,color .3s,box-shadow .3s;min-width:0}
+.sqr.light{background:color-mix(in srgb,var(--panel-2) 85%,var(--violet))} .sqr.dark{background:var(--black)}
+.sqr .rank{align-self:flex-start;padding-left:3px} .sqr .lbl{text-transform:uppercase;letter-spacing:.06em;text-align:center;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sqr .piece{font-size:clamp(16px,3.2vw,28px);line-height:1;color:var(--rabbit);text-shadow:0 0 6px var(--sec)}
+.sqr.kx{box-shadow:inset 0 -4px 0 var(--cyan)} .sqr.sealed::after{content:"🔒";position:absolute;top:3px;right:4px;font-size:9px;opacity:.55}
+.sqr.done{color:var(--ink)} .sqr.now{color:var(--ink);box-shadow:inset 0 0 0 2px var(--sec),inset 0 -4px 0 var(--cyan)} .sqr.now:not(.kx){box-shadow:inset 0 0 0 2px var(--sec)}
+.sqr.skip{opacity:.25} .sqr.crown .piece{color:var(--tangerine);text-shadow:0 0 8px var(--tangerine)}
+.chesskey{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:6px 0 0;font:11px "Share Tech Mono",monospace;color:var(--muted);letter-spacing:.06em}
+.chesskey .k{display:inline-block;width:16px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px;background:var(--black)} .chesskey .k.kx{box-shadow:inset 0 -3px 0 var(--cyan)} .chesskey .k.sealed{background:var(--panel-2);outline:1px solid var(--line)}
+details.hole{margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--black)}
+details.hole>summary{cursor:pointer;padding:5px 10px;font:11px "Share Tech Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sec)}
+details.hole>summary::marker{color:var(--sec)}
+details.hole .hole-note{margin:4px 10px 6px;font-size:13px;color:var(--muted)}
+table.fields{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+table.fields td{padding:4px 8px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);vertical-align:top;overflow-wrap:anywhere}
+table.fields td.k{width:30%;font-family:"Share Tech Mono",monospace;color:var(--cyan)} table.fields td.v{width:36%;font-family:"Share Tech Mono",monospace;color:var(--lime)} table.fields td.v .sz{color:var(--cyan)} table.fields td.note{color:var(--muted)}
+@media (max-width:560px){table.fields td{display:block;width:auto!important;border-top:0;padding:2px 8px} table.fields tr{display:block;border-top:1px solid var(--line);padding:3px 0}}
+details.dump{margin:4px 8px 8px} details.dump>summary{cursor:pointer;font:11px "Share Tech Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+details.dump pre{margin:6px 0 0;max-height:260px;overflow:auto;font:11px/1.45 "Share Tech Mono",monospace;color:var(--lime);white-space:pre}
+/* Looking-Glass House: three games side by side */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;border-top:2px dashed var(--line);padding-top:16px}
+@media (max-width:900px){.tri{grid-template-columns:1fr}}
+.game{border:2px solid var(--c);border-radius:18px;padding:10px 12px 12px;background:var(--black);min-width:0}
+.game h4{margin:0 0 8px;font:400 19px "Righteous",sans-serif;color:var(--c)} .game h4 small{display:block;font:11px "Share Tech Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.game .chess .sqr{font-size:8px} .game .chess .sqr .piece{font-size:clamp(12px,1.8vw,20px)}
+.game dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0 0;font:12px "Share Tech Mono",monospace} .game dt{color:var(--muted)} .game dd{margin:0;color:var(--ink);overflow-wrap:anywhere} .game dd b{color:var(--c);font-weight:400}
+.game .jab{margin-top:10px;padding:8px 10px;border-radius:12px;font-size:13.5px;border:1.5px dashed var(--line);color:var(--ink)} .game .jab b{font-family:"Righteous",sans-serif;font-weight:400}
+.game .jab.opened{border-color:var(--hotred);background:color-mix(in srgb,var(--hotred) 14%,transparent)} .game .jab.opened b{color:var(--hotred)} .game .jab.shut{border-color:var(--lime)} .game .jab.shut b{color:var(--lime)}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px} table.cmp th{font:11px "Share Tech Mono",monospace;letter-spacing:.1em;text-transform:uppercase;text-align:right;padding:4px 6px} table.cmp th:first-child{text-align:left;color:var(--muted)}
+table.cmp td{padding:5px 6px;border-top:1px solid var(--line);color:var(--muted)} table.cmp td.n{text-align:right;font-family:"Share Tech Mono",monospace;color:var(--ink)}
+table.cmp tr.diff td{color:var(--cyan)} table.cmp tr.diff td.n{color:var(--cyan);font-weight:700} table.cmp tr.total td{border-top:2px solid var(--sec);color:var(--sec)}
+.cmpbox{margin-top:0} .cmpnote{font-size:12.5px!important;color:var(--faint)!important;margin-top:8px!important}
+/* Queen Alice: the three dreams */
+table.cmp td small{display:block;font:11px "Share Tech Mono",monospace;letter-spacing:.06em;color:var(--faint)} table.cmp td.n.opened{color:var(--hotred);font-weight:700} table.cmp td.n.shut{color:var(--lime)}
+/* TLS 1.3 KE: the section's tab row and its colours */
+.tabs.tls{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-sec="tls"]{--sec:var(--violet);--sec-2:var(--purple)}
 </style>
 <style id="astro-style">
 /* PQC Wonderland, the space skin (the lite edition's second skin; Ridley, 2026-10-02; themed 2026-10-24): the same page without the
@@ -852,7 +892,7 @@ body.docked .lbody.spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} bod
 .db-theme{display:none} body.astro .db-theme{display:inline-flex}
 /* one page, two sections: the deck switches between them in place */
 .deck-btn.site-only{display:none!important} body[data-site] .deck-btn.site-only{display:grid!important} body[data-site]:is(.dockrow,.rail) .deck-btn.site-only{display:block!important}
-body[data-site]:not(.dockrow):not(.rail) .deck{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-site]:not(.dockrow):not(.rail) .deck{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:900px){body[data-site]:not(.dockrow):not(.rail) .deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style id="console-style">
@@ -875,14 +915,17 @@ body.astro[data-theme="console"]{color-scheme:dark;
 html:has(body.astro[data-theme="console"]){background:#01030a}
 /* section families: the classroom cyan, the reference indigo, the kids purple (PQC-Card's group colours) */
 body.astro[data-theme="console"][data-sec="classroom"]{--k-m1:#0f7fc4;--k-m2:#08548f;--k-s1:#2a9ee0;--k-s1b:#1b86cc;--k-s2:#38aceb;--k-s2b:#2794d8;--k-s3:#2392d6;--k-s3b:#1679bd;--k-hov:#5cc4f7;--k-on:#9ee6ff;--k-ondark:#021624}
+body.astro[data-theme="console"][data-sec="tls"]{--k-m1:#0f8f88;--k-m2:#0a615c;--k-s1:#21aaa2;--k-s1b:#159490;--k-s2:#2fb8b0;--k-s2b:#1fa29b;--k-s3:#1c9f98;--k-s3b:#128680;--k-hov:#5fe0d6;--k-on:#a6fff5;--k-ondark:#022220}
 body.astro[data-theme="console"][data-sec="reference"]{--k-m1:#3a3aa6;--k-m2:#2a2f8c;--k-s1:#5a5ad0;--k-s1b:#4848bc;--k-s2:#6666da;--k-s2b:#5252c6;--k-s3:#5050c8;--k-s3b:#4040b0;--k-hov:#8f86ff;--k-on:#c4c0ff;--k-ondark:#0a0830}
 body.astro[data-theme="console"][data-sec="kids"]{--k-m1:#c443d8;--k-m2:#7b2cbf;--k-s1:#d264e0;--k-s1b:#b84fd2;--k-s2:#dc74e6;--k-s2b:#c45cd8;--k-s3:#c858dc;--k-s3b:#a845c8;--k-hov:#ee8ff2;--k-on:#ffc2f4;--k-ondark:#22042a}
 body.astro[data-theme="console"] .deck-btn[data-sec="tutorial"]{--c:#78b4ff !important;--g1:#1f47bf;--g2:#122d88}
 body.astro[data-theme="console"] .deck-btn[data-sec="classroom"]{--c:#5cc4f7 !important;--g1:#0f7fc4;--g2:#08548f}
+body.astro[data-theme="console"] .deck-btn[data-sec="tls"]{--c:#5fe0d6 !important;--g1:#0f8f88;--g2:#0a615c}
 body.astro[data-theme="console"] .deck-btn[data-sec="reference"]{--c:#8f86ff !important;--g1:#3a3aa6;--g2:#2a2f8c}
 body.astro[data-theme="console"] .deck-btn[data-sec="kids"]{--c:#ee8ff2 !important;--g1:#c443d8;--g2:#7b2cbf}
 body.astro[data-theme="console"][data-sec="kids"]{--sec:#ee8ff2;--sec-2:#c4c0ff}
 body.astro[data-theme="console"][data-sec="reference"]{--sec:#a9a3ff;--sec-2:#8ccfff}
+body.astro[data-theme="console"][data-sec="tls"]{--sec:#7fe9df;--sec-2:#8ccfff}
 
 /* type: Antonio capitals for the chrome and the titles, mono for the small labels */
 body.astro[data-theme="console"] :is(h1,h2,h3,.tab>h2,.lesson>summary,.deck-btn .t,.tab-btn .fun,.tab-btn .std,.rwmodes button,.caption,.step .n,.verdict,.card .t,.runner .n,.game h4,.table3 .thing h4,.ledger h3,.sizes h3,.actor .name,.vp-head,.vp-opt .n,.more-btn .t){font-family:var(--f-disp);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
@@ -891,6 +934,7 @@ body.astro[data-theme="console"] :is(code,pre,.mono,.turtle pre,.formula,.board 
 body.astro[data-theme="console"] .tab>h2{color:#78b4ff;text-shadow:0 0 18px var(--k-glow);font-size:clamp(26px,2.6vw,34px);line-height:1.05}
 body.astro[data-theme="console"][data-sec="classroom"] .tab>h2,body.astro[data-theme="console"][data-sec="classroom"] .lesson>summary{color:#7fd4ff}
 body.astro[data-theme="console"][data-sec="reference"] .tab>h2{color:#a9a3ff;text-shadow:0 0 18px rgba(130,120,255,.4)}
+body.astro[data-theme="console"][data-sec="tls"] .tab>h2{color:#7fe9df;text-shadow:0 0 18px rgba(80,220,210,.35)}
 body.astro[data-theme="console"][data-sec="kids"] .tab>h2{color:#f2a6f5;text-shadow:0 0 18px rgba(230,120,240,.4)}
 /* the bar over each title: a pill, a gap and a line, in the section's family */
 body.astro[data-theme="console"] .tab>h2::before{content:"";display:block;height:14px;margin:0 0 12px;border-radius:7px 3px 3px 7px;
@@ -962,11 +1006,13 @@ body.astro[data-theme="console"].rail .menus{display:flex;flex-direction:column;
 body.astro[data-theme="console"].rail .deck{display:contents}
 body.astro[data-theme="console"].rail .menus::before{order:0} body.astro[data-theme="console"].rail .menus::after{order:99}
 body.astro[data-theme="console"].rail .deck-btn[data-sec="tutorial"]{order:2} body.astro[data-theme="console"].rail .deck-btn[data-sec="classroom"]{order:4}
-body.astro[data-theme="console"].rail .deck-btn[data-sec="reference"]{order:6} body.astro[data-theme="console"].rail .deck-btn[data-sec="kids"]{order:8}
+body.astro[data-theme="console"].rail .deck-btn[data-sec="tls"]{order:6}
+body.astro[data-theme="console"].rail .deck-btn[data-sec="reference"]{order:8} body.astro[data-theme="console"].rail .deck-btn[data-sec="kids"]{order:10}
 body.astro[data-theme="console"].rail .secframe{order:3;margin:0 0 4px}
 body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="classroom"][aria-selected="true"]) .secframe{order:5}
-body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="reference"][aria-selected="true"]) .secframe{order:7}
-body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="kids"][aria-selected="true"]) .secframe{order:9}
+body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="tls"][aria-selected="true"]) .secframe{order:7}
+body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="reference"][aria-selected="true"]) .secframe{order:9}
+body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="kids"][aria-selected="true"]) .secframe{order:11}
 /* ---- the other views: the deck and the tabs as backlit pills ---- */
 body.astro[data-theme="console"]:not(.rail) .deck-btn{border:0;border-radius:22px 0 0 22px;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);color:#eef5ff;box-shadow:inset 0 0 12px rgba(110,170,255,.3)}
 body.astro[data-theme="console"]:not(.rail) .deck-btn .s{color:#cfe3ff;font-family:var(--f-mono)}
@@ -1008,6 +1054,7 @@ body.astro[data-theme="console"] .dockbar{border-top-color:var(--k-deep2)}
 <nav class="deck" role="tablist" aria-label="Sections">
   <button class="deck-btn" role="tab" data-sec="tutorial" aria-selected="true" style="--c:var(--cyan)"><span class="t">PQC Algorithm Tutorial</span><span class="s">FIPS 203–207 · X-Wing</span></button>
   <button class="deck-btn" role="tab" data-sec="classroom" aria-selected="false" style="--c:var(--green)"><span class="t">PQC Classroom</span><span class="s">thirteen lessons &amp; the exam</span></button>
+  <button class="deck-btn" role="tab" data-sec="tls" aria-selected="false" style="--c:var(--violet)"><span class="t">TLS 1.3 KE</span><span class="s">key exchange · classical, hybrid, pure</span></button>
   <button class="deck-btn" role="tab" data-sec="reference" aria-selected="false" style="--c:var(--violet)"><span class="t">Reference</span><span class="s">glossary &amp; the standards</span></button>
   <button class="deck-btn" role="tab" data-sec="kids" aria-selected="false" style="--c:var(--tangerine)"><span class="t">Crypto 4 Kids</span><span class="s">secret codes &amp; games</span></button>
 </nav>
@@ -1044,6 +1091,14 @@ body.astro[data-theme="console"] .dockbar{border-top-color:var(--k-deep2)}
       <button class="tab-btn" role="tab" data-lesson="rw-l12"><span class="std">Lesson 12</span><span class="fun">HQC</span></button>
       <button class="tab-btn" role="tab" data-lesson="rw-l13"><span class="std">Lesson 13</span><span class="fun">Q-day</span></button>
       <button class="tab-btn exam" role="tab" data-lesson="rw-lx"><span class="std">Final</span><span class="fun">The exam</span></button>
+    </nav>
+  </div>
+  <div class="sec" id="sec-tls" hidden>
+    <div class="sec-blurb"><span class="fun">Through the Looking-Glass</span><p>TLS 1.3 key exchange, held up to the glass: real handshakes built in your browser, with the classical, the hybrid (RFC 10024) and the pure ML-KEM groups, so the differences show. Then down the rabbit hole, one message and one byte at a time.</p></div>
+    <nav class="tabs tls" role="tablist" aria-label="TLS 1.3 key exchange">
+      <button class="tab-btn" role="tab" data-tab="squares" aria-selected="false" aria-controls="tab-squares"><span class="std">TLS 1.3 · Hybrid · RFC 10024</span><span class="fun">The Eight Squares</span></button>
+      <button class="tab-btn" role="tab" data-tab="queenalice" aria-selected="false" aria-controls="tab-queenalice"><span class="std">TLS 1.3 · PQC · ML-KEM draft</span><span class="fun">Queen Alice</span></button>
+      <button class="tab-btn" role="tab" data-tab="glasshouse" aria-selected="false" aria-controls="tab-glasshouse"><span class="std">classical ⇄ hybrid ⇄ pure</span><span class="fun">Looking-Glass House</span></button>
     </nav>
   </div>
   <div class="sec" id="sec-reference" hidden>
@@ -2146,6 +2201,232 @@ Lattices, hashes, codes: no Shor.  Best known quantum sieving 2^0.257d against c
 </section>
 
 <!-- ============================ THE REFERENCE SHELF ============================ -->
+<!-- ============================ THE EIGHT SQUARES (TLS 1.3, hybrid: X25519MLKEM768) ============================ -->
+<section class="tab tls" id="tab-squares" role="tabpanel" hidden>
+  <h2>The Eight Squares <span class="draft">RFC 10024 · PQ/T hybrid key agreement · three groups</span></h2>
+  <p class="lede">“It's a great huge game of chess that's being played, all over the world.” A TLS 1.3 handshake is Alice's walk across the looking-glass board: a pawn at the ClientHello, a queen with the traffic keys on the eighth square. Tonight she plays the hybrid game of RFC 10024 (“Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3”, August 2026, Standards Track; it was draft-ietf-tls-ecdhe-mlkem). Every key exchange happens twice, once with a classical curve (X25519, P-256 or P-384) and once with ML-KEM (768 or 1024), and both secrets go into the key schedule together. Pick the hybrid group, the cipher suite and the Queen's warrant: fourteen kinds of warrant, every one TLS 1.3 uses in the wild. The Cheshire Cat records every byte on the wire. Press Step. Each move is explained in a line or two; set Depth to “down the rabbit hole” (or open any step) for every field, and “every byte” for the bytes themselves.</p>
+  <div class="controls">
+    <label for="sq-sig">The Queen's warrant
+      <select id="sq-sig"><optgroup label="classical"><option value="ecdsa_secp256r1_sha256" selected>ECDSA P-256</option><option value="ecdsa_secp384r1_sha384">ECDSA P-384</option><option value="ecdsa_secp521r1_sha512">ECDSA P-521</option><option value="rsa2048">RSA-2048 (rsaEncryption key, signs with PSS)</option><option value="rsa3072">RSA-3072 (rsaEncryption key, signs with PSS)</option><option value="rsa4096">RSA-4096 (rsaEncryption key, signs with PSS)</option><option value="rsapss2048">RSA-PSS-2048 (id-RSASSA-PSS key)</option><option value="rsapss3072">RSA-PSS-3072 (id-RSASSA-PSS key)</option><option value="rsapss4096">RSA-PSS-4096 (id-RSASSA-PSS key)</option><option value="ed25519">Ed25519</option><option value="ed448">Ed448</option></optgroup><optgroup label="post-quantum"><option value="mldsa44">ML-DSA-44</option><option value="mldsa65">ML-DSA-65</option><option value="mldsa87">ML-DSA-87</option></optgroup></select>
+    </label>
+    <label for="sq-group">The hybrid group
+      <select id="sq-group"><option value="X25519MLKEM768" selected>X25519MLKEM768 (0x11EC)</option><option value="SecP256r1MLKEM768">SecP256r1MLKEM768 (0x11EB)</option><option value="SecP384r1MLKEM1024">SecP384r1MLKEM1024 (0x11ED)</option></select>
+    </label>
+    <label for="sq-suite">Cipher suite
+      <select id="sq-suite"><option value="TLS_AES_128_GCM_SHA256" selected>TLS_AES_128_GCM_SHA256 (0x1301)</option><option value="TLS_AES_256_GCM_SHA384">TLS_AES_256_GCM_SHA384 (0x1302)</option><option value="TLS_CHACHA20_POLY1305_SHA256">TLS_CHACHA20_POLY1305_SHA256 (0x1303)</option></select>
+    </label>
+    <label class="toggle" for="sq-mutual"><input type="checkbox" id="sq-mutual"> Mutual: the Queen asks for Alice's warrant too</label>
+    <label class="toggle" for="sq-jabber"><input type="checkbox" id="sq-jabber" checked> Wake the Jabberwock at the end</label>
+    <label for="sq-depth">Depth
+      <select id="sq-depth"><option value="simple" selected>simple</option><option value="hole">down the rabbit hole</option><option value="bytes">every byte</option></select>
+    </label>
+    <span class="spacer"></span>
+    <span class="btns"><button class="act" id="sq-step">Step</button><button class="act primary" id="sq-play">Play</button><button class="act reset" id="sq-reset">Reset</button></span>
+  </div>
+  <div class="stage">
+    <section class="scene" aria-label="The scene">
+      <div class="actors four">
+        <div class="actor" id="sq-a-alice" style="--who:var(--alice)">
+          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 30c0-14 28-14 28 0v14H18z" fill="var(--alice)"/><circle cx="32" cy="32" r="11" fill="var(--rabbit)"/><circle cx="28" cy="31" r="1.8" fill="var(--ground)"/><circle cx="36" cy="31" r="1.8" fill="var(--ground)"/><path d="M28 37q4 3 8 0" stroke="var(--ground)" stroke-width="1.5" fill="none"/><rect x="26" y="14" width="12" height="4" rx="2" fill="var(--magenta)"/><path d="M20 46h24l4 12H16z" fill="var(--alice)"/></svg>
+          <div class="name">Alice</div><div class="role">Client · the White Pawn</div><div class="holds" id="sq-h-alice">—</div>
+        </div>
+        <div class="actor" id="sq-a-cat" style="--who:var(--cheshire)">
+          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30 10 12l14 10h16l14-10-4 18z" fill="var(--cheshire)" opacity=".35"/><ellipse cx="32" cy="36" rx="20" ry="14" fill="var(--cheshire)" opacity=".35"/><path d="M16 40q16 14 32 0" stroke="var(--cheshire)" stroke-width="3" fill="none"/><path d="M20 40v4M26 43v5M32 44v6M38 43v5M44 40v4" stroke="var(--cheshire)" stroke-width="2"/><circle cx="24" cy="32" r="2.5" fill="var(--cheshire)"/><circle cx="40" cy="32" r="2.5" fill="var(--cheshire)"/></svg>
+          <div class="name">The Cheshire Cat</div><div class="role">On the wire · records everything</div><div class="holds" id="sq-h-cat">—</div>
+        </div>
+        <div class="actor" id="sq-a-queen" style="--who:var(--queen)">
+          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 26l8 10 12-16 12 16 8-10v22H12z" fill="var(--queen)"/><rect x="12" y="46" width="40" height="8" rx="2" fill="var(--queen)"/><circle cx="12" cy="26" r="3" fill="var(--rabbit)"/><circle cx="32" cy="20" r="3" fill="var(--rabbit)"/><circle cx="52" cy="26" r="3" fill="var(--rabbit)"/></svg>
+          <div class="name">The Red Queen</div><div class="role">Server · queen.looking-glass.wonderland</div><div class="holds" id="sq-h-queen">—</div>
+        </div>
+        <div class="actor" id="sq-a-jabber" style="--who:var(--tangerine)">
+          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 50c-2-16 6-30 20-34 12-4 22 6 20 18-2 10-10 12-14 18l-4 6H12z" fill="var(--tangerine)"/><path d="M44 22l8-10M50 30l10-4" stroke="var(--tangerine)" stroke-width="3"/><circle cx="38" cy="26" r="3" fill="var(--lime)"/><path d="M22 44l4 6 4-6 4 6 4-6" stroke="var(--rabbit)" stroke-width="2" fill="none"/></svg>
+          <div class="name">The Jabberwock</div><div class="role">Asleep · will have a quantum computer</div><div class="holds" id="sq-h-jabber">—</div>
+        </div>
+        <div class="wire"><div class="courier" id="sq-courier"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 4l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span></span></div></div>
+      </div>
+      <div class="prop wide stack">
+        <div class="chess" id="sq-board" aria-label="The eight squares of the handshake"></div>
+        <p class="chesskey"><span class="k kx"></span>the key exchange: the only squares a hybrid changes <span class="k sealed"></span>sealed under the handshake keys</p>
+        <div class="caption" id="sq-caption">“It's a great huge game of chess.”<small>Press Play, or Step through one move at a time.</small></div>
+      </div>
+      <div class="cipherstrip" id="sq-fx" hidden aria-live="off"><div class="rows"></div><canvas aria-hidden="true"></canvas></div>
+      <div class="err" id="sq-err" hidden></div>
+    </section>
+    <section class="ledger" aria-label="The game, move by move">
+      <h3>The game, move by move</h3>
+      <p class="sub">Real TLS 1.3 bytes, built in your browser: ML-KEM, X25519, X448, the NIST curves, Ed25519, Ed448, ML-DSA and ChaCha20-Poly1305 from noble; HKDF, AES-GCM, ECDSA and RSA-PSS from WebCrypto; ffdhe with BigInt. <span class="up">Newest step on top.</span></p>
+      <div class="verdict" id="sq-verdict" hidden></div>
+      <ol class="steps up" id="sq-steps"></ol>
+    </section>
+  </div>
+  <section class="sizes">
+    <h3>What the second half costs</h3>
+    <p>Only the two hellos grow. Everything after them (the certificate, its signature, the Finished messages, the application data) is the same size whichever key exchange was chosen, because none of it carries the key exchange. In bytes:</p>
+    <div class="bars" id="sq-bars"></div>
+  </section>
+  <p class="foot">Construction: RFC 8446 with the three cipher suites TLS 1.3 uses in the wild, TLS_AES_128_GCM_SHA256 (0x1301), TLS_AES_256_GCM_SHA384 (0x1302: SHA-384 runs the transcript, HKDF and every Finished, and the keys are 32 bytes) and TLS_CHACHA20_POLY1305_SHA256 (0x1303); the client lists all three with the chosen one first and the server takes the first it supports, as OpenSSL does. The hybrid groups are RFC 10024's three, built on RFC 9954's framework (“Hybrid Key Exchange in TLS 1.3”): X25519MLKEM768 (0x11EC, the one marked Recommended) puts ML-KEM first (the client's key_share is ek ‖ X25519, 1184 + 32 B; the server's ct ‖ X25519, 1088 + 32 B; the shared secret ss<sub>ML-KEM</sub> ‖ ss<sub>X25519</sub>, 32 + 32 B), the reverse of its name; SecP256r1MLKEM768 (0x11EB) and SecP384r1MLKEM1024 (0x11ED) put the curve first (an uncompressed point of 65 or 97 B, then ek or ct; the x coordinate of 32 or 48 B, then ss<sub>ML-KEM</sub>). Warrants, one for every signature scheme TLS 1.3 uses: ecdsa_secp256r1_sha256 (0x0403), ecdsa_secp384r1_sha384 (0x0503), ecdsa_secp521r1_sha512 (0x0603), rsa_pss_rsae_sha256 (0x0804: an rsaEncryption key of 2048, 3072 or 4096 bits, a sha256WithRSAEncryption certificate, RSASSA-PSS with a 32-byte salt in CertificateVerify; the Python twin also signs 0x0805/0x0806 when asked), rsa_pss_pss_sha256 (0x0809: an id-RSASSA-PSS key whose SPKI parameters name SHA-256, MGF1 and a 32-byte salt per RFC 4055, in a PSS-signed certificate), ed25519 (0x0807) and ed448 (0x0808, RFC 8410 keys), and mldsa44/65/87 (0x0904/0x0905/0x0906, draft-ietf-tls-mldsa: pure ML-DSA with an empty context). Alice pins the Queen's self-signed certificate; a real browser would build a chain to a root it trusts, and that changes nothing below. The server sends one record per handshake message so that each square is its own record; OpenSSL, for one, coalesces them.</p>
+</section>
+
+<!-- ============================ LOOKING-GLASS HOUSE (the same game three times: classical, hybrid, pure ML-KEM) ============================ -->
+<section class="tab tls" id="tab-glasshouse" role="tabpanel" hidden>
+  <h2>Looking-Glass House <span class="draft">classical · hybrid (RFC 10024) · pure (draft-ietf-tls-mlkem): every TLS 1.3 group in the wild</span></h2>
+  <p class="lede">“Now, if you'll only attend, Kitty, and not talk so much, I'll tell you all my ideas about Looking-glass House.” Alice holds the board up to the glass and plays the same game three times at once: the same Red Queen, the same warrant, the same “Tea for two”. Only the key exchange differs: a classical group alone (X25519, X448, a NIST curve, or a finite-field group), both halves (one of RFC 10024's three hybrids), or ML-KEM alone (512, 768 or 1024, draft-ietf-tls-mlkem). The Cheshire Cat records all three games, and then the Jabberwock wakes with his quantum computer. Only IANA-registered groups play here.</p>
+  <div class="controls">
+    <label for="gh-warrant">The Queen's warrant, for all three
+      <select id="gh-warrant"><optgroup label="classical"><option value="ecdsa_secp256r1_sha256" selected>ECDSA P-256</option><option value="ecdsa_secp384r1_sha384">ECDSA P-384</option><option value="ecdsa_secp521r1_sha512">ECDSA P-521</option><option value="rsa2048">RSA-2048 (rsaEncryption key, signs with PSS)</option><option value="rsa3072">RSA-3072 (rsaEncryption key, signs with PSS)</option><option value="rsa4096">RSA-4096 (rsaEncryption key, signs with PSS)</option><option value="rsapss2048">RSA-PSS-2048 (id-RSASSA-PSS key)</option><option value="rsapss3072">RSA-PSS-3072 (id-RSASSA-PSS key)</option><option value="rsapss4096">RSA-PSS-4096 (id-RSASSA-PSS key)</option><option value="ed25519">Ed25519</option><option value="ed448">Ed448</option></optgroup><optgroup label="post-quantum"><option value="mldsa44">ML-DSA-44</option><option value="mldsa65">ML-DSA-65</option><option value="mldsa87">ML-DSA-87</option></optgroup></select>
+    </label>
+    <label for="gh-classical">Classical
+      <select id="gh-classical"><option value="x25519" selected>x25519 (0x001D)</option><option value="x448">x448 (0x001E)</option><option value="secp256r1">secp256r1 (0x0017)</option><option value="secp384r1">secp384r1 (0x0018)</option><option value="secp521r1">secp521r1 (0x0019)</option><optgroup label="finite field, also in OpenSSL"><option value="ffdhe2048">ffdhe2048 (0x0100)</option><option value="ffdhe3072">ffdhe3072 (0x0101)</option><option value="ffdhe4096">ffdhe4096 (0x0102)</option></optgroup></select>
+    </label>
+    <label for="gh-hybrid">Hybrid
+      <select id="gh-hybrid"><option value="X25519MLKEM768" selected>X25519MLKEM768 (0x11EC)</option><option value="SecP256r1MLKEM768">SecP256r1MLKEM768 (0x11EB)</option><option value="SecP384r1MLKEM1024">SecP384r1MLKEM1024 (0x11ED)</option></select>
+    </label>
+    <label for="gh-pure">Pure KEM
+      <select id="gh-pure"><option value="MLKEM512">MLKEM512 (0x0200)</option><option value="MLKEM768" selected>MLKEM768 (0x0201)</option><option value="MLKEM1024">MLKEM1024 (0x0202)</option></select>
+    </label>
+    <label for="gh-suite">Cipher suite
+      <select id="gh-suite"><option value="TLS_AES_128_GCM_SHA256" selected>TLS_AES_128_GCM_SHA256 (0x1301)</option><option value="TLS_AES_256_GCM_SHA384">TLS_AES_256_GCM_SHA384 (0x1302)</option><option value="TLS_CHACHA20_POLY1305_SHA256">TLS_CHACHA20_POLY1305_SHA256 (0x1303)</option></select>
+    </label>
+    <label for="gh-depth">Depth
+      <select id="gh-depth"><option value="simple" selected>simple</option><option value="hole">down the rabbit hole</option><option value="bytes">every byte</option></select>
+    </label>
+    <span class="spacer"></span>
+    <span class="btns"><button class="act" id="gh-step">Step</button><button class="act primary" id="gh-play">Play</button><button class="act reset" id="gh-reset">Reset</button></span>
+  </div>
+  <section class="scene" aria-label="Three games">
+    <div class="actors four">
+      <div class="actor" id="gh-a-alice" style="--who:var(--alice)">
+        <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 30c0-14 28-14 28 0v14H18z" fill="var(--alice)"/><circle cx="32" cy="32" r="11" fill="var(--rabbit)"/><circle cx="28" cy="31" r="1.8" fill="var(--ground)"/><circle cx="36" cy="31" r="1.8" fill="var(--ground)"/><path d="M28 37q4 3 8 0" stroke="var(--ground)" stroke-width="1.5" fill="none"/><rect x="26" y="14" width="12" height="4" rx="2" fill="var(--magenta)"/><path d="M20 46h24l4 12H16z" fill="var(--alice)"/></svg>
+        <div class="name">Alice</div><div class="role">Client · three boards</div><div class="holds" id="gh-h-alice">—</div>
+      </div>
+      <div class="actor" id="gh-a-cat" style="--who:var(--cheshire)">
+        <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30 10 12l14 10h16l14-10-4 18z" fill="var(--cheshire)" opacity=".35"/><ellipse cx="32" cy="36" rx="20" ry="14" fill="var(--cheshire)" opacity=".35"/><path d="M16 40q16 14 32 0" stroke="var(--cheshire)" stroke-width="3" fill="none"/><path d="M20 40v4M26 43v5M32 44v6M38 43v5M44 40v4" stroke="var(--cheshire)" stroke-width="2"/><circle cx="24" cy="32" r="2.5" fill="var(--cheshire)"/><circle cx="40" cy="32" r="2.5" fill="var(--cheshire)"/></svg>
+        <div class="name">The Cheshire Cat</div><div class="role">Records all three</div><div class="holds" id="gh-h-cat">—</div>
+      </div>
+      <div class="actor" id="gh-a-queen" style="--who:var(--queen)">
+        <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 26l8 10 12-16 12 16 8-10v22H12z" fill="var(--queen)"/><rect x="12" y="46" width="40" height="8" rx="2" fill="var(--queen)"/><circle cx="12" cy="26" r="3" fill="var(--rabbit)"/><circle cx="32" cy="20" r="3" fill="var(--rabbit)"/><circle cx="52" cy="26" r="3" fill="var(--rabbit)"/></svg>
+        <div class="name">The Red Queen</div><div class="role">Server · one warrant</div><div class="holds" id="gh-h-queen">—</div>
+      </div>
+      <div class="actor" id="gh-a-jabber" style="--who:var(--tangerine)">
+        <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 50c-2-16 6-30 20-34 12-4 22 6 20 18-2 10-10 12-14 18l-4 6H12z" fill="var(--tangerine)"/><path d="M44 22l8-10M50 30l10-4" stroke="var(--tangerine)" stroke-width="3"/><circle cx="38" cy="26" r="3" fill="var(--lime)"/><path d="M22 44l4 6 4-6 4 6 4-6" stroke="var(--rabbit)" stroke-width="2" fill="none"/></svg>
+        <div class="name">The Jabberwock</div><div class="role">Asleep · has Shor, not a lattice oracle</div><div class="holds" id="gh-h-jabber">—</div>
+      </div>
+      <div class="wire"><div class="courier" id="gh-courier"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 4l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span></span></div></div>
+    </div>
+    <div class="tri" id="gh-tri"></div>
+    <div class="caption" id="gh-caption">“Let's pretend the glass has got all soft like gauze, so that we can get through.”<small>Press Play, or Step: each step moves all three games one phase on.</small></div>
+    <div class="err" id="gh-err" hidden></div>
+  </section>
+  <div class="stage">
+    <section class="sizes cmpbox" aria-label="Square by square">
+      <h3>Square by square, in bytes</h3>
+      <p>Each record as it went over the wire in the three games. The highlighted rows are the ones that differ.</p>
+      <table class="cmp" id="gh-compare"></table>
+      <p class="cmpnote" id="gh-cmpnote"></p>
+    </section>
+    <section class="ledger" aria-label="What happened">
+      <h3>What happened, three times</h3>
+      <p class="sub">Three real TLS 1.3 handshakes in your browser, with the same code as the Eight Squares. <span class="up">Newest step on top.</span></p>
+      <div class="verdict" id="gh-verdict" hidden></div>
+      <ol class="steps up" id="gh-steps"></ol>
+    </section>
+  </div>
+  <h3 class="case">Three things on the tea table</h3>
+  <p class="lede">What the Jabberwock found in each recording is the whole lesson. Three things were on the table:</p>
+  <div class="table3">
+    <div class="thing" style="--c:var(--tangerine)"><div class="tls">Certificate + CertificateVerify</div><h4>The Queen's warrant</h4><p>The same warrant in all three games, and it decided nothing in the Jabberwock's column. It proves who was at the door that evening. Forge it later (ECDSA and RSA both fall to Shor) and you can pretend to be the Queen later; you still cannot open this evening's tea. Its key never enters the key schedule.</p></div>
+    <div class="thing" style="--c:var(--blue)"><div class="tls">cipher suite · AES-GCM or ChaCha20-Poly1305</div><h4>The locked teapot</h4><p>Identical in all three, and never the weak point. Grover at most halves a symmetric key's strength, and AES-128 is NIST's own yardstick for post-quantum category 1; AES-256 and ChaCha20 are the other two suites TLS 1.3 uses. A strong lock is only as private as the key it was handed.</p></div>
+    <div class="thing" style="--c:var(--green)"><div class="tls">key_share · the key schedule's input</div><h4>The whisper under the table</h4><p>The only square that differed, and the only one that mattered. In X25519 alone the Jabberwock hears it. Through ML-KEM, alone or in the hybrid, it stays a whisper.</p></div>
+  </div>
+  <h3 class="case">Two crowns or one: the honest case for each</h3>
+  <p class="lede">The game above shows one direction only: the quantum computer breaks the curve and ML-KEM holds. The argument has to be told both ways, and the pure game has an argument of its own.</p>
+  <div class="table3 two">
+    <div class="thing" style="--c:var(--cyan)"><div class="tls">hybrid · RFC 10024 · deployed today</div><h4>Why keep the curve</h4><ul>
+      <li><b>The other direction.</b> If ML-KEM falls to ordinary mathematics, the curve holds the session until a quantum computer exists. That happened to two finalists of the same NIST competition in 2022: SIKE fell to a classical attack that ran on one core in about an hour, and Rainbow to one that ran over a weekend. Lattices have some twenty-five years of cryptanalysis and ML-KEM survived three rounds; “no break is known” is still not “no break is possible”.</li>
+      <li><b>Young code.</b> ML-KEM implementations are a few years old. A bug in one component (KyberSlash, 2024: a timing leak in a division, found in several ML-KEM implementations) leaks that component's secret; with a sound curve beside it the session still holds. The hybrid hedges the implementation as well as the mathematics.</li>
+      <li><b>Only while the combiner is sound.</b> The hedge holds if the way the two secrets are joined is itself right: here the concatenation ss<sub>ML-KEM</sub> ‖ ss<sub>curve</sub> into HKDF-Extract, with both shares under the transcript hash that CertificateVerify and Finished sign. RFC 9954 is the argument that this is enough. A hybrid built with a flawed combiner, or reusing one key across both halves, hedges nothing.</li>
+      <li><b>What it costs.</b> 32 bytes each way for X25519 and one scalar multiplication, a few hundred microseconds; two code paths to audit instead of one. What it does not buy: nothing here survives Shor and a lattice break together.</li>
+      <li><b>Where it stands.</b> X25519MLKEM768 is the group Chrome, Firefox, Cloudflare and OpenSSL 3.5 turn on by default, and the one RFC 10024 marks Recommended.</li></ul></div>
+    <div class="thing" style="--c:var(--pink)"><div class="tls">pure · draft-ietf-tls-mlkem · Informational</div><h4>Why one crown may be enough</h4><ul>
+      <li><b>Simplicity.</b> One primitive, one key pair, one code path to review, test and validate. A FIPS 140 module validates ML-KEM; a concatenation of a validated half and an unvalidated half raises the question of what the module boundary certifies, which is a real cost for anyone who must ship validated cryptography.</li>
+      <li><b>Policy.</b> NSA's CNSA 2.0 lists ML-KEM-1024 alone for national security systems; its FAQ says NSA has confidence in the algorithm on its own, does not require a hybrid, and accepts one where a protocol or product needs it. Some buyers will be told to use pure ML-KEM.</li>
+      <li><b>Bytes and time.</b> The pure game saves 32, 65 or 97 bytes in each hello and 32 in the secret, small beside the 1184 + 1088 of ML-KEM-768 itself. ML-KEM is faster than X25519 on most CPUs, so the curve is the slower half and the pure game drops it.</li>
+      <li><b>The bet, stated plainly.</b> Pure ML-KEM is the best protected against the quantum computer everyone expects and the least protected against the mathematical surprise nobody expects. It wagers that the lattice dream stays a dream; the hybrid wagers 32 bytes that it might not.</li>
+      <li><b>Where it stands.</b> The draft is Informational, and the IANA registry marks MLKEM512/768/1024 Recommended = N: the IETF has made no statement about their suitability. The page cites the draft as the reference for the groups, not as a recommendation.</li></ul></div>
+  </div>
+  <p class="foot">Three calls of one engine (<code>tlsPlay</code>), which uses the same message builders, key schedule and record layer as the Eight Squares. Pick one group of each kind: classical (x25519 and x448, RFC 7748; secp256r1, secp384r1 and secp521r1 as uncompressed points; ffdhe2048/3072/4096, RFC 7919, with the shared secret left-padded to the prime, played here with BigInt and also in OpenSSL), hybrid (the three of RFC 10024) and pure (MLKEM512/768/1024, draft-ietf-tls-mlkem), plus the cipher suite. A classical or pure client lists only its group in supported_groups; a hybrid client lists the hybrid and then its classical half. The Jabberwock's quantum computer is simulated: he is handed the classical shared secret, which is what Shor's algorithm would compute from the two public values on the wire, whichever curve or field they live in. Nothing is known that computes ss<sub>ML-KEM</sub> from ek and ct, so he guesses zeros.</p>
+</section>
+
+<!-- ============================ QUEEN ALICE (TLS 1.3, pure ML-KEM: MLKEM768) ============================ -->
+<section class="tab tls" id="tab-queenalice" role="tabpanel" hidden>
+  <h2>Queen Alice <span class="draft">draft-ietf-tls-mlkem · MLKEM512 · MLKEM768 · MLKEM1024 · FIPS 203 §7</span></h2>
+  <p class="lede">“‘Queen Alice!’ … and there was a golden crown on her head.” The eighth square, and the end of the book. Tonight Alice plays the pure game: one ML-KEM key (512, 768 or 1024), one ciphertext back, a 32-byte secret, and no classical half to fall back on. Nobody else's crown is on her head, and nobody else's is under it either. Before she is crowned the two Queens examine her key (FIPS 203's input checks), the Cheshire Cat may put a paw on the ciphertext (implicit rejection, caught a square late), and at the end the Jabberwock dreams three dreams over the recording. Press Step; set Depth for the fields and the bytes.</p>
+  <p class="cite">Connolly, D., "ML-KEM Post-Quantum Key Agreement for TLS 1.3," Work in Progress, Internet-Draft, draft-ietf-tls-mlkem-09, July 2026.</p>
+  <div class="controls">
+    <label for="qa-sig">The Queen's warrant
+      <select id="qa-sig"><optgroup label="classical"><option value="ecdsa_secp256r1_sha256" selected>ECDSA P-256</option><option value="ecdsa_secp384r1_sha384">ECDSA P-384</option><option value="ecdsa_secp521r1_sha512">ECDSA P-521</option><option value="rsa2048">RSA-2048 (rsaEncryption key, signs with PSS)</option><option value="rsa3072">RSA-3072 (rsaEncryption key, signs with PSS)</option><option value="rsa4096">RSA-4096 (rsaEncryption key, signs with PSS)</option><option value="rsapss2048">RSA-PSS-2048 (id-RSASSA-PSS key)</option><option value="rsapss3072">RSA-PSS-3072 (id-RSASSA-PSS key)</option><option value="rsapss4096">RSA-PSS-4096 (id-RSASSA-PSS key)</option><option value="ed25519">Ed25519</option><option value="ed448">Ed448</option></optgroup><optgroup label="post-quantum"><option value="mldsa44">ML-DSA-44</option><option value="mldsa65">ML-DSA-65</option><option value="mldsa87">ML-DSA-87</option></optgroup></select>
+    </label>
+    <label for="qa-group">The pure group
+      <select id="qa-group"><option value="MLKEM512">MLKEM512 (0x0200)</option><option value="MLKEM768" selected>MLKEM768 (0x0201)</option><option value="MLKEM1024">MLKEM1024 (0x0202)</option></select>
+    </label>
+    <label for="qa-suite">Cipher suite
+      <select id="qa-suite"><option value="TLS_AES_128_GCM_SHA256" selected>TLS_AES_128_GCM_SHA256 (0x1301)</option><option value="TLS_AES_256_GCM_SHA384">TLS_AES_256_GCM_SHA384 (0x1302)</option><option value="TLS_CHACHA20_POLY1305_SHA256">TLS_CHACHA20_POLY1305_SHA256 (0x1303)</option></select>
+    </label>
+    <label for="qa-exam">The Queens' examination
+      <select id="qa-exam"><option value="none" selected>Alice passes: a well-formed ek, an honest wire</option><option value="ek-modulus">a coefficient of Alice's ek written as q</option><option value="ct-flip">the Cat flips one bit of the ciphertext</option></select>
+    </label>
+    <label class="toggle" for="qa-jabber"><input type="checkbox" id="qa-jabber" checked> Wake the Jabberwock at the end: three dreams</label>
+    <label for="qa-depth">Depth
+      <select id="qa-depth"><option value="simple" selected>simple</option><option value="hole">down the rabbit hole</option><option value="bytes">every byte</option></select>
+    </label>
+    <span class="spacer"></span>
+    <span class="btns"><button class="act" id="qa-step">Step</button><button class="act primary" id="qa-play">Play</button><button class="act reset" id="qa-reset">Reset</button></span>
+  </div>
+  <div class="stage">
+    <section class="scene" aria-label="The scene">
+      <div class="actors four">
+        <div class="actor" id="qa-a-alice" style="--who:var(--alice)">
+          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 30c0-14 28-14 28 0v14H18z" fill="var(--alice)"/><circle cx="32" cy="32" r="11" fill="var(--rabbit)"/><circle cx="28" cy="31" r="1.8" fill="var(--ground)"/><circle cx="36" cy="31" r="1.8" fill="var(--ground)"/><path d="M28 37q4 3 8 0" stroke="var(--ground)" stroke-width="1.5" fill="none"/><path d="M22 18l4-8 6 6 6-6 4 8z" fill="var(--tangerine)"/><path d="M20 46h24l4 12H16z" fill="var(--alice)"/></svg>
+          <div class="name">Alice</div><div class="role">Client · one key, one crown</div><div class="holds" id="qa-h-alice">—</div>
+        </div>
+        <div class="actor" id="qa-a-cat" style="--who:var(--cheshire)">
+          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30 10 12l14 10h16l14-10-4 18z" fill="var(--cheshire)" opacity=".35"/><ellipse cx="32" cy="36" rx="20" ry="14" fill="var(--cheshire)" opacity=".35"/><path d="M16 40q16 14 32 0" stroke="var(--cheshire)" stroke-width="3" fill="none"/><path d="M20 40v4M26 43v5M32 44v6M38 43v5M44 40v4" stroke="var(--cheshire)" stroke-width="2"/><circle cx="24" cy="32" r="2.5" fill="var(--cheshire)"/><circle cx="40" cy="32" r="2.5" fill="var(--cheshire)"/></svg>
+          <div class="name">The Cheshire Cat</div><div class="role">On the wire · records, and may touch</div><div class="holds" id="qa-h-cat">—</div>
+        </div>
+        <div class="actor" id="qa-a-queen" style="--who:var(--queen)">
+          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 26l8 10 12-16 12 16 8-10v22H12z" fill="var(--queen)"/><rect x="12" y="46" width="40" height="8" rx="2" fill="var(--queen)"/><circle cx="12" cy="26" r="3" fill="var(--rabbit)"/><circle cx="32" cy="20" r="3" fill="var(--rabbit)"/><circle cx="52" cy="26" r="3" fill="var(--rabbit)"/></svg>
+          <div class="name">The Red Queen</div><div class="role">Server · examines, then encapsulates</div><div class="holds" id="qa-h-queen">—</div>
+        </div>
+        <div class="actor" id="qa-a-jabber" style="--who:var(--tangerine)">
+          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 50c-2-16 6-30 20-34 12-4 22 6 20 18-2 10-10 12-14 18l-4 6H12z" fill="var(--tangerine)"/><path d="M44 22l8-10M50 30l10-4" stroke="var(--tangerine)" stroke-width="3"/><circle cx="38" cy="26" r="3" fill="var(--lime)"/><path d="M22 44l4 6 4-6 4 6 4-6" stroke="var(--rabbit)" stroke-width="2" fill="none"/></svg>
+          <div class="name">The Jabberwock</div><div class="role">Asleep · dreams three dreams</div><div class="holds" id="qa-h-jabber">—</div>
+        </div>
+        <div class="wire"><div class="courier" id="qa-courier"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 4l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span></span></div></div>
+      </div>
+      <div class="prop wide stack">
+        <div class="chess" id="qa-board" aria-label="The eight squares of the pure handshake"></div>
+        <p class="chesskey"><span class="k kx"></span>the key exchange: ML-KEM alone, the only crown <span class="k sealed"></span>sealed under the handshake keys</p>
+        <div class="caption" id="qa-caption">“It's my own invention.”<small>Press Play, or Step through one move at a time.</small></div>
+      </div>
+      <div class="cipherstrip" id="qa-fx" hidden aria-live="off"><div class="rows"></div><canvas aria-hidden="true"></canvas></div>
+      <div class="err" id="qa-err" hidden></div>
+    </section>
+    <section class="ledger" aria-label="The game, move by move">
+      <h3>The game, move by move</h3>
+      <p class="sub">Real TLS 1.3 bytes with a pure group (MLKEM512, MLKEM768 or MLKEM1024), built in your browser with the same builders as the Eight Squares. The Queens' examination and the Cat's paw are FIPS 203 §7.2 and §7.3, run for real. <span class="up">Newest step on top.</span></p>
+      <div class="verdict" id="qa-verdict" hidden></div>
+      <ol class="steps up" id="qa-steps"></ol>
+    </section>
+  </div>
+  <section class="sizes" aria-label="The Jabberwock's three dreams">
+    <h3>The Jabberwock's three dreams</h3>
+    <p>When he wakes, the Cat hands him three recordings made with the same warrant: the classical and hybrid games (played silently here) and the pure game above. He is handed what each dream would give him (ss<sub>X25519</sub> for Shor, ss<sub>ML-KEM</sub> for a lattice surprise) and tries the records for real. OPENED means the Certificate and the tea came out.</p>
+    <table class="cmp" id="qa-dreams"></table>
+    <p class="cmpnote">No lattice surprise is known: nothing, quantum or classical, computes ss<sub>ML-KEM</sub> from ek and ct today. The dreams are the argument for hybrids; the pure game is the bet that the lattice dream stays a dream.</p>
+  </section>
+  <p class="foot">Construction: RFC 8446 with any of the three cipher suites and a pure group of draft-ietf-tls-mlkem: MLKEM512 (0x0200; ek 800 B, ct 768 B), MLKEM768 (0x0201; 1184, 1088) or MLKEM1024 (0x0202; 1568, 1568). The client's key_share is the encapsulation key, the server's is the ciphertext, and the shared secret is the 32-byte ML-KEM secret alone; the client's supported_groups lists the one group and nothing else, so a server without ML-KEM has no group to retry with. The examination is FIPS 203 §7.2 (the encapsulation key check: the set's length, and ByteEncode₁₂(ByteDecode₁₂(ek)) = ek, i.e. every coefficient below q = 3329) and §7.3 (the ciphertext check: the set's length, and Decaps with implicit rejection: K̄ = J(z ‖ c) = SHAKE256(z ‖ c, 32) when re-encryption does not match); a failed check is an illegal_parameter alert in TLS, and a silently rejected ciphertext surfaces as the first sealed record failing its tag. Warrants and signatures as on the Eight Squares. The Jabberwock's dreams are simulated by handing him the secrets each dream would yield; the classical (x25519) and hybrid (X25519MLKEM768) recordings are played with <code>tlsPlay</code>, the same warrant and the same suite. The groups are draft-ietf-tls-mlkem's (Connolly; the page cites revision 09, July 2026; the draft is Informational and its groups are Recommended = N in the IANA registry).</p>
+</section>
+
 <section class="tab ref" id="tab-glossary" role="tabpanel" hidden>
   <h2>Glossary</h2>
   <p class="lede">Every term the Tutorial and the Classroom use, in plain words first. Search, pick a topic, or jump to a letter. Underlined terms inside a definition open their own entry; your browser’s Back button returns you.</p>
@@ -2257,16 +2538,20 @@ function makeDriver(prefix, buildScenes, onReset, inputs){
 // ---------- helpers the tutorial shares (the ECDH halves of DHKEM, the ML-KEM sizes the Pool of Tears compares against) ----------
 const COMP = { x25519: { kind: 'ecdh', pub: 32, reply: 32, ss: 32, priv: 32, name: 'X25519' }, x448: { kind: 'ecdh', pub: 56, reply: 56, ss: 56, priv: 56, name: 'X448' },
   secp256r1: { kind: 'ecdh', pub: 65, reply: 65, ss: 32, priv: 32, name: 'P-256', curve: p256 }, secp384r1: { kind: 'ecdh', pub: 97, reply: 97, ss: 48, priv: 48, name: 'P-384', curve: p384 }, secp521r1: { kind: 'ecdh', pub: 133, reply: 133, ss: 66, priv: 66, name: 'P-521', curve: p521 },
-  MLKEM512: { kind: 'kem', pub: 800, reply: 768, ss: 32, name: 'ML-KEM-512' }, MLKEM768: { kind: 'kem', pub: 1184, reply: 1088, ss: 32, name: 'ML-KEM-768' }, MLKEM1024: { kind: 'kem', pub: 1568, reply: 1568, ss: 32, name: 'ML-KEM-1024' } };
+  ffdhe2048: { kind: 'ffdhe', pub: 256, reply: 256, ss: 256, priv: 64, name: 'ffdhe2048' }, ffdhe3072: { kind: 'ffdhe', pub: 384, reply: 384, ss: 384, priv: 64, name: 'ffdhe3072' }, ffdhe4096: { kind: 'ffdhe', pub: 512, reply: 512, ss: 512, priv: 64, name: 'ffdhe4096' },
+  MLKEM512: { kind: 'kem', pub: 800, reply: 768, ss: 32, priv: 64, name: 'ML-KEM-512', kem: ml_kem512, k: 2, du: 10, dv: 4, dk: 1632 }, MLKEM768: { kind: 'kem', pub: 1184, reply: 1088, ss: 32, priv: 64, name: 'ML-KEM-768', kem: ml_kem768, k: 3, du: 10, dv: 4, dk: 2400 },
+  MLKEM1024: { kind: 'kem', pub: 1568, reply: 1568, ss: 32, priv: 64, name: 'ML-KEM-1024', kem: ml_kem1024, k: 4, du: 11, dv: 5, dk: 3168 } };
 const unhex = h => Uint8Array.from((h || '').match(/../g) || [], x => parseInt(x, 16));
 const bytesToBig = u8 => u8.reduce((a, b) => (a << 8n) | BigInt(b), 0n);
 const digest = async (hashName, u8) => new Uint8Array(await crypto.subtle.digest(hashName, u8));
 async function hmacWith(hashName, key, msg){ const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: hashName }, false, ['sign']); return new Uint8Array(await crypto.subtle.sign('HMAC', k, msg)); }
 function ecdhKeygen(name, priv){ const c = COMP[name];
   if (name === 'x25519' || name === 'x448'){ const C = name === 'x25519' ? x25519 : x448; priv = priv || crypto.getRandomValues(new Uint8Array(c.priv)); return { priv, pub: C.getPublicKey(priv) }; }
+  if (c.kind === 'ffdhe'){ priv = priv || crypto.getRandomValues(new Uint8Array(c.priv)); return { priv, pub: bigToBytes(modPow(2n, bytesToBig(priv), FFDHE[name]), c.pub) }; }
   priv = priv || c.curve.utils.randomSecretKey(); return { priv, pub: c.curve.getPublicKey(priv, false) }; }
-function ecdhShared(name, priv, peer){ const c = COMP[name]; if (peer.length !== c.reply) throw new Error(`${name} public value must be ${c.reply} B, got ${peer.length}`);
+function ecdhShared(name, priv, peer){ const c = COMP[name]; if (peer.length !== c.reply) throw new Error(`${name} public value must be ${c.reply} B, got ${peer.length}: illegal_parameter`);
   if (name === 'x25519') return x25519.getSharedSecret(priv, peer); if (name === 'x448') return x448.getSharedSecret(priv, peer);
+  if (c.kind === 'ffdhe'){ const p = FFDHE[name], y = bytesToBig(peer); if (y <= 1n || y >= p - 1n) throw new Error(`${name} public value out of range: illegal_parameter`); return bigToBytes(modPow(y, bytesToBig(priv), p), c.ss); }   // RFC 8446 §7.4.1: left-padded to the prime
   return c.curve.getSharedSecret(priv, peer, false).slice(1, 1 + c.ss); }   // the x coordinate of the uncompressed point
 // ---------- the Matrix: glyph rain over cleartext, settling into the ciphertext ----------
 // matrixFx(strip, fromText, toText, {color, settle, fromLabel, toLabel}) animates for ~1.2 s and resolves when the
@@ -4685,12 +4970,648 @@ function hqReset(){ hq.ledgerReset(); hq.spotlight(null); ['mouse', 'cat', 'alic
 const hqDriver = makeDriver('hq', hqScenes, hqReset, ['hq-param', 'hq-cat', 'hq-msg']);
 hqDriver.setOnError(e => hq.error('Something went wrong in the pool: ' + e.message));
 
+// ============================ THE EIGHT SQUARES: TLS 1.3 with X25519MLKEM768 ============================
+// RFC 8446 in JavaScript: the messages, the key schedule and the record layer, built in the browser.
+// HKDF is written out on WebCrypto HMAC so every Extract and Expand can be shown; AES-GCM, ECDSA and RSA-PSS are WebCrypto;
+// ML-KEM, the curves, EdDSA, ML-DSA and ChaCha20-Poly1305 are noble. Only registered TLS 1.3 groups are here.
+// the wire helpers (TLS presentation language): big-endian integers and a reader for length-prefixed vectors
+const rdU = (b, off, len) => { let v = 0; for (let i = 0; i < len; i++) v = v * 256 + b[off + i]; return v; };
+function tlsReader(buf){ let off = 0; const r = { get off(){ return off; }, buf,
+  take(n){ if (off + n > buf.length) throw new Error('truncated'); const o = buf.subarray(off, off + n); off += n; return o; },
+  u(n){ return rdU(buf, (off += n) - n, n); }, opaque(n){ return r.take(r.u(n)); }, rest(){ return buf.subarray(off); }, done(){ if (off !== buf.length) throw new Error('trailing bytes'); } }; return r; }
+// ---------- the tables: groups, suites, signature schemes and warrants ----------
+const TLS = { GROUPS: { secp256r1: 0x0017, secp384r1: 0x0018, secp521r1: 0x0019, x25519: 0x001d, x448: 0x001e, ffdhe2048: 0x0100, ffdhe3072: 0x0101, ffdhe4096: 0x0102, MLKEM512: 0x0200, MLKEM768: 0x0201, MLKEM1024: 0x0202, SecP256r1MLKEM768: 0x11eb, X25519MLKEM768: 0x11ec, SecP384r1MLKEM1024: 0x11ed },
+  SCHEMES: { ecdsa_secp256r1_sha256: 0x0403, ecdsa_secp384r1_sha384: 0x0503, ecdsa_secp521r1_sha512: 0x0603, rsa_pss_rsae_sha256: 0x0804, rsa_pss_rsae_sha384: 0x0805, rsa_pss_rsae_sha512: 0x0806, ed25519: 0x0807, ed448: 0x0808,
+    rsa_pss_pss_sha256: 0x0809, rsa_pss_pss_sha384: 0x080a, rsa_pss_pss_sha512: 0x080b, mldsa44: 0x0904, mldsa65: 0x0905, mldsa87: 0x0906 },
+  HS: { client_hello: 1, server_hello: 2, new_session_ticket: 4, encrypted_extensions: 8, certificate: 11, certificate_request: 13, certificate_verify: 15, finished: 20 },
+  EXT: { server_name: 0, supported_groups: 10, signature_algorithms: 13, supported_versions: 43, key_share: 51 }, SERVER_NAME: 'queen.looking-glass.wonderland', EK: 1184, CT: 1088 };
+// cipher suites (RFC 8446 §B.4): the hash runs the transcript and HKDF, the AEAD's key length runs the traffic keys
+const SUITES = { TLS_AES_128_GCM_SHA256: { code: 0x1301, hash: 'SHA-256', hashLen: 32, keyLen: 16, aead: 'aes-gcm', aeadName: 'AES-128-GCM' }, TLS_AES_256_GCM_SHA384: { code: 0x1302, hash: 'SHA-384', hashLen: 48, keyLen: 32, aead: 'aes-gcm', aeadName: 'AES-256-GCM' },
+  TLS_CHACHA20_POLY1305_SHA256: { code: 0x1303, hash: 'SHA-256', hashLen: 32, keyLen: 32, aead: 'chacha', aeadName: 'ChaCha20-Poly1305' } };
+for (const [k, v] of Object.entries(SUITES)) v.name = k;
+const SUITE_BY_CODE = Object.fromEntries(Object.values(SUITES).map(s => [s.code, s])), DEFAULT_SUITES = Object.keys(SUITES), S128 = SUITES.TLS_AES_128_GCM_SHA256;
+// key exchange components: one half of a group (an ECDH curve, a finite-field group of RFC 7919, or an ML-KEM set) with its sizes on the wire
+const GROUP_TABLE = {}; for (const [name, parts] of [['secp256r1', ['secp256r1']], ['secp384r1', ['secp384r1']], ['secp521r1', ['secp521r1']], ['x25519', ['x25519']], ['x448', ['x448']], ['ffdhe2048', ['ffdhe2048']], ['ffdhe3072', ['ffdhe3072']], ['ffdhe4096', ['ffdhe4096']],
+  ['MLKEM512', ['MLKEM512']], ['MLKEM768', ['MLKEM768']], ['MLKEM1024', ['MLKEM1024']], ['SecP256r1MLKEM768', ['secp256r1', 'MLKEM768']], ['X25519MLKEM768', ['MLKEM768', 'x25519']], ['SecP384r1MLKEM1024', ['secp384r1', 'MLKEM1024']]]){
+  const kem = parts.find(p => COMP[p].kind === 'kem') || null, ecdh = parts.find(p => COMP[p].kind !== 'kem') || null;
+  GROUP_TABLE[name] = { name, code: TLS.GROUPS[name], parts, kem, ecdh, kind: kem && ecdh ? 'hybrid' : kem ? 'pure' : 'classical', clientLen: parts.reduce((a, p) => a + COMP[p].pub, 0), serverLen: parts.reduce((a, p) => a + COMP[p].reply, 0), ssLen: parts.reduce((a, p) => a + COMP[p].ss, 0),
+    kemName: kem ? COMP[kem].name : '', ecdhName: ecdh ? COMP[ecdh].name : '', hex: hx16(TLS.GROUPS[name]) }; }
+// what each kind of client lists in supported_groups: its one group, or the hybrid and then its classical half as the HelloRetryRequest fallback
+const DEFAULT_GROUPS = Object.fromEntries(Object.values(GROUP_TABLE).map(G => [G.name, G.kind === 'hybrid' ? [G.name, G.ecdh] : [G.name]]));
+const GROUP_KIND_NAME = { classical: 'Classical', hybrid: 'Hybrid', pure: 'Pure KEM' };
+const kemWord = p => 'ML-KEM';   // which KEM a part is, in the page's short words
+// the share as a phrase: 'ML-KEM-768 ek ‖ X25519 public' and 'ct ‖ X25519 public', in the group's wire order
+const shareDesc = (G, side) => G.parts.map(p => COMP[p].kind === 'kem' ? (side === 'c' ? `${COMP[p].name} ek` : `${COMP[p].name} ct`) : `${COMP[p].name} ${COMP[p].kind === 'ffdhe' ? 'value' : 'public'}`).join(' ‖ ');
+const shareSizes = (G, side) => G.parts.map(p => side === 'c' ? COMP[p].pub : COMP[p].reply).join(' + ') + ' = ' + (side === 'c' ? G.clientLen : G.serverLen) + ' B';
+const ssDesc = G => G.parts.map(p => 'ss_' + (COMP[p].kind === 'kem' ? kemWord(p) : COMP[p].name)).join(' ‖ ');
+// a warrant is a certificate type: its key, the certificate's own signature, and the TLS scheme it signs CertificateVerify with (RSA in TLS 1.3 is always PSS)
+const WARRANTS = { ecdsa_secp256r1_sha256: { scheme: 'ecdsa_secp256r1_sha256', name: 'ECDSA P-256', curve: 'P-256', sig: 72, cert: 420 }, ecdsa_secp384r1_sha384: { scheme: 'ecdsa_secp384r1_sha384', name: 'ECDSA P-384', curve: 'P-384', sig: 104, cert: 481 },
+  ecdsa_secp521r1_sha512: { scheme: 'ecdsa_secp521r1_sha512', name: 'ECDSA P-521', curve: 'P-521', sig: 139, cert: 555 },
+  rsa2048: { scheme: 'rsa_pss_rsae_sha256', bits: 2048, name: 'RSA-2048', sig: 256, cert: 815 }, rsa3072: { scheme: 'rsa_pss_rsae_sha256', bits: 3072, name: 'RSA-3072', sig: 384, cert: 1071 }, rsa4096: { scheme: 'rsa_pss_rsae_sha256', bits: 4096, name: 'RSA-4096', sig: 512, cert: 1327 },
+  rsapss2048: { scheme: 'rsa_pss_pss_sha256', bits: 2048, name: 'RSA-PSS-2048', sig: 256, cert: 966 }, rsapss3072: { scheme: 'rsa_pss_pss_sha256', bits: 3072, name: 'RSA-PSS-3072', sig: 384, cert: 1222 }, rsapss4096: { scheme: 'rsa_pss_pss_sha256', bits: 4096, name: 'RSA-PSS-4096', sig: 512, cert: 1479 },
+  ed25519: { scheme: 'ed25519', name: 'Ed25519', sig: 64, cert: 355 }, ed448: { scheme: 'ed448', name: 'Ed448', sig: 114, cert: 430 },
+  mldsa44: { scheme: 'mldsa44', name: 'ML-DSA-44', sig: 2420, cert: 4015, pq: true }, mldsa65: { scheme: 'mldsa65', name: 'ML-DSA-65', sig: 3309, cert: 5544, pq: true }, mldsa87: { scheme: 'mldsa87', name: 'ML-DSA-87', sig: 4627, cert: 7502, pq: true } };
+const HS_NAME = Object.fromEntries(Object.entries(TLS.HS).map(([k, v]) => [v, k]));
+const GROUP_NAME = Object.fromEntries(Object.entries(TLS.GROUPS).map(([k, v]) => [v, k])), SCHEME_NAME = Object.fromEntries(Object.entries(TLS.SCHEMES).map(([k, v]) => [v, k]));
+const schemeHash = s => ({ sha256: 'SHA-256', sha384: 'SHA-384', sha512: 'SHA-512' })[s.split('_').pop()] || '';   // '' for ed25519, ed448 and the ML-DSA schemes, which hash inside
+const schemeDesc = (s, W) => s.startsWith('mldsa') ? `draft-ietf-tls-mldsa: pure ${W.name}, empty context` : s.startsWith('rsa_pss_pss') ? `RSASSA-PSS with ${schemeHash(s)}, salt ${schemeHash(s).slice(4) / 8} B, under an id-RSASSA-PSS key whose parameters name the same hash (RFC 4055)` :
+  s.startsWith('rsa_pss_rsae') ? `RSASSA-PSS with ${schemeHash(s)}, MGF1, salt ${schemeHash(s).slice(4) / 8} B, ${W.bits}-bit rsaEncryption key: TLS 1.3 never signs with PKCS#1 v1.5` : s.startsWith('ecdsa') ? `ECDSA over ${schemeHash(s)}, DER-encoded (r, s)` : `${W.name}: pure EdDSA over the content, RFC 8032`;
+const t8 = n => new Uint8Array([n & 255]), t16 = n => new Uint8Array([(n >> 8) & 255, n & 255]), t24 = n => new Uint8Array([(n >> 16) & 255, (n >> 8) & 255, n & 255]);
+const tvec = (d, n) => cat(n === 1 ? t8(d.length) : n === 2 ? t16(d.length) : t24(d.length), d);
+function hx16(n){ return '0x' + n.toString(16).padStart(4, '0'); }
+// HKDF (RFC 5869) and the TLS 1.3 labels (RFC 8446 §7.1), with the suite's hash
+const hkdfExtract = (salt, ikm, suite = S128) => hmacWith(suite.hash, salt.length ? salt : new Uint8Array(suite.hashLen), ikm);
+async function hkdfExpand(prk, info, len, suite = S128){ let out = new Uint8Array(0), t = new Uint8Array(0); for (let i = 1; out.length < len; i++){ t = await hmacWith(suite.hash, prk, cat(t, info, t8(i))); out = cat(out, t); } return out.slice(0, len); }
+const hkdfLabel = (label, ctx, len) => cat(t16(len), tvec(enc.encode('tls13 ' + label), 1), tvec(ctx, 1));
+const expandLabel = (secret, label, ctx, len, suite = S128) => hkdfExpand(secret, hkdfLabel(label, ctx, len), len, suite);
+const deriveSecret = (secret, label, th, suite = S128) => expandLabel(secret, label, th, suite.hashLen, suite);
+const ZERO32 = new Uint8Array(32), NOTHING = new Uint8Array(0);
+async function tlsSchedule(shared, thSH, suite = S128){ const s = { shared, suite }, zeros = new Uint8Array(suite.hashLen), empty = await digest(suite.hash, NOTHING);
+  s.early = await hkdfExtract(zeros, zeros, suite); s.derived_hs = await deriveSecret(s.early, 'derived', empty, suite); s.handshake = await hkdfExtract(s.derived_hs, shared, suite);
+  s.c_hs = await deriveSecret(s.handshake, 'c hs traffic', thSH, suite); s.s_hs = await deriveSecret(s.handshake, 's hs traffic', thSH, suite);
+  s.derived_ms = await deriveSecret(s.handshake, 'derived', empty, suite); s.master = await hkdfExtract(s.derived_ms, zeros, suite); return s; }
+async function tlsAppSecrets(s, thFin){ const suite = s.suite || S128; s.c_ap = await deriveSecret(s.master, 'c ap traffic', thFin, suite); s.s_ap = await deriveSecret(s.master, 's ap traffic', thFin, suite); s.exporter = await deriveSecret(s.master, 'exp master', thFin, suite); return s; }
+const trafficKeys = async (secret, suite = S128) => ({ key: await expandLabel(secret, 'key', NOTHING, suite.keyLen, suite), iv: await expandLabel(secret, 'iv', NOTHING, 12, suite), suite });
+const finishedKey = (secret, suite = S128) => expandLabel(secret, 'finished', NOTHING, suite.hashLen, suite);
+const verifyData = async (secret, th, suite = S128) => hmacWith(suite.hash, await finishedKey(secret, suite), th);
+const secretsOf = ks => Object.fromEntries(Object.entries(ks).filter(([k, v]) => v instanceof Uint8Array).map(([k, v]) => [k, hex(v)]));
+// the record layer (§5.2): nonce = iv XOR the sequence number, AAD = the 5-byte header, TLSInnerPlaintext = content ‖ type; AES-GCM from WebCrypto, ChaCha20-Poly1305 from noble
+function protector(k){ return { key: k.key, iv: k.iv, suite: k.suite || S128, seq: 0,
+  nonce(){ const n = new Uint8Array(this.iv); for (let i = 0; i < 8; i++) n[11 - i] ^= Math.floor(this.seq / 2 ** (8 * i)) & 255; return n; },
+  async aead(op, hdr, data){ if (this.suite.aead === 'chacha') return chacha20poly1305(this.key, this.nonce(), hdr)[op](data);
+    const kk = await crypto.subtle.importKey('raw', this.key, 'AES-GCM', false, [op]); return new Uint8Array(await crypto.subtle[op]({ name: 'AES-GCM', iv: this.nonce(), additionalData: hdr }, kk, data)); },
+  async seal(type, data){ const inner = cat(data, t8(type)), hdr = cat(new Uint8Array([23, 3, 3]), t16(inner.length + 16)); const out = cat(hdr, await this.aead('encrypt', hdr, inner)); this.seq++; return out; },
+  async open(rec){ const hdr = rec.slice(0, 5); const inner = await this.aead('decrypt', hdr, rec.slice(5)); this.seq++; let e = inner.length; while (e > 0 && inner[e - 1] === 0) e--; return { type: inner[e - 1], data: inner.slice(0, e - 1) }; } }; }
+// handshake messages (§4)
+const hsMsg = (kind, body) => cat(t8(TLS.HS[kind]), tvec(body, 3));
+const tlsExt = (kind, data) => cat(t16(TLS.EXT[kind]), tvec(data, 2));
+const schemeList = schemes => tvec(cat(...schemes.map(s => t16(TLS.SCHEMES[s]))), 2);
+function tlsClientHello(random, sid, group, share, groups, schemes, name = TLS.SERVER_NAME, suites = DEFAULT_SUITES){
+  const exts = cat(tlsExt('server_name', tvec(cat(t8(0), tvec(enc.encode(name), 2)), 2)), tlsExt('supported_versions', tvec(t16(0x0304), 1)),
+    tlsExt('supported_groups', tvec(cat(...groups.map(g => t16(TLS.GROUPS[g]))), 2)), tlsExt('signature_algorithms', schemeList(schemes)), tlsExt('key_share', tvec(cat(t16(TLS.GROUPS[group]), tvec(share, 2)), 2)));
+  return hsMsg('client_hello', cat(t16(0x0303), random, tvec(sid, 1), tvec(cat(...suites.map(s => t16(SUITES[s].code))), 2), tvec(new Uint8Array([0]), 1), tvec(exts, 2))); }
+const tlsServerHello = (random, sid, group, share, suite = S128) => hsMsg('server_hello', cat(t16(0x0303), random, tvec(sid, 1), t16(suite.code), t8(0), tvec(cat(tlsExt('key_share', cat(t16(TLS.GROUPS[group]), tvec(share, 2))), tlsExt('supported_versions', t16(0x0304))), 2)));
+const tlsEE = () => hsMsg('encrypted_extensions', tvec(NOTHING, 2));
+const tlsCR = schemes => hsMsg('certificate_request', cat(tvec(NOTHING, 1), tvec(tlsExt('signature_algorithms', schemeList(schemes)), 2)));
+const tlsCertMsg = chain => hsMsg('certificate', cat(tvec(NOTHING, 1), tvec(cat(...chain.map(c => cat(tvec(c, 3), tvec(NOTHING, 2)))), 3)));
+const tlsCV = (scheme, sig) => hsMsg('certificate_verify', cat(t16(TLS.SCHEMES[scheme]), tvec(sig, 2)));
+const tlsFin = vd => hsMsg('finished', vd);
+const plainRecord = (type, data, legacy = 0x0303) => cat(t8(type), t16(legacy), tvec(data, 2));
+const cvContent = (th, server) => cat(new Uint8Array(64).fill(0x20), enc.encode(server ? 'TLS 1.3, server CertificateVerify' : 'TLS 1.3, client CertificateVerify'), t8(0), th);
+function splitHandshake(buf){ const out = []; let off = 0; while (off + 4 <= buf.length){ const n = (buf[off + 1] << 16) | (buf[off + 2] << 8) | buf[off + 3]; if (off + 4 + n > buf.length) break; out.push({ name: HS_NAME[buf[off]] || 'type_' + buf[off], body: buf.slice(off + 4, off + 4 + n), whole: buf.slice(off, off + 4 + n) }); off += 4 + n; } return { msgs: out, rest: buf.slice(off) }; }
+function parseServerHello(body){ const r = tlsReader(body); r.u(2); const random = r.take(32), sid = r.opaque(1), suite = r.u(2); r.u(1); const e = tlsReader(r.opaque(2)); const out = { random, sid, suite };
+  while (e.off < e.buf.length){ const t = e.u(2), d = e.opaque(2); if (t === 51){ const k = tlsReader(d); out.group = k.u(2); out.share = k.opaque(2); } if (t === 43) out.version = rdU(d, 0, 2); } return out; }
+function parseCertMsg(body){ const r = tlsReader(body); r.opaque(1); const l = tlsReader(r.opaque(3)), out = []; while (l.off < l.buf.length){ out.push(l.opaque(3)); l.opaque(2); } return out; }
+const schemesOfCR = body => { const r = tlsReader(body); r.opaque(1); const e = tlsReader(r.opaque(2)); const out = []; while (e.off < e.buf.length){ const t = e.u(2), d = e.opaque(2); if (t === 13){ const l = tlsReader(d); const v = tlsReader(l.opaque(2)); while (v.off < v.buf.length){ const c = v.u(2); if (SCHEME_NAME[c]) out.push(SCHEME_NAME[c]); } } } return out; };
+// ---------- key exchange: every component, then a group is a concatenation in wire order ----------
+// RFC 7919 §A: p = 2^n - 2^(n-64) - 1 + 2^64 (⌊2^(n-130) e⌋ + X), g = 2
+const FFDHE_TAIL = { ffdhe2048: '423861285C97FFFFFFFFFFFFFFFF', ffdhe3072: '4238611FCFDCDE355B3B6519035BBC34F4DEF99C023861B46FC9D6E6C9077AD91D2691F7F7EE598CB0FAC186D91CAEFE130985139270B4130C93BC437944F4FD4452E2D74DD364F2E21E71F54BFF5CAE82AB9C9DF69EE86D2BC522363A0DABC521979B0DEADA1DBF9A42D5C4484E0ABCD06BFA53DDEF3C1B20EE3FD59D7C25E41D2B66C62E37FFFFFFFFFFFFFFFF',
+  ffdhe4096: '4238611FCFDCDE355B3B6519035BBC34F4DEF99C023861B46FC9D6E6C9077AD91D2691F7F7EE598CB0FAC186D91CAEFE130985139270B4130C93BC437944F4FD4452E2D74DD364F2E21E71F54BFF5CAE82AB9C9DF69EE86D2BC522363A0DABC521979B0DEADA1DBF9A42D5C4484E0ABCD06BFA53DDEF3C1B20EE3FD59D7C25E41D2B669E1EF16E6F52C3164DF4FB7930E9E4E58857B6AC7D5F42D69F6D187763CF1D5503400487F55BA57E31CC7A7135C886EFB4318AED6A1E012D9E6832A907600A918130C46DC778F971AD0038092999A333CB8B7A1A1DB93D7140003C2A4ECEA9F98D0ACC0A8291CDCEC97DCF8EC9B55A7F88A46B4DB5A851F44182E1C68A007E5E655F6AFFFFFFFFFFFFFFFF' };
+const FFDHE_HEAD = 'FFFFFFFFFFFFFFFFADF85458A2BB4A9AAFDC5620273D3CF1D8B9C583CE2D3695A9E13641146433FBCC939DCE249B3EF97D2FE363630C75D8F681B202AEC4617AD3DF1ED5D5FD65612433F51F5F066ED0856365553DED1AF3B557135E7F57C935984F0C70E0E68B77E2A689DAF3EFE8721DF158A136ADE73530ACCA4F483A797ABC0AB182B324FB61D108A94BB2C8E3FBB96ADAB760D7F4681D4F42A3DE394DF4AE56EDE76372BB190B07A7C8EE0A6D709E02FCE1CDF7E2ECC03404CD28342F619172FE9CE98583FF8E4F1232EEF28183C3FE3B1B4C6FAD733BB5FCBC2EC22005C58EF1837D1683B2C6F34A26C1B2EFFA886B';
+const FFDHE = Object.fromEntries(Object.entries(FFDHE_TAIL).map(([k, tail]) => [k, BigInt('0x' + FFDHE_HEAD + tail)]));
+const bigToBytes = (n, len) => { const out = new Uint8Array(len); for (let i = len - 1; i >= 0; i--){ out[i] = Number(n & 255n); n >>= 8n; } return out; };
+function modPow(base, exp, mod){ let r = 1n; base %= mod; while (exp > 0n){ if (exp & 1n) r = r * base % mod; exp >>= 1n; base = base * base % mod; } return r; }
+function sqClientShare(group, xPriv, kemSeed){ const G = GROUP_TABLE[group], s = { group }, parts = [];
+  const exact = (v, n, what) => { if (v && v.length !== n) throw new Error(`${what} must be ${n} B, got ${v.length}`); };   // sizes checked before any arithmetic
+  exact(kemSeed, 64, 'the ML-KEM seed');
+  for (const name of G.parts){ const c = COMP[name]; if (c.kind === 'ecdh' || c.kind === 'ffdhe') exact(xPriv, c.priv, `the ${c.name} private key`);
+    if (c.kind === 'kem'){ s.kemSeed = kemSeed || crypto.getRandomValues(new Uint8Array(64)); s.kem = c.kem.keygen(s.kemSeed); s.kemName = name; parts.push(s.kem.publicKey); }
+    else { const k = ecdhKeygen(name, xPriv); s.xPriv = k.priv; s.xPub = k.pub; s.ecdhName = name; parts.push(k.pub); } }
+  s.share = cat(...parts); return s; }
+function sqServerShare(group, client, xPriv){ const G = GROUP_TABLE[group]; if (client.length !== G.clientLen) throw new Error(`${group} key_share must be ${G.clientLen} B, got ${client.length}: illegal_parameter`);
+  const o = { group }, share = [], shared = []; let off = 0;
+  for (const name of G.parts){ const c = COMP[name], mine = client.slice(off, off + c.pub); off += c.pub;
+    if (c.kind === 'kem'){ o.m = crypto.getRandomValues(new Uint8Array(32)); const e = c.kem.encapsulate(mine, o.m); o.ct = e.cipherText; o.ssM = e.sharedSecret; share.push(o.ct); shared.push(o.ssM); }
+    else { const k = ecdhKeygen(name, xPriv); o.xPriv = k.priv; o.xPub = k.pub; o.ssX = ecdhShared(name, k.priv, mine); share.push(k.pub); shared.push(o.ssX); } }
+  o.share = cat(...share); o.shared = cat(...shared); return o; }
+function sqClientShared(cs, server){ const G = GROUP_TABLE[cs.group]; if (server.length !== G.serverLen) throw new Error(`${cs.group} server key_share must be ${G.serverLen} B, got ${server.length}: illegal_parameter`);
+  const o = {}, shared = []; let off = 0;
+  for (const name of G.parts){ const c = COMP[name], theirs = server.slice(off, off + c.reply); off += c.reply;
+    if (c.kind === 'kem'){ o.ssM = c.kem.decapsulate(theirs, cs.kem.secretKey); shared.push(o.ssM); } else { o.ssX = ecdhShared(name, cs.xPriv, theirs); shared.push(o.ssX); } }
+  o.shared = cat(...shared); return o; }
+// ---------- the warrants: a self-signed certificate of any of the fourteen kinds, built with the page's DER encoder ----------
+const RSA_SHA256 = '1.2.840.113549.1.1.11', RSA_ENC = '1.2.840.113549.1.1.1', RSA_PSS = '1.2.840.113549.1.1.10', MGF1 = '1.2.840.113549.1.1.8', EC_PUBKEY = '1.2.840.10045.2.1', P256 = '1.2.840.10045.3.1.7';
+const SHA_OID = { 'SHA-256': '2.16.840.1.101.3.4.2.1', 'SHA-384': '2.16.840.1.101.3.4.2.2', 'SHA-512': '2.16.840.1.101.3.4.2.3' }, SHA_OF_OID = Object.fromEntries(Object.entries(SHA_OID).map(([k, v]) => [v, k]));
+const CURVE_OID = { 'P-256': P256, 'P-384': '1.3.132.0.34', 'P-521': '1.3.132.0.35' }, FIELD = { 'P-256': 32, 'P-384': 48, 'P-521': 66 }, ECDSA_OID = { 'SHA-256': '1.2.840.10045.4.3.2', 'SHA-384': '1.2.840.10045.4.3.3', 'SHA-512': '1.2.840.10045.4.3.4' };
+const ED_OID = { ed25519: '1.3.101.112', ed448: '1.3.101.113' }, ED = { ed25519, ed448 };
+const pssParams = h => derSeq(derExplicit(0, derSeq(derOid(SHA_OID[h]), der(0x05))), derExplicit(1, derSeq(derOid(MGF1), derSeq(derOid(SHA_OID[h]), der(0x05)))), derExplicit(2, derInt(new Uint8Array([SHA_OID[h] ? h.slice(4) / 8 : 32]))));   // RFC 4055 §3.1, as OpenSSL writes it
+const pssParamsHash = spkiAlgDer => { try { const ps = derChildren(spkiAlgDer)[1]; const alg = derRead(derRead(ps.body).body); return SHA_OF_OID[oidDecode(derChildren(alg.body)[0].body)] || ''; } catch (e){ return ''; } };   // params SEQUENCE → [0] hashAlgorithm → AlgorithmIdentifier → its OID
+const rawSigToDerN = (raw, n) => { const trim = b => { let i = 0; while (i < b.length - 1 && b[i] === 0) i++; return b.slice(i); }; return derSeq(derInt(trim(raw.slice(0, n))), derInt(trim(raw.slice(n)))); };
+const derSigToRawN = (sig, n) => { const [r, s] = derChildren(derRead(sig).body).map(x => { let b = x.body; while (b.length > n && b[0] === 0) b = b.subarray(1); const out = new Uint8Array(n); out.set(b, n - b.length); return out; }); return cat(r, s); };
+const rawSigToDer = raw => rawSigToDerN(raw, 32);
+async function sqIdentity(warrant, cn){ const W = WARRANTS[warrant] || WARRANTS[Object.keys(WARRANTS).find(k => WARRANTS[k].scheme === warrant)], scheme = W.scheme; const now = new Date(Date.now() - 3600e3), na = new Date(now.getTime() + 7 * 86400e3);
+  const exts = [derExt(OID.san, false, derSeq(der(0x82, enc.encode(cn)))), derExt(OID.basicConstraints, true, derSeq()), derExt(OID.keyUsage, true, derKeyUsage([0]))];
+  const tbsOf = (alg, spki) => derSeq(derExplicit(0, derInt(new Uint8Array([2]))), derInt(derSerial()), alg, derName(cn), derSeq(derUtc(now), derUtc(na)), derName(cn), spki, derExplicit(3, derSeq(...exts)));
+  const out = { scheme, warrant, name: W.name, cn, schemes: scheme.startsWith('rsa_pss_rsae') ? ['rsa_pss_rsae_sha256', 'rsa_pss_rsae_sha384', 'rsa_pss_rsae_sha512'] : [scheme] };
+  if (scheme.startsWith('mldsa')){ const n = scheme.slice(5), dsa = DSAS[n], k = dsa.keygen(), alg = derSeq(derOid(OID.mldsa[n])); const tbs = tbsOf(alg, derSeq(alg, derBits(k.publicKey)));
+    return { ...out, pk: k.publicKey, cert: derSeq(tbs, alg, derBits(dsa.sign(tbs, k.secretKey))), sign: async m => dsa.sign(m, k.secretKey) }; }
+  if (scheme === 'ed25519' || scheme === 'ed448'){ const E = ED[scheme], sk = E.utils.randomSecretKey(), pk = E.getPublicKey(sk), alg = derSeq(derOid(ED_OID[scheme])); const tbs = tbsOf(alg, derSeq(alg, derBits(pk)));
+    return { ...out, pk, cert: derSeq(tbs, alg, derBits(E.sign(tbs, sk))), sign: async m => E.sign(m, sk) }; }
+  if (scheme.startsWith('rsa_pss_pss')){   // an id-RSASSA-PSS key: the SPKI and the certificate's signature both carry the PSS parameters, and only PSS may ever sign with it (RFC 4055 §3.3)
+    const h = schemeHash(scheme); const kp = await crypto.subtle.generateKey({ name: 'RSA-PSS', modulusLength: W.bits, publicExponent: new Uint8Array([1, 0, 1]), hash: h }, true, ['sign', 'verify']);
+    const spkiRsa = new Uint8Array(await crypto.subtle.exportKey('spki', kp.publicKey)); const rsaPub = derChildren(derRead(spkiRsa).body)[1].body.subarray(1);   // the RSAPublicKey inside WebCrypto's rsaEncryption SPKI
+    const alg = derSeq(derOid(RSA_PSS), pssParams(h)); const tbs = tbsOf(alg, derSeq(alg, derBits(rsaPub))); const sign = async m => new Uint8Array(await crypto.subtle.sign({ name: 'RSA-PSS', saltLength: h.slice(4) / 8 }, kp.privateKey, m));
+    return { ...out, pk: rsaPub, cert: derSeq(tbs, alg, derBits(await sign(tbs))), sign }; }
+  if (scheme.startsWith('rsa_pss_rsae')){   // one rsaEncryption key, imported twice: PKCS#1 v1.5 to sign the certificate, PSS (with whichever hash the scheme names) to sign CertificateVerify
+    const kp = await crypto.subtle.generateKey({ name: 'RSA-PSS', modulusLength: W.bits, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+    const pkcs8 = await crypto.subtle.exportKey('pkcs8', kp.privateKey); const v15 = await crypto.subtle.importKey('pkcs8', pkcs8, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+    const spki = new Uint8Array(await crypto.subtle.exportKey('spki', kp.publicKey)), alg = derSeq(derOid(RSA_SHA256), der(0x05)); const tbs = tbsOf(alg, spki);
+    const certSig = new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', v15, tbs));
+    const sign = async (m, s = scheme) => { const h = schemeHash(s); const k = h === 'SHA-256' ? kp.privateKey : await crypto.subtle.importKey('pkcs8', pkcs8, { name: 'RSA-PSS', hash: h }, false, ['sign']); return new Uint8Array(await crypto.subtle.sign({ name: 'RSA-PSS', saltLength: h.slice(4) / 8 }, k, m)); };
+    return { ...out, pk: spki, cert: derSeq(tbs, alg, derBits(certSig)), sign }; }
+  const h = schemeHash(scheme), curve = W.curve, n = FIELD[curve]; const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: curve }, true, ['sign', 'verify']); const pub = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
+  const alg = derSeq(derOid(ECDSA_OID[h])), spki = derSeq(derSeq(derOid(EC_PUBKEY), derOid(CURVE_OID[curve])), derBits(pub)); const tbs = tbsOf(alg, spki);
+  const sign = async m => rawSigToDerN(new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: h }, kp.privateKey, m)), n);
+  return { ...out, pk: pub, cert: derSeq(tbs, alg, derBits(await sign(tbs))), sign }; }
+async function rsaPssVerify(rsaPub, h, sig, content){ const k = await crypto.subtle.importKey('spki', derSeq(derSeq(derOid(RSA_ENC), der(0x05)), derBits(rsaPub)), { name: 'RSA-PSS', hash: h }, false, ['verify']); return await crypto.subtle.verify({ name: 'RSA-PSS', saltLength: h.slice(4) / 8 }, k, sig, content); }
+// is `sig` a valid `scheme` signature over `content` under the key in the certificate, and is the key the kind the scheme names?
+async function sqVerifySig(certDer, scheme, content, sig){ try { const c = parseCert(certDer), h = schemeHash(scheme);
+    if (scheme.startsWith('mldsa')){ const n = scheme.slice(5); return c.spkiOid === OID.mldsa[n] && safeVerify(DSAS[n], sig, content, c.ek); }
+    if (ED[scheme]){ if (c.spkiOid !== ED_OID[scheme]) return false; try { return ED[scheme].verify(sig, content, c.ek); } catch (e){ return false; } }
+    if (scheme.startsWith('rsa_pss_rsae')){ if (c.spkiOid !== RSA_ENC) return false; return await rsaPssVerify(c.ek, h, sig, content); }
+    if (scheme.startsWith('rsa_pss_pss')){ if (c.spkiOid !== RSA_PSS || pssParamsHash(c.spkiAlgDer) !== h) return false; return await rsaPssVerify(c.ek, h, sig, content); }   // §4.2.3: the scheme's hash must be the one in the key's parameters
+    if (!scheme.startsWith('ecdsa') || c.spkiOid !== EC_PUBKEY) return false; const curve = { ecdsa_secp256r1_sha256: 'P-256', ecdsa_secp384r1_sha384: 'P-384', ecdsa_secp521r1_sha512: 'P-521' }[scheme];
+    if (c.ek.length !== 1 + 2 * FIELD[curve]) return false;   // the curve is part of the scheme: a P-384 key cannot sign ecdsa_secp256r1_sha256
+    const k = await crypto.subtle.importKey('raw', c.ek, { name: 'ECDSA', namedCurve: curve }, false, ['verify']); return await crypto.subtle.verify({ name: 'ECDSA', hash: h }, k, derSigToRawN(sig, FIELD[curve]), content); } catch (e){ return false; } }
+
+// ---------- the drill-down: every step can open into its fields, and the fields into their bytes ----------
+const fmtField = v => v instanceof Uint8Array ? `<span class="sz">${v.length} B</span> ${hex(v.slice(0, 32))}${v.length > 32 ? '…' : ''}` : escHtml(String(v));
+function hexDump(u8){ let out = ''; for (let i = 0; i < u8.length; i += 16) out += i.toString(16).padStart(4, '0') + '  ' + Array.from(u8.slice(i, i + 16), b => b.toString(16).padStart(2, '0')).join(' ') + '\n'; return out; }
+function sqApplyDepth(root, pfx = 'sq'){ const d = $(pfx + '-depth').value; const holes = root.matches && root.matches('details.hole') ? [root] : [...root.querySelectorAll('details.hole')];
+  holes.forEach(h => { h.open = d !== 'simple'; h.querySelectorAll('details.dump').forEach(b => { b.open = d === 'bytes'; }); }); }
+function sqDeep(fields, dumps = [], note = '', pfx = 'sq'){ const li = $(pfx + '-steps').firstElementChild; if (!li) return; const d = document.createElement('details'); d.className = 'hole';
+  d.innerHTML = `<summary>Down the rabbit hole</summary>${note ? `<p class="hole-note">${note}</p>` : ''}<table class="fields">${fields.map(([k, v, n]) => `<tr><td class="k">${k}</td><td class="v">${fmtField(v)}</td><td class="note">${n || ''}</td></tr>`).join('')}</table>${dumps.map(([k, u]) => `<details class="dump"><summary>Every byte: ${k} (${u.length} B)</summary><pre>${hexDump(u)}</pre></details>`).join('')}`;
+  li.children[1].appendChild(d); sqApplyDepth(d, pfx); }
+$('sq-depth').addEventListener('change', () => sqApplyDepth($('sq-steps')));
+const recHdr = r => [['record header', r.slice(0, 5), `content_type ${r[0]} (${{ 22: 'handshake', 23: 'application_data, the disguise every protected record wears', 20: 'change_cipher_spec', 21: 'alert' }[r[0]] || '?'}), legacy_record_version ${hx16((r[1] << 8) | r[2])}, length ${(r[3] << 8) | r[4]}`]];
+async function sealFields(p, k, type, data, rec){ const su = p.suite; return [['TLSInnerPlaintext', cat(data, t8(type)), `the message, then its real content type (${type}); no padding here`], ['write key', k.key, `HKDF-Expand-Label(traffic secret, "key", "", ${su.keyLen})`], ['write iv', k.iv, 'HKDF-Expand-Label(traffic secret, "iv", "", 12)'],
+  ['sequence number', String(p.seq - 1), 'starts at 0 for each key, +1 per record'], ['nonce = iv XOR seq', (() => { const q = { ...p, seq: p.seq - 1 }; return p.nonce.call(q); })(), `never reused under one key: that is the whole ${su.aeadName} contract`], ...recHdr(rec), [`${su.aeadName} output`, rec.slice(5), 'ciphertext ‖ 16-byte tag; the header above is the additional data']]; }
+// the suite's names for the prose
+const suiteWords = su => ({ hash: su.hash, hmac: 'HMAC-' + su.hash, aead: su.aeadName, len: su.hashLen, keyLen: su.keyLen });
+
+// ---------- the board ----------
+const SQ_SQUARES = [['1', 'Hello'], ['2', 'Hello'], ['3', 'Ext'], ['4', 'Request'], ['5', 'Cert'], ['6', 'Verify'], ['7', 'Finished'], ['8', 'Finished']];
+function sqBoard(at, opts = {}){ $('sq-board').innerHTML = boardHtml(at, opts); }
+function boardHtml(at, opts = {}){ return SQ_SQUARES.map(([n, l], i) => { const k = i + 1;
+  const cls = [i % 2 ? 'dark' : 'light', k <= 2 ? 'kx' : 'sealed', k < at ? 'done' : '', k === at ? 'now' : '', k === 4 && !opts.mutual ? 'skip' : '', k === 8 && opts.crowned ? 'crown' : ''].join(' ');
+  return `<div class="sqr ${cls}" title="${['ClientHello', 'ServerHello', 'EncryptedExtensions', 'CertificateRequest (mutual only)', 'Certificate', 'CertificateVerify', 'the Queen\'s Finished', 'Alice\'s Finished'][i]}"><span class="rank">${n}</span><span class="piece">${k === at ? (opts.crowned ? '♕' : '♙') : ''}</span><span class="lbl">${l}</span></div>`; }).join(''); }
+// what a certificate's key and signature are, for the cert_data field
+function certWords(c, W, scheme){ return scheme.startsWith('mldsa') ? `${W.name} key and signature` : scheme.startsWith('rsa_pss_pss') ? `${W.bits}-bit id-RSASSA-PSS key (parameters: SHA-256, MGF1, salt 32) and an RSASSA-PSS signature` : scheme.startsWith('rsa_pss_rsae') ? `${W.name} key (rsaEncryption), sha256WithRSAEncryption signature` : ED[scheme] ? `${W.name} key and signature (RFC 8410)` : `${W.curve} key, ecdsa-with-${schemeHash(scheme)} signature`; }
+const schemeListWords = schemes => schemes.map(s => `${hx16(TLS.SCHEMES[s])} ${s}`).join(', ');
+const groupListWords = groups => groups.map(g => `${hx16(TLS.GROUPS[g])} ${g}`).join(', ');
+const partSeedField = (cs, G) => G.parts.map(p => COMP[p].kind === 'kem' ? [`${COMP[p].name} seed (d ‖ z)`, cs.kemSeed, 'the whole ML-KEM private key: 64 random bytes; FIPS 203 KeyGen grows everything from it'] : [`${COMP[p].name} ${COMP[p].kind === 'ffdhe' ? 'exponent' : 'scalar'}`, cs.xPriv, COMP[p].kind === 'ffdhe' ? `${COMP[p].priv} random bytes: x, with g^x mod p going out` : `the classical private key, ${COMP[p].priv} random bytes`]);
+const partPubField = (cs, G) => G.parts.map(p => COMP[p].kind === 'kem' ? [`${COMP[p].name} ek`, cs.kem.publicKey, `t̂ (${COMP[p].k} × 384 B) ‖ ρ (32 B): the lattice public key, ${COMP[p].pub} B`] : [`${COMP[p].name} ${COMP[p].kind === 'ffdhe' ? 'value' : 'public'}`, cs.xPub, COMP[p].kind === 'ffdhe' ? `g^x mod p, ${COMP[p].pub} B` : COMP[p].curve ? `an uncompressed point, 0x04 ‖ x ‖ y: ${COMP[p].pub} B` : `scalar × the base point: ${COMP[p].pub} B`]);
+
+// ---------- the scenes ----------
+const sq = makeStage('sq', ['alice', 'cat', 'queen', 'jabber'], { newestFirst: true });
+function sqScenes(){
+  const warrant = $('sq-sig').value, W = WARRANTS[warrant], scheme = W.scheme, mutual = $('sq-mutual').checked, jabber = $('sq-jabber').checked, group = $('sq-group').value, G = GROUP_TABLE[group], groups = DEFAULT_GROUPS[group], schemes = Object.keys(TLS.SCHEMES);
+  const suite = SUITES[$('sq-suite').value], suites = [suite.name, ...DEFAULT_SUITES.filter(s => s !== suite.name)], sw = suiteWords(suite), H = tr => digest(suite.hash, tr), TK = s => trafficKeys(s, suite), VD = (s, th) => verifyData(s, th, suite), FK = s => finishedKey(s, suite), SCHED = (ss, th) => tlsSchedule(ss, th, suite);
+  const K = COMP[G.kem], X = COMP[G.ecdh], kemFirst = G.parts[0] === G.kem, sname = W.name, S = { msgs: [], records: [], wire: 0 }, Q = { tr: NOTHING }, A = { tr: NOTHING };
+  const both = (name, m) => { S.msgs.push([name, m]); Q.tr = cat(Q.tr, m); A.tr = cat(A.tr, m); };   // the hellos: both sides see them at once
+  const qmsg = (name, m) => { S.msgs.push([name, m]); Q.tr = cat(Q.tr, m); };   // the sealed flight: Alice adds each to her transcript as she opens it
+  const send = async (dir, recs, label) => { for (const rec of [].concat(recs)){ S.records.push([dir, rec]); S.wire += rec.length; } sq.holds('cat', `${S.records.length} record${S.records.length > 1 ? 's' : ''} · ${S.wire} B\nevery byte kept`); await sq.courier(dir === 'c' ? 'alice' : 'queen', dir === 'c' ? 'queen' : 'alice', label); };
+  const scenes = [];
+  // Alice's two halves
+  scenes.push(async () => { sqBoard(1, { mutual }); sq.spotlight('alice'); A.cs = sqClientShare(group); A.random = crypto.getRandomValues(new Uint8Array(32)); A.sid = crypto.getRandomValues(new Uint8Array(32));
+    sq.holds('alice', `${K.name} dk + ${X.name} ${X.kind === 'ffdhe' ? 'exponent' : 'scalar'}\nkey_share ${A.cs.share.length} B`);
+    sq.caption('Before her first move, Alice makes two keys.', `One from the classical world (${X.name}) and one from the lattice (${K.name}). She will offer both at once, before anyone asks.`);
+    sq.add('alice', 'Alice', `Makes ${X.kind === 'ffdhe' ? 'a finite-field DH' : `an ${X.name}`} key pair and an ${K.name} key pair`, `Two key pairs, one for each half of the hybrid. The public halves (the ${X.name} ${X.kind === 'ffdhe' ? 'value' : 'point'} and the ML-KEM encapsulation key) go into her very first message. The private halves never leave her.`, [[`${K.name} ek`, A.cs.kem.publicKey], [`${X.name} public`, A.cs.xPub]]);
+    sqDeep([...partSeedField(A.cs, G), ...partPubField(A.cs, G), [`${K.name} dk`, A.cs.kem.secretKey, `the expanded decapsulation key, ${K.dk} B, kept`],
+      [`key_share for ${G.hex}`, A.cs.share, `${shareDesc(G, 'c')} = ${shareSizes(G, 'c')}. ${kemFirst ? 'ML-KEM first: RFC 10024 puts it in front, whatever the name says' : 'the curve first: RFC 10024 keeps the ECDH share in front for the NIST hybrids, as the name says'}`]],
+      [[shareDesc(G, 'c'), A.cs.share]], 'Hybrid means two independent key exchanges run side by side. If either one holds, the session holds.'); });
+  // Square 1: ClientHello
+  scenes.push(async () => { sq.spotlight('alice'); A.ch = tlsClientHello(A.random, A.sid, group, A.cs.share, groups, schemes, TLS.SERVER_NAME, suites); both('client_hello', A.ch); S.chRec = plainRecord(22, A.ch, 0x0301);
+    sq.caption('Square 1. “Pawn to the second rank”: the ClientHello.', `Alice names the TLS version, the cipher suites she speaks (${suite.name} first), the groups and signatures she accepts, and hands over both halves of her key_share: ${S.chRec.length} bytes in the clear.`);
+    await send('c', S.chRec, `ClientHello ${S.chRec.length} B`);
+    sq.add('alice', 'Alice → the Queen', `ClientHello: TLS 1.3, ${suites.length} cipher suites (${suite.name} first), groups ${groups.join(' + ')}, ${schemes.length} signature schemes, key_share ${A.cs.share.length} B`, `Everything here is readable by anyone on the wire, the Cat included. It has to be: nothing is agreed yet. The key_share is public-key material, so reading it is harmless. The only secret it will ever produce stays on each side.`, [['ClientHello record', S.chRec]]);
+    const extsAt = 4 + 2 + 32 + 1 + 32 + 2 + 2 * suites.length + 1 + 1 + 2; const E = A.ch.slice(extsAt);
+    sqDeep([...recHdr(S.chRec), ['msg_type, length', A.ch.slice(0, 4), `1 = client_hello; ${A.ch.length - 4} bytes follow`], ['legacy_version', A.ch.slice(4, 6), '0x0303 means “TLS 1.2”: frozen for middleboxes. The real version is in supported_versions'],
+      ['random', A.random, '32 fresh bytes; they end up in every transcript hash'], ['legacy_session_id', A.sid, '32 random bytes: “middlebox compatibility mode” (§D.4), so the handshake looks like a TLS 1.2 resumption'],
+      ['cipher_suites', cat(...suites.map(s => t16(SUITES[s].code))), `${suites.map(s => hx16(SUITES[s].code) + ' ' + s).join(', ')}: each names an AEAD and a hash, nothing else; the server takes the first it supports. TLS 1.3 took the key exchange out of the suite`], ['legacy_compression_methods', new Uint8Array([0]), 'null, always'],
+      ['server_name', TLS.SERVER_NAME, 'SNI: which castle she wants. Still in the clear; Encrypted Client Hello would hide it'], ['supported_versions', '0x0304', 'TLS 1.3, the only version offered'],
+      ['supported_groups', groupListWords(groups), `in order of preference; ${G.ecdh} is the fallback a classical Queen could pick with a HelloRetryRequest`], ['signature_algorithms', schemeListWords(schemes), 'what she accepts in the Queen\'s CertificateVerify, ECDSA, RSA-PSS, EdDSA and ML-DSA alike. A separate choice from the key exchange'],
+      ['key_share: group', G.hex, group], ...(kemFirst ? [[`key_share: ${K.name} ek`, A.cs.kem.publicKey, `the first ${K.pub} bytes`], [`key_share: ${X.name} public`, A.cs.xPub, `the last ${X.pub} bytes`]] : [[`key_share: ${X.name} public`, A.cs.xPub, `the first ${X.pub} bytes`], [`key_share: ${K.name} ek`, A.cs.kem.publicKey, `the last ${K.pub} bytes`]]), ['extensions, all', E, 'server_name, supported_versions, supported_groups, signature_algorithms']],
+      [['the ClientHello record', S.chRec]], `A classical ClientHello with ${G.ecdh} alone would be ${S.chRec.length - K.pub} bytes. The ${K.pub} extra bytes are the ML-KEM encapsulation key, and they are why a hybrid ClientHello no longer fits in one TCP packet.`);
+    sqBoard(2, { mutual }); });
+  // The Queen's two halves
+  scenes.push(async () => { sq.spotlight('queen'); Q.id = await sqIdentity(warrant, TLS.SERVER_NAME); Q.random = crypto.getRandomValues(new Uint8Array(32));
+    Q.kx = sqServerShare(group, A.cs.share); sq.holds('queen', `picks ${G.hex}\n${ssDesc(G)} = ${G.ssLen} B`);
+    await matrixFx($('sq-fx'), hex(Q.kx.m), hex(Q.kx.ct), { fromLabel: 'm', toLabel: 'ct' });
+    sq.caption('The Red Queen answers both halves.', `She encapsulates to Alice's ML-KEM key (a ciphertext and a secret) and runs ${X.name} against Alice's ${X.kind === 'ffdhe' ? 'value' : 'point'} (${X.kind === 'ffdhe' ? 'a value' : 'a point'} and a second secret). Two secrets, ${K.ss} and ${X.ss} bytes. Neither ever travels.`);
+    sq.add('queen', 'The Red Queen', `Picks ${group}; ${K.name} Encaps(ek) → ct, ss₁; ${X.name}(her ${X.kind === 'ffdhe' ? 'exponent' : 'scalar'}, Alice's ${X.kind === 'ffdhe' ? 'value' : 'point'}) → ss₂`, `The server never makes an ML-KEM key pair. She encapsulates to Alice's, which is why the ML-KEM half costs Alice a ${K.pub}-byte key and the Queen a ${K.reply}-byte ciphertext. The shared secret is ${ssDesc(G)}, ${G.ssLen} bytes.`, [['ss_ML-KEM (kept)', Q.kx.ssM], [`ss_${X.name} (kept)`, Q.kx.ssX]]);
+    sqDeep([['group chosen', `${G.hex} ${group}`, 'the first group in her own list that Alice sent a key_share for'], ['ek (from Alice)', A.cs.kem.publicKey, `split at byte ${kemFirst ? K.pub : X.pub}; a key_share of the wrong length is an illegal_parameter alert`],
+      ['m (random)', Q.kx.m, 'FIPS 203 Encaps: 32 random bytes; the ciphertext is m enciphered under ek, and the secret is hashed out of m'], ['ct', Q.kx.ct, `${K.reply} B: only Alice's dk opens it`], ['ss_ML-KEM', Q.kx.ssM, 'secret one, 32 B'],
+      [`${X.name} ${X.kind === 'ffdhe' ? 'exponent' : 'scalar'}`, Q.kx.xPriv, 'a fresh ephemeral key, used once'], [`${X.name} public`, Q.kx.xPub, `${X.pub} B, goes back to Alice`], [`ss_${X.name}`, Q.kx.ssX, `${X.name}(her ${X.kind === 'ffdhe' ? 'exponent' : 'scalar'}, Alice's ${X.kind === 'ffdhe' ? 'value' : 'point'}): secret two, ${X.ss} B${X.kind === 'ffdhe' ? ', left-padded to the prime (§7.4.1)' : X.curve ? ', the x coordinate alone' : ''}`],
+      ['server key_share', Q.kx.share, `${shareDesc(G, 's')} = ${shareSizes(G, 's')}`], ['shared_secret', Q.kx.shared, `${ssDesc(G)} = ${G.ssLen} B: the input keying material of the handshake secret. Concatenation, not a hash: HKDF-Extract does the mixing`]],
+      [['server key_share', Q.kx.share]], `RFC 10024 §3 (was draft-ietf-tls-ecdhe-mlkem): concatenate the two shares and the two secrets, ${kemFirst ? 'ML-KEM first' : 'the curve first'}. The key schedule is unchanged; it just receives ${G.ssLen} bytes where it used to receive ${X.ss}.`); });
+  // Square 2: ServerHello
+  scenes.push(async () => { sq.spotlight('queen'); Q.sh = tlsServerHello(Q.random, A.sid, group, Q.kx.share, suite); both('server_hello', Q.sh); S.shRec = plainRecord(22, Q.sh);
+    sq.caption('Square 2. The ServerHello: the last message anyone can read.', `Her random, the suite, the group, and her half of the key_share: ${S.shRec.length} bytes. From the next square on, everything is sealed.`);
+    await send('s', S.shRec, `ServerHello ${S.shRec.length} B`);
+    sq.add('queen', 'The Red Queen → Alice', `ServerHello: ${suite.name}, ${group}, key_share ${Q.kx.share.length} B`, `The Cat now holds both key_shares. From them he can compute nothing: ML-KEM hides ss₁ inside a ciphertext only Alice can open, and ${X.name} hides ss₂ behind a discrete logarithm. For now.`, [['ServerHello record', S.shRec]]);
+    sqDeep([...recHdr(S.shRec), ['msg_type, length', Q.sh.slice(0, 4), '2 = server_hello'], ['legacy_version', Q.sh.slice(4, 6), '0x0303 again, for middleboxes'], ['random', Q.random, 'her 32 bytes; a HelloRetryRequest would be a special constant here'],
+      ['legacy_session_id_echo', A.sid, 'Alice\'s 32 bytes, echoed'], ['cipher_suite', t16(suite.code), `${suite.name}: the first of Alice's list she supports; ${sw.hash} runs the transcript and HKDF from here, ${sw.aead} seals the records`], ['key_share: group', G.hex, 'must be a group Alice offered'], ...(kemFirst ? [['key_share: ct', Q.kx.ct, `${K.reply} B`], [`key_share: ${X.name} public`, Q.kx.xPub, `${X.pub} B`]] : [[`key_share: ${X.name} public`, Q.kx.xPub, `${X.pub} B`], ['key_share: ct', Q.kx.ct, `${K.reply} B`]]), ['supported_versions', '0x0304', 'this is what actually says TLS 1.3']],
+      [['the ServerHello record', S.shRec]], `A classical ServerHello would be ${S.shRec.length - K.reply} bytes. The difference is the ML-KEM ciphertext.`);
+    sqBoard(3, { mutual }); });
+  // The key schedule, at the Queen
+  scenes.push(async () => { sq.spotlight('queen'); Q.thSH = await H(Q.tr); Q.ks = await SCHED(Q.kx.shared, Q.thSH); Q.sk = await TK(Q.ks.s_hs); Q.ck = await TK(Q.ks.c_hs); Q.wr = protector(Q.sk); Q.rd = protector(Q.ck);
+    sq.holds('queen', `handshake secret ${hex(Q.ks.handshake.slice(0, 4))}…\nkeys for squares 3–7`);
+    sq.caption('Where the whisper goes: the key schedule.', `HKDF-Extract pours the ${G.ssLen}-byte shared secret into the Handshake Secret. Everything protected from here on descends from it, and nothing else in the handshake does.`);
+    sq.add('queen', 'The Red Queen', `Key schedule: Early Secret → Handshake Secret = HKDF-Extract(derived, ${ssDesc(G)}) → client and server handshake traffic secrets → keys`, `This is the one place the key exchange enters TLS. The certificate never does, and the cipher suite only names the machinery (${sw.hash} in HKDF, ${sw.keyLen}-byte ${sw.aead} keys). Break both halves of this input and you can read the session; break anything else and you cannot.`, [['Handshake Secret', Q.ks.handshake], ['server_handshake_traffic_secret', Q.ks.s_hs]]);
+    const empty = await H(NOTHING);
+    sqDeep([['Early Secret', Q.ks.early, `HKDF-Extract(salt 0, IKM 0): no pre-shared key tonight, so zeros. The same ${sw.len} bytes in every such handshake (RFC 8448 has it too, for SHA-256)`],
+      ['label "derived"', hkdfLabel('derived', empty, sw.len), `HkdfLabel: length ${sw.len} ‖ "tls13 derived" ‖ Hash("")`], ['derived', Q.ks.derived_hs, 'Derive-Secret(Early Secret, "derived", "")'],
+      ['shared_secret (IKM)', Q.kx.shared, `${G.ssLen} B: ${ssDesc(G)}`], ['Handshake Secret', Q.ks.handshake, 'HKDF-Extract(salt = derived, IKM = shared_secret)'],
+      ['Transcript-Hash(ClientHello, ServerHello)', Q.thSH, `${sw.hash} of both hellos, as sent`], ['label "c hs traffic"', hkdfLabel('c hs traffic', Q.thSH, sw.len), ''], ['client_handshake_traffic_secret', Q.ks.c_hs, 'Derive-Secret(Handshake Secret, "c hs traffic", hash)'],
+      ['server_handshake_traffic_secret', Q.ks.s_hs, 'Derive-Secret(Handshake Secret, "s hs traffic", hash)'], ['server write key / iv', cat(Q.sk.key, Q.sk.iv), `HKDF-Expand-Label(s_hs, "key", "", ${sw.keyLen}) ‖ ("iv", "", 12)`], ['client write key / iv', cat(Q.ck.key, Q.ck.iv), 'from c_hs the same way'],
+      ['Master Secret', Q.ks.master, 'HKDF-Extract(Derive-Secret(Handshake Secret, "derived", ""), 0): computed now, used after the Finished messages']],
+      [], `RFC 8446 §7.1. The ladder has three rungs (Early, Handshake, Master); only the second takes the key exchange as input. The classical and the pure-KEM games climb the same ladder with ${X.ss} or 32 bytes instead of ${G.ssLen}.`); });
+  // Alice opens both halves
+  scenes.push(async () => { sq.spotlight('alice'); A.sh = parseServerHello(Q.sh.slice(4)); A.kx = sqClientShared(A.cs, A.sh.share); A.thSH = await H(A.tr); A.ks = await SCHED(A.kx.shared, A.thSH); A.rd = protector(await TK(A.ks.s_hs)); A.wr = protector(await TK(A.ks.c_hs));
+    const same = eq(A.kx.shared, Q.kx.shared) && eq(A.ks.s_hs, Q.ks.s_hs) && eq(A.ks.c_hs, Q.ks.c_hs);
+    sq.holds('alice', `the same ${G.ssLen} B\nsame keys: ${same}`);
+    sq.caption('Alice opens both halves and climbs the same ladder.', `Decaps(dk, ct) gives her ss₁; ${X.name}(her ${X.kind === 'ffdhe' ? 'exponent' : 'scalar'}, the Queen's ${X.kind === 'ffdhe' ? 'value' : 'point'}) gives her ss₂. Same ${G.ssLen} bytes, same Handshake Secret, same keys, and nothing secret crossed the table.`);
+    sq.add('alice', 'Alice', `${K.name} Decaps(dk, ct) → ss₁; ${X.name} → ss₂; the same key schedule → equal to the Queen's: ${same}`, `Two independent routes to the same place. The Cat has ek, ct and both ${X.name} ${X.kind === 'ffdhe' ? 'values' : 'points'}: every public value, none of the secrets.`, [['ss_ML-KEM', A.kx.ssM], [`ss_${X.name}`, A.kx.ssX]]);
+    sqDeep([['ct (from the ServerHello)', Q.kx.ct, `${kemFirst ? 'the first' : 'the last'} ${K.reply} bytes of her key_share`], ['ss_ML-KEM = Decaps(dk, ct)', A.kx.ssM, 'FIPS 203: decrypt, re-encrypt, compare; implicit rejection if anything was tampered'], [`ss_${X.name}`, A.kx.ssX, `${X.name}(her ${X.kind === 'ffdhe' ? 'exponent' : 'scalar'}, the Queen's ${X.pub}-byte ${X.kind === 'ffdhe' ? 'value' : 'point'})`],
+      ['shared_secret', A.kx.shared, `equal to the Queen's: ${eq(A.kx.shared, Q.kx.shared)}`], ['Handshake Secret', A.ks.handshake, `equal: ${eq(A.ks.handshake, Q.ks.handshake)}`], ['server_handshake_traffic_secret', A.ks.s_hs, 'she reads with this'], ['client_handshake_traffic_secret', A.ks.c_hs, 'she will write with this']], [], '');
+    if (!same) throw new Error('Alice and the Queen derived different secrets'); });
+  // Squares 3–7: the Queen's sealed flight
+  const flight = async (sqNo, name, msg, cap, sub, what, why, fieldsFn, note) => { sq.spotlight('queen'); qmsg(name, msg); const rec = await Q.wr.seal(22, msg); S.flight = S.flight || []; S.flight.push(rec);
+    if (sqNo === 3) await matrixFx($('sq-fx'), hex(msg), hex(rec.slice(5)), { fromLabel: 'plain', toLabel: 'sealed' });
+    sq.caption(cap, sub); await send('s', rec, `${name} ${rec.length} B, sealed`);
+    sq.add('queen', 'The Red Queen → Alice', what, why, [[name + ' record', rec]]);
+    sqDeep([...(fieldsFn ? await fieldsFn(rec) : []), ...(await sealFields(Q.wr, Q.sk, 22, msg, rec))], [[name + ' (inside)', msg], ['the record (on the wire)', rec]], note); sqBoard(sqNo + 1 === 4 && !mutual ? 5 : sqNo + 1, { mutual }); };
+  scenes.push(() => flight(3, 'encrypted_extensions', tlsEE(), 'Square 3. The first sealed square: EncryptedExtensions.', 'An empty list tonight, but sealed all the same. From here the Cat sees record lengths and nothing else.',
+    'EncryptedExtensions, sealed with the server handshake key', `Everything the Queen says after the hellos is ${sw.aead} under keys from the Handshake Secret. The outer record calls itself application_data (type 23); the true type (22) is the last byte inside.`, null, 'RFC 8446 §5.2. This is where the hybrid pays off: the sealing key came from both halves.'));
+  if (mutual) scenes.push(() => flight(4, 'certificate_request', tlsCR(schemes), 'Square 4. “And who are you?” The Queen asks for Alice\'s warrant.', 'Mutual authentication: a CertificateRequest listing the signatures she accepts.',
+    `CertificateRequest: ${schemes.length} signature_algorithms, ${hx16(TLS.SCHEMES[schemes[0]])} … ${hx16(TLS.SCHEMES[schemes[schemes.length - 1]])}`, 'Only in mutual TLS. Alice will answer with her own Certificate and CertificateVerify, sealed under her handshake key, before her Finished.', async () => [['certificate_request_context', 'empty', 'non-empty only for post-handshake authentication'], ['signature_algorithms', schemeListWords(schemes), 'what Alice may sign with']], ''));
+  scenes.push(() => flight(5, 'certificate', tlsCertMsg([Q.id.cert]), 'Square 5. The Queen\'s warrant: her Certificate.', `A self-signed ${sname} certificate for ${TLS.SERVER_NAME}. It says who she is. It does not, and cannot, protect the session.`,
+    `Certificate: one ${sname} certificate, ${Q.id.cert.length} B`, `The warrant proves identity, and only this evening's. Forge it next year and you can pretend to be the Queen next year; you still cannot open tonight's tea. Its key never touches the key schedule. ${W.pq ? 'An ML-DSA warrant protects against a future forger; the ML-KEM half above protects the recording.' : `An ${W.name} warrant is classical, and that is fine for tonight: the session is protected by the key exchange, not by the certificate.`}`,
+    async () => { const c = parseCert(Q.id.cert); return [['certificate_request_context', 'empty', ''], ['cert_data', Q.id.cert, `X.509 v3, subject CN=${c.subject}, ${certWords(c, W, scheme)}`], ['extensions (per certificate)', 'empty', 'OCSP staples and SCTs would go here']]; },
+    'Encrypted in TLS 1.3, which TLS 1.2 did not do: the Cat does not learn who the server is from the certificate (he still has the SNI).'));
+  scenes.push(async () => { const th = await H(Q.tr); const content = cvContent(th, true); const sig = await Q.id.sign(content); S.cvContent = content; S.sigLen = sig.length;
+    await flight(6, 'certificate_verify', tlsCV(scheme, sig), 'Square 6. The Queen signs the game so far: CertificateVerify.', `A ${sname} signature over the transcript hash, with her certificate's key. Proof that the warrant is hers, tonight, in this conversation.`,
+      `CertificateVerify: ${scheme} (${hx16(TLS.SCHEMES[scheme])}), ${sig.length}-byte signature over Transcript-Hash(ClientHello … Certificate)`, 'The signature binds her identity to both key_shares, because both are in the transcript. A man in the middle who swapped a key_share would change the hash and break the signature. Authentication happens here; confidentiality happened in square 2.',
+      async () => [['signature scheme', hx16(TLS.SCHEMES[scheme]) + ' ' + scheme, schemeDesc(scheme, W)], ['Transcript-Hash', th, `${sw.hash}(ClientHello … Certificate)`], ['signed content', content, '64 spaces ‖ "TLS 1.3, server CertificateVerify" ‖ 0x00 ‖ hash: the prefix makes it useless as any other kind of signature'], ['signature', sig, `${sig.length} B`]],
+      W.pq ? `An ${W.name} signature is ${sig.length} bytes where ECDSA P-256 takes about 72: the price of a post-quantum warrant is paid here, once per handshake.` : scheme.startsWith('rsa') ? `${W.name} is as classical as ECDSA: Shor breaks it too. It buys a longer wait, not a different ending.` : ED[scheme] ? `${W.name} is Edwards-curve ECDLP: Shor breaks it exactly as it breaks ECDSA.` : ''); });
+  scenes.push(async () => { const th = await H(Q.tr); const fk = await FK(Q.ks.s_hs); const vd = await VD(Q.ks.s_hs, th);
+    await flight(7, 'finished', tlsFin(vd), 'Square 7. The Queen\'s Finished.', 'An HMAC over the whole game so far, under a key only the two of them can have. If a single byte on the wire was changed, this will not match.',
+      'Finished: HMAC(finished_key(s_hs), Transcript-Hash(ClientHello … CertificateVerify))', 'The key confirmation. It proves she holds the same Handshake Secret, so she decapsulated and exchanged with the same shares Alice sent.',
+      async () => [['finished_key', fk, `HKDF-Expand-Label(s_hs, "finished", "", ${sw.len})`], ['Transcript-Hash', th, 'through CertificateVerify'], ['verify_data', vd, `${sw.hmac}(finished_key, hash)`]], '');
+    Q.thFin = await H(Q.tr); await tlsAppSecrets(Q.ks, Q.thFin); Q.appW = protector(await TK(Q.ks.s_ap)); Q.appR = protector(await TK(Q.ks.c_ap)); sq.holds('queen', `application secrets ready\nwaiting for Alice's Finished`); });
+  // Alice reads the flight
+  scenes.push(async () => { sq.spotlight('alice'); const got = []; let buf = NOTHING, cert = null, cvOk = false, finOk = false, scheme2 = '';
+    for (const rec of S.flight){ const r = await A.rd.open(rec); buf = cat(buf, r.data); const sp = splitHandshake(buf); buf = sp.rest;
+      for (const m of sp.msgs){ got.push(m.name);
+        if (m.name === 'certificate') cert = parseCertMsg(m.body)[0];
+        if (m.name === 'certificate_verify'){ scheme2 = SCHEME_NAME[(m.body[0] << 8) | m.body[1]]; cvOk = await sqVerifySig(cert, scheme2, cvContent(await H(A.tr), true), tlsReader(m.body.slice(2)).opaque(2)); }
+        if (m.name === 'finished') finOk = eq(m.body, await VD(A.ks.s_hs, await H(A.tr)));
+        if (m.name === 'certificate_request'){ A.cr = true; A.crSchemes = schemesOfCR(m.body); }
+        A.tr = cat(A.tr, m.whole); } }
+    const pinned = eq(cert, Q.id.cert); A.thFin = await H(A.tr); await tlsAppSecrets(A.ks, A.thFin); A.ok = cvOk && finOk && pinned;
+    sq.holds('alice', `warrant ${pinned ? 'recognised' : 'UNKNOWN'} · signature ${cvOk}\nFinished ${finOk}`);
+    sq.caption(A.ok ? 'Alice opens the squares one by one, and every check passes.' : 'Something in the Queen\'s flight does not check.', `She decrypts ${got.length} messages with the server handshake key, recognises the warrant, verifies the ${sname} signature over the transcript, and recomputes the Finished.`);
+    sq.add('alice', 'Alice', `Opens ${got.join(', ')}; warrant pinned: ${pinned}; CertificateVerify ${scheme2} → ${cvOk}; Finished → ${finOk}`, 'Three separate questions: is this certificate one I trust (the warrant), does its key sign this very conversation (CertificateVerify), and do we hold the same keys (Finished)? Only the last depends on the key exchange.', []);
+    sqDeep([['decrypted', got.join(' · '), 'one record each here; OpenSSL packs them into one or two'], ['the warrant', pinned ? 'recognised (pinned)' : 'unknown', 'Alice pins the Queen\'s self-signed certificate; a browser would build a chain to a root it trusts'],
+      ['CertificateVerify', String(cvOk), `${scheme2}: verified with the key inside the certificate over 64 spaces ‖ label ‖ 0 ‖ Transcript-Hash`], ['server Finished', String(finOk), 'HMAC(finished_key(s_hs), Transcript-Hash(… CertificateVerify))'],
+      ['Transcript-Hash through the Queen\'s Finished', A.thFin, 'the context for the application secrets'], ['client_application_traffic_secret_0', A.ks.c_ap, 'Derive-Secret(Master Secret, "c ap traffic", hash)'], ['server_application_traffic_secret_0', A.ks.s_ap, 'Derive-Secret(Master Secret, "s ap traffic", hash)'], ['exporter_master_secret', A.ks.exporter, '"exp master": for protocols that want keys of their own']], [], '');
+    if (!A.ok) throw new Error('the Queen\'s flight did not verify'); });
+  // Alice's side of mutual authentication
+  if (mutual) scenes.push(async () => { sq.spotlight('alice'); A.id = await sqIdentity('ecdsa_secp256r1_sha256', 'alice.looking-glass.wonderland'); S.cflight = [];
+    const cm = tlsCertMsg([A.id.cert]); S.msgs.push(['certificate', cm]); A.tr = cat(A.tr, cm); const r1 = await A.wr.seal(22, cm); S.cflight.push(r1);
+    const th = await H(A.tr); const content = cvContent(th, false); const sig = await A.id.sign(content); const cv = tlsCV('ecdsa_secp256r1_sha256', sig); S.msgs.push(['certificate_verify', cv]); A.tr = cat(A.tr, cv); const r2 = await A.wr.seal(22, cv); S.cflight.push(r2);
+    await send('c', [r1, r2], 'her warrant + signature');
+    sq.caption('Alice shows her own warrant, and signs.', 'The mirror image of squares 5 and 6, under her handshake key, with the client label.');
+    sq.add('alice', 'Alice → the Queen', `Certificate (ECDSA P-256, ${A.id.cert.length} B) and CertificateVerify over Transcript-Hash(… her Certificate)`, 'The same machinery the other way round, with "TLS 1.3, client CertificateVerify" in the signed content so a server signature can never be replayed as a client one.', [['Certificate record', r1], ['CertificateVerify record', r2]]);
+    sqDeep([['signed content', content, '64 spaces ‖ "TLS 1.3, client CertificateVerify" ‖ 0x00 ‖ hash'], ['signature', sig, 'ecdsa_secp256r1_sha256'], ['sealed with', A.wr.key, 'the client handshake write key']], [['her Certificate record', r1], ['her CertificateVerify record', r2]], ''); });
+  // Square 8: Alice's Finished
+  scenes.push(async () => { sq.spotlight('alice'); const th = await H(A.tr); const vd = await VD(A.ks.c_hs, th); const fin = tlsFin(vd); S.msgs.push(['finished', fin]); A.tr = cat(A.tr, fin); const rec = await A.wr.seal(22, fin); S.cflight = S.cflight || []; S.cflight.push(rec);
+    await send('c', rec, 'Finished, sealed');
+    // the Queen reads Alice's flight
+    let qOk = true; let qtr = Q.tr; for (const r of S.cflight){ const o = await Q.rd.open(r); for (const m of splitHandshake(o.data).msgs){ if (m.name === 'certificate') Q.acert = parseCertMsg(m.body)[0]; if (m.name === 'certificate_verify') qOk = qOk && await sqVerifySig(Q.acert, SCHEME_NAME[(m.body[0] << 8) | m.body[1]], cvContent(await H(qtr), false), tlsReader(m.body.slice(2)).opaque(2)); if (m.name === 'finished') qOk = qOk && eq(m.body, await VD(Q.ks.c_hs, await H(qtr))); qtr = cat(qtr, m.whole); } }
+    Q.ok = qOk; A.appW = protector(await TK(A.ks.c_ap)); A.appR = protector(await TK(A.ks.s_ap)); sqBoard(8, { mutual, crowned: qOk });
+    sq.holds('queen', `Alice's Finished ${qOk ? 'checks' : 'FAILS'}${mutual ? '\nand her warrant' : ''}`); sq.holds('alice', 'crowned: application keys');
+    sq.caption(qOk ? 'Square 8. Alice\'s Finished, and she is crowned.' : 'Square 8: the Queen rejects Alice\'s Finished.', 'Her HMAC over the whole game, under her handshake key. The Queen checks it, and both switch to the application traffic keys. “Queen Alice!”');
+    sq.add('alice', 'Alice → the Queen', `Finished: HMAC(finished_key(c_hs), Transcript-Hash(… ${mutual ? 'her CertificateVerify' : 'the Queen\'s Finished'})) → the Queen checks: ${qOk}`, 'The handshake is over. Both sides now use client_ and server_application_traffic_secret_0; the handshake keys are thrown away.', [['Finished record', rec]]);
+    sqDeep([['finished_key', await FK(A.ks.c_hs), `HKDF-Expand-Label(c_hs, "finished", "", ${sw.len})`], ['Transcript-Hash', th, mutual ? 'through her CertificateVerify' : 'through the Queen\'s Finished'], ['verify_data', vd, ''], ...(await sealFields(A.wr, { key: A.wr.key, iv: A.wr.iv }, 22, fin, rec))], [['her Finished record', rec]], '');
+    if (!qOk) throw new Error('the Queen could not verify Alice\'s flight'); });
+  // Tea
+  scenes.push(async () => { sq.spotlight('alice'); const msg = enc.encode('Tea for two'); const r1 = await A.appW.seal(23, msg); await send('c', r1, 'application_data');
+    const got = (await Q.appR.open(r1)).data; const reply = enc.encode(dec.decode(got).split('').reverse().join('')); const r2 = await Q.appW.seal(23, reply); await send('s', r2, 'application_data');
+    const back = (await A.appR.open(r2)).data; S.app = [dec.decode(got), dec.decode(back)];
+    await matrixFx($('sq-fx'), 'Tea for two', hex(r1.slice(5)), { fromLabel: 'plain', toLabel: 'record' });
+    sq.caption(`“${S.app[0]}”, and the Queen answers in looking-glass writing: “${S.app[1]}”.`, `Application data under the application traffic keys. From the Cat's side of the glass, a ${r1.length}-byte record each way and nothing else.`);
+    sq.add('queen', 'Alice ⇄ the Red Queen', `application_data: “${S.app[0]}” → “${S.app[1]}”`, `This is what the whole game protects. The teapot (${sw.aead}) is the same one a classical handshake would use; only the key in it came from a hybrid.`, [['Alice\'s record', r1], ['the Queen\'s record', r2]]);
+    sqDeep([['client_application_traffic_secret_0', A.ks.c_ap, ''], ['client write key / iv', cat(A.appW.key, A.appW.iv), 'HKDF-Expand-Label(c_ap, "key"/"iv")'], ['Alice\'s record', r1, 'type 23 outside, type 23 inside'], ['the Queen\'s record', r2, 'under the server application key']], [['Alice\'s record', r1], ['the Queen\'s record', r2]], '');
+    sqSizes(S.chRec.length, S.shRec.length, Q.id.cert.length, S.sigLen, G);
+    LAST.sq = { wire: S.wire, ok: A.ok && Q.ok };
+    if (!jabber){ sq.verdict(A.ok && Q.ok, A.ok && Q.ok ? `Queen Alice! A hybrid handshake: ${S.wire} bytes on the wire, every check passed.` : 'Something did not check.'); sq.spotlight(null); } });
+  // The Jabberwock
+  if (jabber) scenes.push(async () => { sq.spotlight('jabber'); const certRec = S.flight[mutual ? 2 : 1], appRec = S.records[S.records.length - 2][1];
+    const shor = ecdhShared(G.ecdh, Q.kx.xPriv, A.cs.xPub);   // stands in for Shor: the Jabberwock solves the discrete log from the two public values
+    const guess = m => cat(...G.parts.map(p => COMP[p].kind === 'kem' ? m : shor));
+    const tries = []; for (const [label, g] of [[`with ${X.name} broken, ML-KEM unknown (zeros)`, guess(ZERO32)], [`with ${X.name} broken, a random guess for ML-KEM`, guess(crypto.getRandomValues(new Uint8Array(32)))]]){
+      const ks = await SCHED(g, A.thSH); const p = protector(await TK(ks.s_hs)); p.seq = mutual ? 2 : 1; let opened = false; try { await p.open(certRec); opened = true; } catch (e){ opened = false; } tries.push([label, g, ks.handshake, opened]); }
+    const any = tries.some(t => t[3]); sq.holds('jabber', `ss_${X.name} ✓ (Shor)\nss_ML-KEM ✗ · opened: ${any ? 'YES' : 'nothing'}`); sq.holds('cat', `handed the recording\nto the Jabberwock`);
+    sq.caption(any ? 'The Jabberwock read the recording.' : 'Years later the Jabberwock wakes, and the recording stays shut.', `He breaks ${X.name} from the two public ${X.kind === 'ffdhe' ? 'values' : 'points'} (his quantum computer, played here by the Queen's own ${X.kind === 'ffdhe' ? 'exponent' : 'scalar'}). He still has no ML-KEM secret, so his Handshake Secret is wrong, and ${sw.aead} refuses every record.`);
+    sq.add('jabber', 'The Jabberwock', `Replays the Cat's recording: ss_${X.name} recovered, ss_ML-KEM missing → wrong Handshake Secret → the Certificate record ${any ? 'OPENED' : 'fails its tag'}; the tea stays in the pot`, `Harvest now, decrypt later, defeated by the one square that changed. Note what did not matter: the certificate (he can forge ${W.pq ? 'nothing there' : W.name} now, but only for new conversations) and the cipher suite (${sw.aead} was never the weak point).`, [['his guess at the shared secret', tries[0][1]]]);
+    sqDeep(tries.map(([l, g, hs, o]) => [l, hs, `Handshake Secret from ${kemFirst ? `${hex(g.slice(0, 4))}… ‖ ss_${X.name}` : `ss_${X.name} ‖ ${hex(g.slice(X.ss, X.ss + 4))}…`} → record ${o ? 'OPENED' : 'rejected: tag mismatch'}`]).concat([['the real Handshake Secret', A.ks.handshake, 'needs both halves'], ['recorded application_data', appRec, 'unread']]), [], `If the key_share had been ${X.name} alone, his Handshake Secret would have been right and every record would open: that is the classical game on the Looking-Glass House tab.`);
+    const ok = A.ok && Q.ok && !any; sq.verdict(ok, ok ? `Queen Alice, and the recording stays shut: ${S.wire} bytes on the wire, ${X.name} broken, ML-KEM held.` : 'Something is wrong: the Jabberwock read a hybrid recording.'); sq.spotlight(null); });
+  return scenes;
+}
+function sqSizes(chLen, shLen, certLen, sigLen, G){ const K = COMP[G.kem], X = COMP[G.ecdh]; drawBars('sq-bars', [
+  [`ClientHello, hybrid (${G.name})`, chLen, 'var(--cyan)'], [`ClientHello, classical (${X.name} alone)`, chLen - K.pub, 'var(--tangerine)'], ['ServerHello, hybrid', shLen, 'var(--cyan)'], ['ServerHello, classical', shLen - K.reply, 'var(--tangerine)'],
+  ['The Queen\'s certificate (either game)', certLen, 'var(--violet)'], ['Her CertificateVerify signature (either game)', sigLen, 'var(--violet)'], ['A Finished message (either game)', 4 + SUITES[$('sq-suite').value].hashLen, 'var(--lime)'], ['“Tea for two” as a record (either game)', 5 + 11 + 1 + 16, 'var(--lime)'] ]); }
+function sqReset(){ sq.ledgerReset(); sq.spotlight(null); ['alice', 'cat', 'queen', 'jabber'].forEach(w => sq.holds(w, '—')); stripReset($('sq-fx')); sqBoard(0, { mutual: $('sq-mutual').checked }); delete LAST.sq;
+  sq.caption('“It\'s a great huge game of chess.”', 'Press Play, or Step through one move at a time. Open any step to go down the rabbit hole.');
+  const W = WARRANTS[$('sq-sig').value], G = GROUP_TABLE[$('sq-group').value]; const ch = tlsClientHello(ZERO32, ZERO32, G.name, new Uint8Array(G.clientLen), DEFAULT_GROUPS[G.name], Object.keys(TLS.SCHEMES)); sqSizes(ch.length + 5, 5 + 4 + 2 + 32 + 33 + 3 + 2 + 4 + 2 + 2 + G.serverLen + 6, W.cert, W.sig, G); }
+const sqDriver = makeDriver('sq', sqScenes, sqReset, ['sq-sig', 'sq-mutual', 'sq-jabber', 'sq-group', 'sq-suite']);
+sqDriver.setOnError(e => sq.error('Something went wrong on the board: ' + e.message));
+
+// ============================ LOOKING-GLASS HOUSE: the same game three times ============================
+// tlsPlay runs one whole server-authenticated handshake and a cup of tea with the Eight Squares' own builders, and keeps
+// every object; the scenes reveal the three games side by side, and the Jabberwock gets the Cat's three recordings.
+const GH_KIND = [{ kind: 'classical', name: 'Classical', c: 'var(--tangerine)' }, { kind: 'hybrid', name: 'Hybrid', c: 'var(--cyan)' }, { kind: 'pure', name: 'Pure KEM', c: 'var(--pink)' }];
+const gameOf = (group, i) => { const G = GROUP_TABLE[group]; return { ...GH_KIND[i], name: G.kind === GH_KIND[i].kind ? GH_KIND[i].name : GROUP_KIND_NAME[G.kind], group, sub: `${G.parts.map(p => COMP[p].name).join(' + ')} · ${G.hex.toUpperCase().replace('0X', '0x')}` }; };
+const ghGames = () => [gameOf($('gh-classical').value, 0), gameOf($('gh-hybrid').value, 1), gameOf($('gh-pure').value, 2)];
+let GH_GAMES = [gameOf('x25519', 0), gameOf('X25519MLKEM768', 1), gameOf('MLKEM768', 2)];
+const GH_ROWS = ['ClientHello', 'ServerHello', 'EncryptedExtensions', 'Certificate', 'CertificateVerify', 'Finished, the Queen\'s', 'Finished, Alice\'s', '“Tea for two”', 'the reply'];
+async function tlsPlay(group, id, suite = S128){ const rnd = () => crypto.getRandomValues(new Uint8Array(32)); const P = { group, suite, suites: [suite.name, ...DEFAULT_SUITES.filter(s => s !== suite.name)], msgs: [], records: [] }; const H = tr => digest(suite.hash, tr), TK = s => trafficKeys(s, suite), VD = (s, th) => verifyData(s, th, suite);
+  const A = P.A = { cs: sqClientShare(group), random: rnd(), sid: rnd() }, Q = P.Q = { id, random: rnd() }; let tr = NOTHING; const add = (n, m) => { P.msgs.push([n, m]); tr = cat(tr, m); };
+  const ch = tlsClientHello(A.random, A.sid, group, A.cs.share, DEFAULT_GROUPS[group], Object.keys(TLS.SCHEMES), TLS.SERVER_NAME, P.suites); add('client_hello', ch); P.records.push(['c', plainRecord(22, ch, 0x0301)]);
+  Q.kx = sqServerShare(group, A.cs.share); const sh = tlsServerHello(Q.random, A.sid, group, Q.kx.share, suite); add('server_hello', sh); P.records.push(['s', plainRecord(22, sh)]);
+  P.thSH = await H(tr); A.kx = sqClientShared(A.cs, Q.kx.share); P.ks = await tlsSchedule(Q.kx.shared, P.thSH, suite); P.ksA = await tlsSchedule(A.kx.shared, P.thSH, suite); P.agree = eq(P.ks.handshake, P.ksA.handshake);
+  const wr = protector(await TK(P.ks.s_hs)), cw = protector(await TK(P.ksA.c_hs));
+  const seal = async (n, m) => { add(n, m); const r = await wr.seal(22, m); P.records.push(['s', r]); return r; };
+  await seal('encrypted_extensions', tlsEE()); await seal('certificate', tlsCertMsg([id.cert]));
+  const cvc = cvContent(await H(tr), true); P.sig = await id.sign(cvc); await seal('certificate_verify', tlsCV(id.scheme, P.sig)); P.cvOk = await sqVerifySig(id.cert, id.scheme, cvc, P.sig);
+  const thCV = await H(tr), vd = await VD(P.ks.s_hs, thCV); P.finOk = eq(vd, await VD(P.ksA.s_hs, thCV)); await seal('finished', tlsFin(vd));
+  await tlsAppSecrets(P.ks, await H(tr)); await tlsAppSecrets(P.ksA, await H(tr));
+  const cf = tlsFin(await VD(P.ksA.c_hs, await H(tr))); add('finished', cf); P.records.push(['c', await cw.seal(22, cf)]);
+  const aw = protector(await TK(P.ksA.c_ap)), qr = protector(await TK(P.ks.c_ap)), qw = protector(await TK(P.ks.s_ap));
+  const tea = await aw.seal(23, enc.encode('Tea for two')); P.records.push(['c', tea]); const got = dec.decode((await qr.open(tea)).data);
+  P.records.push(['s', await qw.seal(23, enc.encode(got.split('').reverse().join('')))]);
+  P.ok = P.agree && P.cvOk && P.finOk && got === 'Tea for two'; P.wire = P.records.reduce((a, [, r]) => a + r.length, 0); return P; }
+// The Jabberwock, from the recording alone: Shor hands him the ECDH secret when there is a classical half; nothing hands him ss_ML-KEM
+async function jabberTry(records, guess){ const out = { guess, opened: false }; const hellos = [records[0][1].slice(5), records[1][1].slice(5)]; const suite = SUITE_BY_CODE[parseServerHello(hellos[1].slice(4)).suite] || S128; const H = tr => digest(suite.hash, tr);
+  const ks = await tlsSchedule(guess, await H(cat(...hellos)), suite); out.handshake = ks.handshake;
+  const srv = records.filter(([d, r]) => d === 's' && r[0] === 23).map(([, r]) => r), cli = records.filter(([d, r]) => d === 'c' && r[0] === 23).map(([, r]) => r);
+  const rd = protector(await trafficKeys(ks.s_hs, suite)); const flight = [];
+  try { for (const r of srv.slice(0, 4)) flight.push((await rd.open(r)).data); out.opened = true; } catch (e){ out.opened = false; return out; }
+  out.cert = parseCertMsg(splitHandshake(flight[1]).msgs[0].body)[0]; out.subject = parseCert(out.cert).subject;
+  await tlsAppSecrets(ks, await H(cat(...hellos, ...flight)));   // he rebuilds the transcript from what he decrypted and walks on to the application keys
+  out.tea = dec.decode((await protector(await trafficKeys(ks.c_ap, suite)).open(cli[1])).data); out.reply = dec.decode((await protector(await trafficKeys(ks.s_ap, suite)).open(srv[srv.length - 1])).data); return out; }
+// what a dream hands him, in the group's wire order: the ECDH secret if Shor and there is a classical half, ss_ML-KEM if the surprise and there is a lattice half, zeros for whatever he lacks
+function dreamGuess(P, dream){ const G = GROUP_TABLE[P.group];
+  return cat(...G.parts.map(p => COMP[p].kind === 'kem' ? (dream.lattice ? P.Q.kx.ssM : new Uint8Array(32)) : (dream.shor ? ecdhShared(p, P.Q.kx.xPriv, P.A.cs.xPub) : new Uint8Array(COMP[p].ss)))); }
+async function ghJabber(P){ const G = GROUP_TABLE[P.group]; return { hasX: !!G.ecdh, hasM: !!G.kem, ...(await jabberTry(P.records, dreamGuess(P, { shor: true, lattice: false }))) }; }
+const gh = makeStage('gh', ['alice', 'cat', 'queen', 'jabber'], { newestFirst: true });
+const GH = { panes: GH_KIND.slice(0, 3).map(() => ({ at: 0, rows: [] })), shown: 0, plays: null };
+function ghRender(){ $('gh-tri').innerHTML = GH_GAMES.map((g, i) => { const p = GH.panes[i];
+  return `<div class="game" style="--c:${g.c}"><h4>${g.name}<small>${g.sub}</small></h4><div class="chess">${boardHtml(p.at, { mutual: false, crowned: p.crowned })}</div>
+    <dl>${p.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${p.jab ? `<div class="jab ${p.jab.opened ? 'opened' : 'shut'}">${p.jab.html}</div>` : ''}</div>`; }).join('');
+  const P = GH.plays; if (!P || !GH.shown){ $('gh-compare').innerHTML = ''; return; }
+  const sizes = P.map(p => p.records.map(([, r]) => r.length)); const rows = GH_ROWS.slice(0, GH.shown);
+  $('gh-compare').innerHTML = `<tr><th>record</th>${GH_GAMES.map(g => `<th style="color:${g.c}">${g.name}</th>`).join('')}</tr>` + rows.map((l, k) => { const v = sizes.map(s => s[k]); const jitter = GH.ecdsa && (k === 4) ? 2 : 0; const diff = Math.max(...v) - Math.min(...v) > jitter;   // ECDSA's DER (r, s) varies by a byte or two per signature
+    return `<tr class="${diff ? 'diff' : ''}"><td>${l}</td>${v.map(x => `<td class="n">${x} B</td>`).join('')}</tr>`; }).join('') +
+    (GH.shown === GH_ROWS.length ? `<tr class="total"><td>on the wire</td>${P.map(p => `<td class="n">${p.wire} B</td>`).join('')}</tr>` : ''); }
+const hel = p => p.records[0][1].length + p.records[1][1].length;
+function ghRows(f){ GH.panes.forEach((p, i) => p.rows.push(...f(GH.plays[i], GH_GAMES[i]))); }
+const shareWords = (G, side) => G.parts.map(p => COMP[p].kind === 'kem' ? (side === 'c' ? `${kemWord(p)} ek` : `${kemWord(p)} ct`) : (side === 'c' ? `${COMP[p].name} ${COMP[p].kind === 'ffdhe' ? 'value' : 'point'}` : `her ${COMP[p].name} ${COMP[p].kind === 'ffdhe' ? 'value' : 'point'}`)).join(' ‖ ');
+function ghScenes(){ const warrant = $('gh-warrant').value, W = WARRANTS[warrant], suite = SUITES[$('gh-suite').value], sw = suiteWords(suite); GH_GAMES = ghGames(); const scenes = []; let P; GH.ecdsa = W.scheme.startsWith('ecdsa');
+  const Gs = GH_GAMES.map(g => GROUP_TABLE[g.group]), Xs = Gs.map(G => G.ecdh ? COMP[G.ecdh] : null), Ks = Gs.map(G => G.kem ? COMP[G.kem] : null);
+  $('gh-cmpnote').textContent = GH.ecdsa ? 'An ECDSA signature is DER-encoded (r, s), so its length varies by a byte or two from one signature to the next, even with the same key: that is the only wobble in the CertificateVerify row, and it is not the key exchange.' : '';
+  scenes.push(async () => { gh.spotlight('queen'); gh.caption(`The Red Queen draws up one ${W.name} warrant for all three games${W.bits ? ' (an RSA key takes a moment to grow)' : ''}.`, `Then three games are played in full, in your browser, all with ${suite.name}. The steps below reveal them square by square.`);
+    const id = await sqIdentity(warrant, TLS.SERVER_NAME); P = GH.plays = []; for (const g of GH_GAMES) P.push(await tlsPlay(g.group, id, suite)); LAST.gh = Object.fromEntries(P.map(p => [p.group, { wire: p.wire, ok: p.ok }]));
+    gh.holds('queen', `${W.name} warrant\n${id.cert.length} B, the same in all three`); gh.holds('alice', 'three boards'); ghRender();
+    gh.add('queen', 'The Red Queen', `One ${W.name} certificate (${id.cert.length} B) for all three games; three handshakes played in full`, 'Holding the warrant fixed is the point: whatever happens differently in the three games, the certificate cannot be the reason.', [['the warrant', id.cert]]);
+    ghDeep(P.map((p, i) => [`${GH_GAMES[i].name}: all checks`, `${p.ok}`, `keys agree ${p.agree} · CertificateVerify ${p.cvOk} · Finished ${p.finOk} · ${p.records.length} records`]), [['the warrant', id.cert]], ''); });
+  scenes.push(async () => { gh.spotlight('alice'); GH.panes.forEach(p => { p.at = 2; }); GH.shown = 1;
+    ghRows((p, g) => [['supported_groups', DEFAULT_GROUPS[p.group].join(', ')], ['key_share out', `<b>${p.A.cs.share.length} B</b> ${shareWords(GROUP_TABLE[p.group], 'c')}`]]); ghRender();
+    await gh.courier('alice', 'queen', 'three ClientHellos'); gh.holds('cat', 'three ClientHellos');
+    gh.caption('Square 1, three times. The first difference is Alice\'s key_share.', `${P.map(p => p.A.cs.share.length).join(' / ')} bytes: ${P.map(p => shareWords(GROUP_TABLE[p.group], 'c')).join('; ')}. Everything else in the three ClientHellos is the same shape.`);
+    gh.add('alice', 'Alice → the Queen, ×3', `ClientHello: key_share ${P.map((p, i) => `${GH_GAMES[i].name.toLowerCase()} ${p.A.cs.share.length} B`).join(', ')}`, `Only the supported_groups list and the key_share differ. The cipher suites (${suite.name} first), the signature algorithms and the server name are identical in all three.`, P.map((p, i) => [`${GH_GAMES[i].name} ClientHello`, p.records[0][1]]));
+    ghDeep(P.map((p, i) => [`${GH_GAMES[i].name}: key_share`, p.A.cs.share, `group ${GROUP_TABLE[p.group].hex}; supported_groups ${DEFAULT_GROUPS[p.group].map(g => hx16(TLS.GROUPS[g])).join(', ')}`]), P.map((p, i) => [`${GH_GAMES[i].name} ClientHello record`, p.records[0][1]]), `The hybrid and pure ClientHellos no longer fit in one ~1460-byte TCP segment; the classical one (${P[0].records[0][1].length} B) ${P[0].records[0][1].length < 1460 ? 'does' : 'does not either: a finite-field value is as long as its prime'}.`); });
+  scenes.push(async () => { gh.spotlight('queen'); GH.panes.forEach(p => { p.at = 3; }); GH.shown = 2;
+    ghRows(p => { const G = GROUP_TABLE[p.group]; return [['key_share back', `<b>${p.Q.kx.share.length} B</b> ${shareWords(G, 's')}`], ['the Queen', G.kind === 'classical' ? `${G.ecdhName} (a DH)` : G.kind === 'pure' ? 'Encaps (a KEM)' : `Encaps and ${G.ecdhName}`]]; }); ghRender();
+    await gh.courier('queen', 'alice', 'three ServerHellos'); gh.holds('cat', 'hellos: every public value\nof all three games');
+    gh.caption('Square 2, three times. The Queen answers in kind.', 'A point for a point (Diffie-Hellman), a ciphertext for a key (a KEM), or both. This is the last square the Cat can read in any game.');
+    gh.add('queen', 'The Red Queen → Alice, ×3', `ServerHello: key_share ${P.map((p, i) => `${GH_GAMES[i].name.toLowerCase()} ${p.Q.kx.share.length} B`).join(', ')}`, 'In the classical game both sides do the same thing. In the KEM games they do not: Alice holds a key pair and the Queen only encapsulates to it, which is why the two directions carry different sizes.', P.map((p, i) => [`${GH_GAMES[i].name} ServerHello`, p.records[1][1]]));
+    ghDeep(P.map((p, i) => [`${GH_GAMES[i].name}: key_share back`, p.Q.kx.share, shareDesc(GROUP_TABLE[p.group], 's') + ' = ' + shareSizes(GROUP_TABLE[p.group], 's')]), P.map((p, i) => [`${GH_GAMES[i].name} ServerHello record`, p.records[1][1]]), ''); });
+  scenes.push(async () => { gh.spotlight('alice'); GH.panes.forEach(p => { p.at = 3; });
+    ghRows(p => [['shared secret', `<b>${p.ks.shared.length} B</b> ${ssDesc(GROUP_TABLE[p.group])}`], ['Handshake Secret', `${hex(p.ks.handshake.slice(0, 6))}…`]]); ghRender();
+    gh.caption('The key schedule, three times: the same ladder with a different first rung.', `HKDF-Extract (${sw.hash}) takes ${P.map(p => p.ks.shared.length).join(', ')} bytes of shared secret and produces a Handshake Secret. From here the three games are indistinguishable in shape.`);
+    gh.add('alice', 'Alice and the Queen, ×3', `Handshake Secret = HKDF-Extract(derived, shared secret of ${P.map(p => p.ks.shared.length).join(' / ')} B); both sides agree in every game: ${P.every(p => p.agree)}`, 'The key schedule does not know or care which group produced its input. That is why TLS could add hybrids and pure KEMs without changing it: the only change is what goes in at the Handshake Secret.', []);
+    ghDeep(P.flatMap((p, i) => [[`${GH_GAMES[i].name}: shared secret`, p.ks.shared, ''], [`${GH_GAMES[i].name}: Handshake Secret`, p.ks.handshake, 'HKDF-Extract(Derive-Secret(Early Secret, "derived", ""), shared secret)']]), [], `The Early Secret and the "derived" salt are the same ${sw.len} bytes in all three games (no PSK). The Handshake Secrets differ because the shared secrets do.`); });
+  scenes.push(async () => { gh.spotlight('queen'); GH.panes.forEach(p => { p.at = 7; }); GH.shown = 6;
+    ghRows(p => [['sealed flight', `${p.records.slice(2, 6).map(([, r]) => r.length).join(' + ')} B`], ['CertificateVerify', `${p.Q.id.scheme}, ${p.sig.length} B`]]); ghRender();
+    await gh.courier('queen', 'alice', 'three sealed flights'); gh.holds('cat', 'three flights of sealed records');
+    gh.caption('Squares 3 to 7, three times. The Queen\'s sealed flight is the same size in every game.', `EncryptedExtensions, the ${W.name} certificate, its CertificateVerify and the Finished, each sealed with ${sw.aead}: the records are the same length whatever the key exchange was, because none of them carries it.`);
+    gh.add('queen', 'The Red Queen → Alice, ×3', `EncryptedExtensions, Certificate (${P[0].Q.id.cert.length} B), CertificateVerify (${P.map(p => p.sig.length).join(' / ')} B), Finished: sealed under three different server handshake keys`, 'Three different Handshake Secrets, so three different keys, but the same messages inside: the certificate does not know which group was used, and neither does the signature, except through the transcript hash it signs.', P.map((p, i) => [`${GH_GAMES[i].name} Certificate record`, p.records[3][1]]));
+    ghDeep(P.flatMap((p, i) => [[`${GH_GAMES[i].name}: server handshake key`, p.ks.s_hs, 'differs in every game'], [`${GH_GAMES[i].name}: CertificateVerify signature`, p.sig, `${p.Q.id.scheme} over Transcript-Hash(ClientHello … Certificate), so it covers the key_shares too`]]), [], ''); });
+  scenes.push(async () => { gh.spotlight('alice'); GH.panes.forEach(p => { p.at = 8; p.crowned = true; }); GH.shown = GH_ROWS.length;
+    ghRows(p => [['Finished, both', `${p.finOk} / ${p.ok}`], ['on the wire', `<b>${p.wire} B</b>`]]); ghRender();
+    await gh.courier('alice', 'queen', 'three Finished, three teas'); gh.holds('alice', 'crowned, three times'); gh.holds('queen', 'three cups of tea');
+    gh.caption('Square 8, three times, and tea. Every game ends the same way.', `“Queen Alice!” three times over. The only rows that differed were the two hellos${GH.ecdsa ? ' (and ECDSA\'s byte of wobble)' : ''}.`);
+    gh.add('alice', 'Alice ⇄ the Queen, ×3', `Finished checks in all three: ${P.every(p => p.finOk)}; “Tea for two” answered in all three: ${P.every(p => p.ok)}; ${P.map(p => p.wire).join(' / ')} bytes on the wire`, 'The cost of the second half is paid in the two hellos and nowhere else. Every sealed record after them is the same size in all three games.', []);
+    ghDeep(P.map((p, i) => [`${GH_GAMES[i].name}: on the wire`, `${p.wire} B`, `${p.records.length} records`]), [], ''); });
+  scenes.push(async () => { gh.spotlight('jabber'); gh.holds('cat', 'handed all three recordings\nto the Jabberwock'); const J = []; for (const p of P) J.push(await ghJabber(p));
+    GH.panes.forEach((pane, i) => { const j = J[i]; pane.jab = { opened: j.opened, html: j.opened ? `<b>OPENED</b>: CN=${escHtml(j.subject)}, “${escHtml(j.tea)}” / “${escHtml(j.reply)}”` : `<b>shut</b>: ${j.hasM ? 'no ss_ML-KEM' : 'no secret at all'}` }; }); ghRender();
+    const ok = J[0].opened && !J[1].opened && !J[2].opened && P.every(p => p.ok); gh.holds('jabber', J.map((j, i) => `${GH_GAMES[i].name.toLowerCase()}: ${j.opened ? 'OPENED' : 'shut'}`).join('\n'));
+    gh.caption(ok ? 'Years later the Jabberwock wakes. One recording opens; two stay shut.' : 'Something is wrong with the Jabberwock\'s results.', `Shor hands him ss_${Xs[0].name} from the two public ${Xs[0].kind === 'ffdhe' ? 'values' : 'points'}. In the classical game that is the whole secret. In the hybrid it is half, and half is nothing. In the ${GH_GAMES[2].name.toLowerCase()} game there was no classical half to take. ${W.pq ? 'The ML-DSA warrant kept him from forging the Queen as well, but that was never what opened the recording.' : `And the classical ${W.name} warrant did not hurt the other two.`}`);
+    gh.add('jabber', 'The Jabberwock', `Classical: ${J[0].opened ? 'OPENED (the warrant and the tea)' : 'shut'} · Hybrid: ${J[1].opened ? 'OPENED' : 'shut'} · Pure KEM: ${J[2].opened ? 'OPENED' : 'shut'}`, `Harvest now, decrypt later, played three times. In the classical game the key exchange was ${Xs[0].name} alone, so Shor gives him the whole secret, and with it every record: the certificate (sealed in TLS 1.3, but not from him) and the tea. In the hybrid game he gets half a secret, which is worth nothing. In the pure game he gets nothing at all. ${!W.pq ? `He can also forge ${W.name} signatures now, but only for new conversations; that is why certificates can migrate later than key exchange.` : ''}`, J[0].opened ? [['the classical recording, decrypted: the warrant', J[0].cert]] : []);
+    ghDeep(J.map((j, i) => [`${GH_GAMES[i].name}: his shared secret`, j.guess.length ? j.guess : '(nothing)', `${j.hasX ? `ss_${Xs[i].name} from Shor` : 'no classical half'}${j.hasM ? ' ‖ zeros where ss_ML-KEM should be' : ''} → ${j.opened ? 'the right Handshake Secret' : 'a wrong Handshake Secret'}`]), [], '');
+    gh.verdict(ok, ok ? 'Only the classical game opened. The one square that differed decided everything; the warrant and the teapot decided nothing.' : 'Something is wrong: the Jabberwock\'s results do not match the story.'); gh.spotlight(null); });
+  return scenes; }
+function ghDeep(fields, dumps, note){ sqDeep(fields, dumps, note, 'gh'); }
+function ghReset(){ gh.ledgerReset(); gh.spotlight(null); ['alice', 'cat', 'queen', 'jabber'].forEach(w => gh.holds(w, '—')); GH_GAMES = ghGames(); GH.panes = GH_KIND.slice(0, 3).map(() => ({ at: 0, rows: [] })); GH.shown = 0; GH.plays = null; delete LAST.gh; ghRender();
+  gh.caption('“Let\'s pretend the glass has got all soft like gauze, so that we can get through.”', 'Press Play, or Step: each step moves all three games one phase on.'); }
+const ghDriver = makeDriver('gh', ghScenes, ghReset, ['gh-warrant', 'gh-suite', 'gh-classical', 'gh-hybrid', 'gh-pure']);
+ghDriver.setOnError(e => gh.error('Something went wrong in Looking-Glass House: ' + e.message));
+$('gh-depth').addEventListener('change', () => sqApplyDepth($('gh-steps'), 'gh'));
+
+// ============================ QUEEN ALICE: TLS 1.3 with ML-KEM alone ============================
+// The Eight Squares' builders with a pure group: one ML-KEM key pair on Alice's side, one Encaps on the Queen's, a
+// 32-byte secret, no classical half. The Queens' examination is FIPS 203 §7.2 (the encapsulation key check) and §7.3
+// (the ciphertext check and implicit rejection), run for real; the Jabberwock dreams three dreams over three recordings.
+const Q_MLKEM = 3329;
+// FIPS 203 §7.2: ByteEncode12(ByteDecode12(ek)) must equal ek, which is to say every 12-bit coefficient of t̂ is below q
+function ekModulusCheck(ek){ const bad = [], k = (ek.length - 32) / 384; for (let p = 0; p < k; p++) for (let i = 0; i < 256; i += 2){ const o = p * 384 + (i >> 1) * 3;
+    const a = ek[o] | ((ek[o + 1] & 15) << 8), b = (ek[o + 1] >> 4) | (ek[o + 2] << 4); if (a >= Q_MLKEM) bad.push([p, i, a]); if (b >= Q_MLKEM) bad.push([p, i + 1, b]); } return bad; }
+const ALERT = { bad_record_mac: 20, illegal_parameter: 47 };
+const tlsAlert = desc => plainRecord(21, new Uint8Array([2, desc]));   // level 2 = fatal
+const DREAMS = [{ name: 'Shor', sub: 'a quantum computer: every classical half falls', shor: true, lattice: false }, { name: 'A lattice surprise', sub: 'a mathematical break of ML-KEM; none is known', shor: false, lattice: true },
+  { name: 'Both at once', sub: 'Shor and the lattice surprise', shor: true, lattice: true }];
+// what each dream must open, per recording kind: the classical, the hybrid and the pure
+const dreamWant = (d, G) => G.parts.every(p => COMP[p].kind === 'kem' ? d.lattice : d.shor);
+const qa = makeStage('qa', ['alice', 'cat', 'queen', 'jabber'], { newestFirst: true });
+function qaBoard(at, opts = {}){ $('qa-board').innerHTML = boardHtml(at, { mutual: false, ...opts }); }
+function qaDeep(fields, dumps = [], note = ''){ sqDeep(fields, dumps, note, 'qa'); }
+const QA_SILENT = ['x25519', 'X25519MLKEM768'];   // the classical and hybrid games the Cat also recorded, with the same warrant
+const QA_DREAMS = DREAMS;   // Shor, the lattice surprise, both
+const qaGames = (pure = $('qa-group').value) => [gameOf(QA_SILENT[0], 0), gameOf(QA_SILENT[1], 1), gameOf(pure, 2)];
+// one dreams table for every tab that has one: rows of dreams, columns of games, OPENED/shut computed for real; `mine` highlights one row
+function dreamsTable(id, dreams, games, rows, mine = -1){ $(id).innerHTML = `<tr><th>he dreams of…</th>${games.map(g => `<th style="color:${g.c}">${g.name}<small style="display:block;font-weight:normal">${g.sub}</small></th>`).join('')}</tr>` +
+  dreams.map((d, i) => `<tr${i === mine ? ' class="mine"' : ''}><td>${d.name}<small>${d.sub}</small></td>${games.map((g, k) => { const r = rows && rows[i] && rows[i][k]; return `<td class="n ${r ? (r.opened ? 'opened' : 'shut') : ''}">${r ? (r.opened ? 'OPENED' : 'shut') : '?'}</td>`; }).join('')}</tr>`).join(''); }
+function qaDreams(rows, pure = $('qa-group').value){ dreamsTable('qa-dreams', QA_DREAMS, qaGames(pure), rows); }
+function qaScenes(){
+  const warrant = $('qa-sig').value, W = WARRANTS[warrant], scheme = W.scheme, exam = $('qa-exam').value, jabber = $('qa-jabber').checked, group = $('qa-group').value, G = GROUP_TABLE[group], K = COMP[G.kem], groups = DEFAULT_GROUPS[group], schemes = Object.keys(TLS.SCHEMES);
+  const suite = SUITES[$('qa-suite').value], suites = [suite.name, ...DEFAULT_SUITES.filter(s => s !== suite.name)], sw = suiteWords(suite), H = tr => digest(suite.hash, tr), TK = s => trafficKeys(s, suite), VD = (s, th) => verifyData(s, th, suite), FK = s => finishedKey(s, suite), SCHED = (ss, th) => tlsSchedule(ss, th, suite);
+  const sname = W.name, S = { msgs: [], records: [], wire: 0 }, Q = { tr: NOTHING }, A = { tr: NOTHING }, r32 = () => crypto.getRandomValues(new Uint8Array(32)); const EKL = K.pub, CTL = K.reply, dkPke = 384 * K.k;
+  const send = async (dir, recs, label) => { for (const rec of [].concat(recs)){ S.records.push([dir, rec]); S.wire += rec.length; } qa.holds('cat', `${S.records.length} record${S.records.length > 1 ? 's' : ''} · ${S.wire} B\nevery byte kept`); await qa.courier(dir === 'c' ? 'alice' : 'queen', dir === 'c' ? 'queen' : 'alice', label); };
+  const scenes = [];
+  // Alice's one key
+  scenes.push(async () => { qaBoard(1); qa.spotlight('alice'); A.cs = sqClientShare(group); A.random = r32(); A.sid = r32(); const dk = A.cs.kem.secretKey; A.hek = dk.slice(dk.length - 64, dk.length - 32); A.z = dk.slice(dk.length - 32);
+    if (exam === 'ek-modulus'){ const bad = new Uint8Array(A.cs.share); bad[0] = 0x01; bad[1] = (bad[1] & 0xf0) | 0x0d; A.cs.share = bad; }   // coefficient 0 of t̂[0] written as 0xD01 = 3329 = q: the number 0, in a spelling FIPS 203 forbids
+    qa.holds('alice', `${K.name} dk, nothing else\nkey_share ${A.cs.share.length} B`);
+    qa.caption('Before her first move, Alice makes one key.', `An ${K.name} key pair and nothing else: no classical scalar, no fallback. The crown will be hers alone, and so will the risk.`);
+    qa.add('alice', 'Alice', `Makes an ${K.name} key pair from a 64-byte seed`, `The encapsulation key ek (${EKL} B) goes into her first message. The decapsulation key dk (${K.dk} B) stays with her; its last 32 bytes, z, are her answer for any ciphertext that turns out to be wrong.`, [['ek', A.cs.kem.publicKey]]);
+    qaDeep([['seed (d ‖ z)', A.cs.kemSeed, 'the whole private key: 64 random bytes; FIPS 203 KeyGen grows everything from d, and keeps z'], ['ek', A.cs.kem.publicKey, `t̂ (${K.k} × 384 B, twelve bits per coefficient) ‖ ρ (32 B): ${EKL} B`],
+      ['dk = dk_PKE ‖ ek ‖ H(ek) ‖ z', dk, `${dkPke} + ${EKL} + 32 + 32 = ${K.dk} B, kept`], ['H(ek)', A.hek, 'SHA3-256(ek), stored in dk; the Queen will fold the same hash into the secret'], ['z', A.z, 'the implicit-rejection secret: what Decaps answers with when a ciphertext is wrong'],
+      [`key_share for ${G.hex}`, A.cs.share, exam === 'ek-modulus' ? 'ek with its first coefficient written as 3329 = q, which is 0 spelled wrongly' : `ek alone, ${EKL} B: no classical point after it`]],
+      [['ek', A.cs.share]], 'On the Eight Squares Alice made two keys. Here the whole key exchange rests on one lattice problem, which is the pure game\'s bargain: nothing to break if ML-KEM holds, nothing to fall back on if it does not.'); });
+  // Square 1: ClientHello
+  scenes.push(async () => { qa.spotlight('alice'); A.ch = tlsClientHello(A.random, A.sid, group, A.cs.share, groups, schemes, TLS.SERVER_NAME, suites); S.msgs.push(['client_hello', A.ch]); Q.tr = A.ch; A.tr = A.ch; S.chRec = plainRecord(22, A.ch, 0x0301);
+    qa.caption('Square 1. The ClientHello, with one group and one key_share.', `supported_groups names ${group} and nothing else: ${S.chRec.length} bytes, ${EKL} of them the ek. A Queen who cannot speak ML-KEM has no group to retry with; the handshake would simply fail.`);
+    await send('c', S.chRec, `ClientHello ${S.chRec.length} B`);
+    qa.add('alice', 'Alice → the Queen', `ClientHello: TLS 1.3, ${suites.length} cipher suites (${suite.name} first), groups ${group} only, key_share ${A.cs.share.length} B`, 'The pure client offers no classical group. That is the choice this tab is about: nothing to fall back on if ML-KEM fails, nothing for a quantum computer to break if it holds. Everything here is readable, the Cat included; the key_share is public-key material and reading it is harmless.', [['ClientHello record', S.chRec]]);
+    qaDeep([...recHdr(S.chRec), ['msg_type, length', A.ch.slice(0, 4), `1 = client_hello; ${A.ch.length - 4} bytes follow`], ['legacy_version', A.ch.slice(4, 6), '0x0303, frozen for middleboxes; the real version is in supported_versions'], ['random', A.random, '32 fresh bytes; they end up in every transcript hash'],
+      ['legacy_session_id', A.sid, '32 random bytes: middlebox compatibility mode (§D.4)'], ['cipher_suites', cat(...suites.map(s => t16(SUITES[s].code))), `${suites.map(s => hx16(SUITES[s].code) + ' ' + s).join(', ')}: the AEAD and the hash, never the key exchange`], ['server_name', TLS.SERVER_NAME, 'SNI, in the clear'], ['supported_versions', '0x0304', 'TLS 1.3'],
+      ['supported_groups', `${G.hex} ${group}`, 'one entry. A HelloRetryRequest can only name a group from this list, so there is no classical retry'], ['signature_algorithms', schemeListWords(schemes), 'what she accepts in the Queen\'s CertificateVerify: a separate choice from the key exchange'],
+      ['key_share: group', G.hex, `${group}, draft-ietf-tls-mlkem`], ['key_share: ek', A.cs.share, `the encapsulation key, ${EKL} B, and nothing after it`]],
+      [['the ClientHello record', S.chRec]], `A hybrid ClientHello would be 32 bytes longer (an X25519 point); a classical one ${EKL - 32} bytes shorter. Like the hybrid, this one no longer fits in a single TCP segment.`);
+    qaBoard(2); });
+  // The Queens' examination, then Encaps
+  scenes.push(async () => { qa.spotlight('queen'); Q.id = await sqIdentity(warrant, TLS.SERVER_NAME); Q.random = r32(); const ek = A.cs.share; const lenOk = ek.length === EKL, bad = lenOk ? ekModulusCheck(ek) : [];
+    const examFields = [['“Can you do Addition?” the length', `${ek.length} B`, lenOk ? `${EKL}, as ${G.hex} requires` : 'wrong: illegal_parameter'], ['“Can you do Division?” the modulus check', bad.length ? `coefficient ${bad[0][1]} of t̂[${bad[0][0]}] is ${bad[0][2]}, not below q` : `every one of the ${256 * K.k} coefficients of t̂ is below q = 3329`, 'FIPS 203 §7.2: ByteEncode₁₂(ByteDecode₁₂(ek)) must equal ek']];
+    if (!lenOk || bad.length){ const al = tlsAlert(ALERT.illegal_parameter); await send('s', al, 'alert: illegal_parameter'); qa.holds('queen', 'refused the ek\nillegal_parameter'); qa.holds('alice', 'failed the examination');
+      qa.caption('The Red Queen refuses Alice\'s key.', `One coefficient of her ek is written as ${bad[0][2]}, which is q itself: it means 0, but it is not how 0 is written. FIPS 203 §7.2 says refuse, and draft-ietf-tls-mlkem makes that an illegal_parameter alert.`);
+      qa.add('queen', 'The Red Queen → Alice', 'alert(fatal, illegal_parameter): the encapsulation key check failed', 'Why refuse a key that is merely spelled oddly? Because H(ek) goes into the shared secret. If two byte strings could name one key, one key would have two hashes, and “the secret is bound to this exact key” would stop being true. noble refuses it too (“wrong publicKey modulus”): a good implementation never reaches Encaps.', [['the alert record', al]]);
+      qaDeep([...examFields, ['the ek as sent', ek, 'byte 0 = 0x01 and the low nibble of byte 1 = 0xD: coefficient 0 of t̂[0] reads 0xD01 = 3329'], ...recHdr(al), ['alert', al.slice(5), 'level 2 (fatal), description 47 (illegal_parameter)']], [['the alert record', al]], 'RFC 8446 §6.2: after a fatal alert the connection is closed; nothing was derived, nothing was sealed.');
+      qa.verdict(true, 'Off with her key! The examination caught an ek that FIPS 203 forbids, before any secret was made.'); qa.spotlight(null); return; }
+    Q.kx = sqServerShare(group, ek); Q.hek = sha3_256(ek); qa.holds('queen', `passed her: Encaps\nss 32 B, ct ${CTL} B`);
+    await matrixFx($('qa-fx'), hex(Q.kx.m), hex(Q.kx.ct), { fromLabel: 'm', toLabel: 'ct' });
+    qa.caption('The Queens examine the key, then the Red Queen locks a secret inside it.', 'Length, then the modulus check, and Alice passes. Then Encaps: a random m, the hash of Alice\'s key folded in, a ciphertext out. She never makes a key of her own.');
+    qa.add('queen', 'The Red Queen', `Examines ek (FIPS 203 §7.2: length, modulus), then ${K.name} Encaps(ek) → ct, ss`, 'A KEM is not a meeting of equals. Alice offered a lock; the Queen chose the secret (from her m), locked it in, and sends the box. Only Alice\'s dk opens it. Because the Queen alone chose the randomness, TLS leans on the transcript and both Finished messages to bind the result to both of them; that is also why a KEM cannot simply stand in for Diffie-Hellman in every protocol.', [['ss_ML-KEM (kept)', Q.kx.ssM], ['ct', Q.kx.ct]]);
+    qaDeep([...examFields, ['m', Q.kx.m, 'FIPS 203 Encaps: 32 random bytes'], ['H(ek)', Q.hek, `SHA3-256 of Alice's ek; equal to the copy in her dk: ${eq(Q.hek, A.hek)}`], ['(K, r) = G(m ‖ H(ek))', 'SHA3-512, split 32 + 32', 'K is the secret, r the encryption randomness: the secret is bound to this exact ek'],
+      ['ct = Encrypt(ek, m; r)', Q.kx.ct, `${CTL} B: u (${K.k} × ${K.du * 32}) ‖ v (${K.dv * 32}); only dk opens it`], ['ss_ML-KEM = K', Q.kx.ssM, '32 B: the whole shared secret'], ['server key_share', Q.kx.share, `ct alone, ${CTL} B`]],
+      [['ct', Q.kx.ct]], 'In the hybrid game the Queen also ran a classical exchange here and had two secrets. Here she runs nothing else: one ciphertext, one secret, and the key schedule will take 32 bytes, as in the classical game.'); });
+  if (exam === 'ek-modulus') return scenes;
+  // Square 2: ServerHello, and perhaps the Cat's paw
+  scenes.push(async () => { qa.spotlight('queen'); Q.sh = tlsServerHello(Q.random, A.sid, group, Q.kx.share, suite); S.msgs.push(['server_hello', Q.sh]); Q.tr = cat(Q.tr, Q.sh); S.shRec = plainRecord(22, Q.sh);
+    const ctAt = S.shRec.length - 6 - CTL; let wire = S.shRec; if (exam === 'ct-flip'){ wire = new Uint8Array(S.shRec); S.flipAt = ctAt + 500; wire[S.flipAt] ^= 1; }   // the ciphertext sits just before the 6-byte supported_versions extension
+    qa.caption(exam === 'ct-flip' ? 'Square 2. The ServerHello, and the Cat\'s paw on the wire.' : 'Square 2. The ServerHello: her random, the suite, and the box.', `${S.shRec.length} bytes, ${CTL} of them the ciphertext. ${exam === 'ct-flip' ? 'One bit of the ciphertext is flipped on its way to Alice. Nobody has noticed yet.' : 'The last message anyone can read; from the next square on, everything is sealed.'}`);
+    await send('s', wire, `ServerHello ${wire.length} B`); A.shWire = wire; A.tr = cat(A.tr, wire.slice(5));
+    qa.add('queen', 'The Red Queen → Alice', `ServerHello: ${suite.name}, ${group}, key_share ${Q.kx.share.length} B`, 'The Cat now holds ek and ct: the lock and the locked box. Nothing known, quantum or classical, opens the box without dk. In the classical game he held two points and needed a discrete logarithm; here he holds a lattice problem.', [['ServerHello record', S.shRec]]);
+    if (exam === 'ct-flip') qa.add('cat', 'The Cheshire Cat', `Flips one bit of byte ${S.flipAt} of the record, inside ct`, 'A single bit, in a ciphertext with no integrity tag of its own. Decaps will not complain about it; the record layer will, one square later.', [['ServerHello as Alice receives it', wire]]);
+    qaDeep([...recHdr(S.shRec), ['msg_type, length', Q.sh.slice(0, 4), '2 = server_hello'], ['random', Q.random, 'her 32 bytes'], ['legacy_session_id_echo', A.sid, 'Alice\'s 32 bytes, echoed'], ['cipher_suite', t16(suite.code), `${suite.name}: ${sw.hash} for the transcript and HKDF, ${sw.aead} for the records`], ['key_share: group', G.hex, `${group}, as Alice offered`],
+      ['key_share: ct', Q.kx.ct, `${CTL} B${exam === 'ct-flip' ? ', as the Queen sent it' : ''}`], ...(exam === 'ct-flip' ? [['ct as Alice receives it', wire.slice(ctAt, ctAt + CTL), `byte ${S.flipAt - ctAt} of the ciphertext differs by one bit`]] : []), ['supported_versions', '0x0304', 'this is what says TLS 1.3']],
+      [['the ServerHello record', wire]], `A classical ServerHello would be ${S.shRec.length - CTL + 32} bytes, a hybrid one 32 bytes longer than this. In the pure game the ciphertext is the entire key_share.`);
+    qaBoard(3); });
+  // The key schedule, at the Queen
+  scenes.push(async () => { qa.spotlight('queen'); Q.thSH = await H(Q.tr); Q.ks = await SCHED(Q.kx.shared, Q.thSH); Q.sk = await TK(Q.ks.s_hs); Q.ck = await TK(Q.ks.c_hs); Q.wr = protector(Q.sk); Q.rd = protector(Q.ck);
+    qa.holds('queen', `handshake secret ${hex(Q.ks.handshake.slice(0, 4))}…\nkeys for squares 3–7`);
+    qa.caption('Where the whisper goes: the key schedule.', 'HKDF-Extract pours the 32-byte secret into the Handshake Secret. Everything protected from here on descends from it, and nothing else in the handshake does.');
+    qa.add('queen', 'The Red Queen', 'Key schedule: Early Secret → Handshake Secret = HKDF-Extract(derived, ss_ML-KEM) → client and server handshake traffic secrets → keys', `The ladder does not know which group fed it. The classical game pours in 32 bytes from X25519, the hybrid 64, the pure 32 from ML-KEM; the rungs above are identical (${sw.hash} here). This is the one place the key exchange enters TLS.`, [['Handshake Secret', Q.ks.handshake], ['server_handshake_traffic_secret', Q.ks.s_hs]]);
+    const empty = await H(NOTHING);
+    qaDeep([['Early Secret', Q.ks.early, 'HKDF-Extract(salt 0, IKM 0): no pre-shared key'], ['derived', Q.ks.derived_hs, 'Derive-Secret(Early Secret, "derived", Hash(""))'], ['shared_secret (IKM)', Q.kx.shared, '32 B: ss_ML-KEM, nothing concatenated'], ['Handshake Secret', Q.ks.handshake, 'HKDF-Extract(salt = derived, IKM = shared_secret)'],
+      ['Transcript-Hash(ClientHello, ServerHello)', Q.thSH, `${sw.hash} of both hellos, as she sent them`], ['client_handshake_traffic_secret', Q.ks.c_hs, 'Derive-Secret(Handshake Secret, "c hs traffic", hash)'], ['server_handshake_traffic_secret', Q.ks.s_hs, '"s hs traffic"'], ['server write key / iv', cat(Q.sk.key, Q.sk.iv), `HKDF-Expand-Label(s_hs, "key", "", ${sw.keyLen}) ‖ ("iv", "", 12)`], ['Master Secret', Q.ks.master, 'HKDF-Extract(Derive-Secret(Handshake Secret, "derived", ""), 0)'],
+      ['label "derived"', hkdfLabel('derived', empty, sw.len), 'HkdfLabel: length ‖ "tls13 derived" ‖ Hash("")']], [], 'RFC 8446 §7.1: three rungs, and only the second takes the key exchange as input.'); });
+  // Alice decapsulates: the ciphertext check, and perhaps implicit rejection
+  scenes.push(async () => { qa.spotlight('alice'); A.sh = parseServerHello(A.shWire.slice(9)); const ct = A.sh.share, ctOk = ct.length === CTL;
+    A.kx = sqClientShared(A.cs, ct); A.rej = PQ.shake256(cat(A.z, ct), { dkLen: 32 }); const implicit = eq(A.kx.ssM, A.rej), same = eq(A.kx.shared, Q.kx.shared);
+    A.thSH = await H(A.tr); A.ks = await SCHED(A.kx.shared, A.thSH); A.rd = protector(await TK(A.ks.s_hs)); A.wr = protector(await TK(A.ks.c_hs));
+    qa.holds('alice', same ? 'the same 32 B\nsame keys' : 'a different 32 B\nand Decaps said nothing');
+    qa.caption(same ? 'Alice opens the box, and climbs the same ladder.' : 'Alice opens the box. It opens, and the wrong secret comes out.', same ? 'Decaps(dk, ct): decrypt, re-encrypt, compare, and the comparison holds. The same 32 bytes as the Queen\'s, the same Handshake Secret, and nothing secret crossed the table.' : 'Decaps(dk, ct′): decrypt, re-encrypt, compare, and the comparison fails. FIPS 203 does not raise an error; it returns J(z ‖ ct′), a secret nobody else can know, and lets the protocol find out later.');
+    qa.add('alice', 'Alice', `Ciphertext check (${CTL} B): ${ctOk}; ${K.name} Decaps(dk, ct) → ss; re-encryption ${implicit ? 'FAILED: implicit rejection, ss = J(z ‖ ct′)' : 'matched'}; secrets equal to the Queen's: ${same}`,
+      implicit ? 'Implicit rejection is deliberate. A decapsulator that said “bad ciphertext” out loud would hand an attacker a chosen-ciphertext oracle, one bit per query. Silence plus a pseudorandom secret closes that door. The handshake still fails, one square later, at the first record that will not decrypt.' : 'Only she can do this: the box needs dk. The Cat holds ek and ct, every public value and no secret. The re-encryption inside Decaps is what makes ML-KEM safe against chosen ciphertexts: a nudged box opens onto noise.', [['ss_ML-KEM', A.kx.ssM]]);
+    qaDeep([['ct (from the ServerHello)', ct, `${ct.length} B: FIPS 203 §7.3 says ${CTL} or illegal_parameter`], ['m′ = Decrypt(dk_PKE, ct)', 'inside Decaps', 'the candidate message'], ['(K′, r′) = G(m′ ‖ H(ek))', 'inside Decaps', 'H(ek) read from dk'], ['ct″ = Encrypt(ek, m′; r′)', 'inside Decaps', `compared with ct in constant time: ${implicit ? 'different' : 'equal'}`],
+      ['K̄ = J(z ‖ ct) = SHAKE256(z ‖ ct, 32)', A.rej, implicit ? 'computed here by hand, and it is exactly what Decaps returned' : 'computed here by hand for comparison; Decaps did not need it'], ['ss_ML-KEM', A.kx.ssM, same ? 'equal to the Queen\'s K' : 'not the Queen\'s K: her K is inside a box that no longer matches'],
+      ['Handshake Secret', A.ks.handshake, `equal to the Queen's: ${eq(A.ks.handshake, Q.ks.handshake)}`], ['server_handshake_traffic_secret', A.ks.s_hs, 'she will read with this'], ['client_handshake_traffic_secret', A.ks.c_hs, 'she will write with this']], [],
+      'FIPS 203 Algorithm 18 (ML-KEM.Decaps_internal). The decrypt-then-re-encrypt is the Fujisaki-Okamoto transform; K̄ is the implicit-rejection key. A wrong ciphertext yields a wrong but unguessable secret, never an error.');
+    if (!same && exam !== 'ct-flip') throw new Error('Alice and the Queen derived different secrets'); });
+  // Squares 3–7: the Queen's sealed flight (no CertificateRequest: the Queen does not ask for Alice's warrant here)
+  const flight = async (sqNo, name, msg, cap, sub, what, why, fieldsFn, note) => { qa.spotlight('queen'); S.msgs.push([name, msg]); Q.tr = cat(Q.tr, msg); const rec = await Q.wr.seal(22, msg); S.flight = S.flight || []; S.flight.push(rec);
+    if (sqNo === 3) await matrixFx($('qa-fx'), hex(msg), hex(rec.slice(5)), { fromLabel: 'plain', toLabel: 'sealed' });
+    qa.caption(cap, sub); await send('s', rec, `${name} ${rec.length} B, sealed`); qa.add('queen', 'The Red Queen → Alice', what, why, [[name + ' record', rec]]);
+    qaDeep([...(fieldsFn ? await fieldsFn(rec) : []), ...(await sealFields(Q.wr, Q.sk, 22, msg, rec))], [[name + ' (inside)', msg], ['the record (on the wire)', rec]], note); qaBoard(sqNo === 3 ? 5 : sqNo + 1); };
+  scenes.push(() => flight(3, 'encrypted_extensions', tlsEE(), 'Square 3. The first sealed square: EncryptedExtensions.', 'An empty list tonight, but sealed all the same. From here the Cat sees record lengths and nothing else.',
+    'EncryptedExtensions, sealed with the server handshake key', `Everything the Queen says after the hellos is ${sw.aead} under keys from the Handshake Secret. The outer record calls itself application_data (type 23); the true type (22) is the last byte inside. Square 4 stays empty: no CertificateRequest, so Alice will not be asked for a warrant.`, null, 'RFC 8446 §5.2. The sealing key came from one ML-KEM secret and nothing else.'));
+  scenes.push(() => flight(5, 'certificate', tlsCertMsg([Q.id.cert]), 'Square 5. The Queen\'s warrant: her Certificate.', `A self-signed ${sname} certificate for ${TLS.SERVER_NAME}. It says who she is. It does not, and cannot, protect the session.`,
+    `Certificate: one ${sname} certificate, ${Q.id.cert.length} B`, `The warrant proves identity, and only this evening's. Its key never touches the key schedule. ${W.pq ? 'With an ML-DSA warrant and an ML-KEM key exchange, nothing classical is left in the game at all: this is the fully post-quantum handshake.' : `An ${W.name} warrant is classical, and that is fine for tonight: the session is protected by the key exchange, not by the certificate. Shor could forge this warrant one day, for a new conversation; he cannot use it to reopen this one.`}`,
+    async () => { const c = parseCert(Q.id.cert); return [['certificate_request_context', 'empty', ''], ['cert_data', Q.id.cert, `X.509 v3, subject CN=${c.subject}, ${certWords(c, W, scheme)}`], ['extensions (per certificate)', 'empty', 'OCSP staples and SCTs would go here']]; }, ''));
+  scenes.push(async () => { const th = await H(Q.tr); const content = cvContent(th, true); const sig = await Q.id.sign(content); S.sigLen = sig.length;
+    await flight(6, 'certificate_verify', tlsCV(scheme, sig), 'Square 6. The Queen signs the game so far: CertificateVerify.', `A ${sname} signature over the transcript hash, with her certificate's key. Proof that the warrant is hers, tonight, in this conversation.`,
+      `CertificateVerify: ${scheme} (${hx16(TLS.SCHEMES[scheme])}), ${sig.length}-byte signature over Transcript-Hash(ClientHello … Certificate)`, 'The signature binds her identity to Alice\'s ek and her own ct, because both are in the transcript. A man in the middle who swapped either would change the hash and break the signature. Authentication happens here; confidentiality happened in square 2.',
+      async () => [['signature scheme', hx16(TLS.SCHEMES[scheme]) + ' ' + scheme, schemeDesc(scheme, W)], ['Transcript-Hash', th, `${sw.hash}(ClientHello … Certificate)`], ['signed content', content, '64 spaces ‖ "TLS 1.3, server CertificateVerify" ‖ 0x00 ‖ hash'], ['signature', sig, `${sig.length} B`]], ''); });
+  scenes.push(async () => { const th = await H(Q.tr); const fk = await FK(Q.ks.s_hs); const vd = await VD(Q.ks.s_hs, th);
+    await flight(7, 'finished', tlsFin(vd), 'Square 7. The Queen\'s Finished.', 'An HMAC over the whole game so far, under a key only the two of them can have. This is where a wrong secret would finally show, if the record layer had not caught it first.',
+      'Finished: HMAC(finished_key(s_hs), Transcript-Hash(ClientHello … CertificateVerify))', 'The key confirmation. It proves she holds the same Handshake Secret, so she encapsulated to the very ek Alice sent. In a KEM handshake this message matters more than in a Diffie-Hellman one: it is the client\'s only proof that the Queen chose the secret with her key.',
+      async () => [['finished_key', fk, `HKDF-Expand-Label(s_hs, "finished", "", ${sw.len})`], ['Transcript-Hash', th, 'through CertificateVerify'], ['verify_data', vd, `${sw.hmac}(finished_key, hash)`]], '');
+    Q.thFin = await H(Q.tr); await tlsAppSecrets(Q.ks, Q.thFin); Q.appW = protector(await TK(Q.ks.s_ap)); Q.appR = protector(await TK(Q.ks.c_ap)); qa.holds('queen', `application secrets ready\nwaiting for Alice's Finished`); });
+  // Alice reads the flight
+  scenes.push(async () => { qa.spotlight('alice'); const got = []; let buf = NOTHING, cert = null, cvOk = false, finOk = false, scheme2 = '', failed = null;
+    for (const rec of S.flight){ try { const r = await A.rd.open(rec); buf = cat(buf, r.data); } catch (e){ failed = rec; break; } const sp = splitHandshake(buf); buf = sp.rest;
+      for (const m of sp.msgs){ got.push(m.name); if (m.name === 'certificate') cert = parseCertMsg(m.body)[0];
+        if (m.name === 'certificate_verify'){ scheme2 = SCHEME_NAME[(m.body[0] << 8) | m.body[1]]; cvOk = await sqVerifySig(cert, scheme2, cvContent(await H(A.tr), true), tlsReader(m.body.slice(2)).opaque(2)); }
+        if (m.name === 'finished') finOk = eq(m.body, await VD(A.ks.s_hs, await H(A.tr))); A.tr = cat(A.tr, m.whole); } }
+    if (failed){ qaBoard(3); const al = tlsAlert(ALERT.bad_record_mac); await send('c', al, 'alert: bad_record_mac'); qa.holds('alice', 'square 3 will not open\nbad_record_mac'); qa.holds('queen', 'never knew');
+      qa.caption('Square 3 will not open. Alice sends bad_record_mac, and the game is over.', `Her server handshake key came from J(z ‖ ct′), the Queen's from K. ${sw.aead} refuses the first sealed record. The flipped bit was caught, one square after it happened, by the one thing in the handshake that could catch it.`);
+      qa.add('alice', 'Alice → the Queen', 'EncryptedExtensions fails its tag → alert(fatal, bad_record_mac)', 'This is what implicit rejection looks like from outside: no complaint at Decaps, a failed tag at the record layer, and nothing learned by whoever flipped the bit. Compare X25519, where a nudged point still gives some shared secret and the failure looks exactly the same; the difference is inside the box, not on the wire.', [['the alert record', al]]);
+      qaDeep([['the record that would not open', failed, 'EncryptedExtensions, sealed under the Queen\'s s_hs'], ['her server handshake key', A.rd.key, 'derived from J(z ‖ ct′)'], ['the Queen\'s', Q.sk.key, 'derived from K; also, her transcript hash differs from Alice\'s, since Alice hashed the ServerHello as it arrived'], ...recHdr(al), ['alert', al.slice(5), 'level 2 (fatal), description 20 (bad_record_mac)']], [['the alert record', al]], 'RFC 8446 §5.2: a record that fails to decrypt is a bad_record_mac alert, and the connection ends. Nothing about the Queen\'s secret leaked: the Cat learned only that his bit was noticed.');
+      qa.verdict(true, 'Caught at square 3: the Cat\'s flipped bit turned Alice\'s secret into J(z ‖ ct′), silently, and the first sealed record gave it away.'); qa.spotlight(null); return; }
+    const pinned = eq(cert, Q.id.cert); A.thFin = await H(A.tr); await tlsAppSecrets(A.ks, A.thFin); A.ok = cvOk && finOk && pinned;
+    qa.holds('alice', `warrant ${pinned ? 'recognised' : 'UNKNOWN'} · signature ${cvOk}\nFinished ${finOk}`);
+    qa.caption(A.ok ? 'Alice opens the squares one by one, and every check passes.' : 'Something in the Queen\'s flight does not check.', `She decrypts ${got.length} messages with the server handshake key, recognises the warrant, verifies the ${sname} signature over the transcript, and recomputes the Finished.`);
+    qa.add('alice', 'Alice', `Opens ${got.join(', ')}; warrant pinned: ${pinned}; CertificateVerify ${scheme2} → ${cvOk}; Finished → ${finOk}`, 'Three separate questions: is this certificate one I trust, does its key sign this very conversation, and do we hold the same keys? Only the last depends on the key exchange, and in a KEM handshake it is the one that proves the Queen encapsulated to her ek and not to somebody else\'s.', []);
+    qaDeep([['decrypted', got.join(' · '), 'one record each here; OpenSSL packs them into one or two'], ['the warrant', pinned ? 'recognised (pinned)' : 'unknown', 'Alice pins the Queen\'s self-signed certificate; a browser would build a chain'], ['CertificateVerify', String(cvOk), `${scheme2}, over 64 spaces ‖ label ‖ 0 ‖ Transcript-Hash`], ['server Finished', String(finOk), 'HMAC(finished_key(s_hs), Transcript-Hash(… CertificateVerify))'],
+      ['Transcript-Hash through the Queen\'s Finished', A.thFin, 'the context for the application secrets'], ['client_application_traffic_secret_0', A.ks.c_ap, '"c ap traffic"'], ['server_application_traffic_secret_0', A.ks.s_ap, '"s ap traffic"'], ['exporter_master_secret', A.ks.exporter, '"exp master"']], [], '');
+    if (!A.ok) throw new Error('the Queen\'s flight did not verify'); });
+  if (exam === 'ct-flip') return scenes;
+  // Square 8: Alice's Finished
+  scenes.push(async () => { qa.spotlight('alice'); const th = await H(A.tr); const vd = await VD(A.ks.c_hs, th); const fin = tlsFin(vd); S.msgs.push(['finished', fin]); A.tr = cat(A.tr, fin); const rec = await A.wr.seal(22, fin); S.cflight = [rec];
+    await send('c', rec, 'Finished, sealed'); const o = await Q.rd.open(rec); const m = splitHandshake(o.data).msgs[0]; const qOk = m && m.name === 'finished' && eq(m.body, await VD(Q.ks.c_hs, await H(Q.tr))); Q.ok = qOk;
+    A.appW = protector(await TK(A.ks.c_ap)); A.appR = protector(await TK(A.ks.s_ap)); qaBoard(8, { crowned: qOk });
+    qa.holds('queen', `Alice's Finished ${qOk ? 'checks' : 'FAILS'}`); qa.holds('alice', 'crowned: application keys');
+    qa.caption(qOk ? 'Square 8. Alice\'s Finished, and she is crowned.' : 'Square 8: the Queen rejects Alice\'s Finished.', '“Queen Alice!” Her HMAC over the whole game, under her handshake key. The Queen checks it, and both switch to the application traffic keys. One key exchange, one crown.');
+    qa.add('alice', 'Alice → the Queen', `Finished: HMAC(finished_key(c_hs), Transcript-Hash(… the Queen's Finished)) → the Queen checks: ${qOk}`, 'The handshake is over. Both sides now use client_ and server_application_traffic_secret_0; the handshake keys are thrown away. Alice\'s Finished is her proof that she, holder of dk, opened the box: it is the KEM\'s answer to the question Diffie-Hellman answers by construction.', [['Finished record', rec]]);
+    qaDeep([['finished_key', await FK(A.ks.c_hs), `HKDF-Expand-Label(c_hs, "finished", "", ${sw.len})`], ['Transcript-Hash', th, 'through the Queen\'s Finished'], ['verify_data', vd, ''], ...(await sealFields(A.wr, { key: A.wr.key, iv: A.wr.iv }, 22, fin, rec))], [['her Finished record', rec]], '');
+    if (!qOk) throw new Error('the Queen could not verify Alice\'s Finished'); });
+  // Tea
+  scenes.push(async () => { qa.spotlight('alice'); const msg = enc.encode('Tea for two'); const r1 = await A.appW.seal(23, msg); await send('c', r1, 'application_data');
+    const got = (await Q.appR.open(r1)).data; const reply = enc.encode(dec.decode(got).split('').reverse().join('')); const r2 = await Q.appW.seal(23, reply); await send('s', r2, 'application_data');
+    const back = (await A.appR.open(r2)).data; S.app = [dec.decode(got), dec.decode(back)];
+    await matrixFx($('qa-fx'), 'Tea for two', hex(r1.slice(5)), { fromLabel: 'plain', toLabel: 'record' });
+    qa.caption(`“${S.app[0]}”, and the Queen answers in looking-glass writing: “${S.app[1]}”.`, `Application data under the application traffic keys. From the Cat's side of the glass, a ${r1.length}-byte record each way and nothing else.`);
+    qa.add('queen', 'Alice ⇄ the Red Queen', `application_data: “${S.app[0]}” → “${S.app[1]}”`, `This is what the whole game protects. The teapot (${sw.aead}) is the one every game uses; only the key in it came from a lattice.`, [['Alice\'s record', r1], ['the Queen\'s record', r2]]);
+    qaDeep([['client_application_traffic_secret_0', A.ks.c_ap, ''], ['client write key / iv', cat(A.appW.key, A.appW.iv), 'HKDF-Expand-Label(c_ap, "key"/"iv")'], ['Alice\'s record', r1, 'type 23 outside, type 23 inside'], ['the Queen\'s record', r2, 'under the server application key']], [['Alice\'s record', r1], ['the Queen\'s record', r2]], '');
+    LAST.qa = { wire: S.wire, ok: A.ok && Q.ok };
+    if (!jabber){ qa.verdict(A.ok && Q.ok, A.ok && Q.ok ? `Queen Alice! A pure ${K.name} handshake: ${S.wire} bytes on the wire, every check passed.` : 'Something did not check.'); qa.spotlight(null); } });
+  // The Jabberwock's three dreams
+  if (jabber) scenes.push(async () => { qa.spotlight('jabber'); qa.holds('cat', 'handed three recordings\nto the Jabberwock'); const games = qaGames(group);
+    const pure = { group, records: S.records, A: { cs: A.cs }, Q: { kx: Q.kx } }; const plays = [await tlsPlay(QA_SILENT[0], Q.id, suite), await tlsPlay(QA_SILENT[1], Q.id, suite), pure];   // the Cat also recorded the other two games, with the same warrant
+    const rows = []; for (const d of QA_DREAMS){ const row = []; for (const p of plays) row.push(await jabberTry(p.records, dreamGuess(p, d))); rows.push(row); } qaDreams(rows, group);
+    const want = QA_DREAMS.map(d => games.map(g => dreamWant(d, GROUP_TABLE[g.group]))), ok = rows.every((r, i) => r.every((c, k) => c.opened === want[i][k])) && plays[0].ok && plays[1].ok;
+    const pureCol = rows.map(r => r[2]); qa.holds('jabber', QA_DREAMS.map((d, i) => `${d.name.toLowerCase()}: ${pureCol[i].opened ? 'OPENED' : 'shut'}`).join('\n'));
+    qa.caption('Years later the Jabberwock wakes, and dreams three dreams over the pure recording.', 'With Shor alone there is nothing for him to break: no classical half anywhere in the pure game. If ML-KEM itself were ever broken, the pure recording would open outright, while the hybrid one would still need Shor as well. That is the whole case for two crowns, and the whole cost of one.');
+    qa.add('jabber', 'The Jabberwock', `The pure recording: ${QA_DREAMS.map((d, i) => `${d.name.toLowerCase()} → ${pureCol[i].opened ? 'OPENED' : 'shut'}`).join('; ')}. The classical and hybrid recordings are in the table below`, `Three dreams, three recordings, nine answers, each tried against the real records. The pure game is the best protected against the quantum computer everyone expects, and the least protected against the mathematical surprise nobody expects. The hybrid pays 32 bytes each way and one X25519 to stay shut in every dream but the one with both. ${W.pq ? 'The ML-DSA warrant kept him from forging the Queen in any dream; it opened no recording either way.' : `He can forge ${W.name} warrants in the Shor dream, for new conversations only.`}`, pureCol[1].opened ? [['the pure recording under the surprise: the warrant', pureCol[1].cert]] : []);
+    qaDeep(rows.flatMap((r, i) => games.map((g, k) => [`${QA_DREAMS[i].name} · ${g.name}`, r[k].guess.length ? r[k].guess : '(nothing)', `${r[k].opened ? `OPENED: CN=${r[k].subject}, “${r[k].tea}” / “${r[k].reply}”` : 'shut: the first sealed record fails its tag'}`])), [], 'The guesses are what each dream hands him: the classical secret from Shor (played by the Queen\'s own scalar) and ss_ML-KEM from the lattice surprise (played by the Queen\'s own secret), zeros for what he lacks.');
+    qa.verdict(ok, ok ? `Queen Alice: a pure ${K.name} handshake, ${S.wire} bytes on the wire; shut to Shor, open only to a surprise nobody has found.` : 'Something is wrong: the Jabberwock\'s dreams do not match the story.'); qa.spotlight(null); });
+  return scenes;
+}
+function qaReset(){ qa.ledgerReset(); qa.spotlight(null); ['alice', 'cat', 'queen', 'jabber'].forEach(w => qa.holds(w, '—')); stripReset($('qa-fx')); qaBoard(0); qaDreams(null); delete LAST.qa;
+  qa.caption('“It\'s my own invention.”', 'Press Play, or Step through one move at a time. Open any step to go down the rabbit hole.'); }
+const qaDriver = makeDriver('qa', qaScenes, qaReset, ['qa-sig', 'qa-exam', 'qa-jabber', 'qa-group', 'qa-suite']);
+qaDriver.setOnError(e => qa.error('Something went wrong on the eighth square: ' + e.message));
+$('qa-depth').addEventListener('change', () => sqApplyDepth($('qa-steps'), 'qa'));
+
 // ================================ TABS ================================
 // ================================ SECTIONS AND TABS ================================
 // Four sections on the deck; each owns its tabs. The classroom's second rail picks a lesson instead of a tab.
 // The hash stays the tab's name (#teaparty, #drinkme); a lesson rides after a slash (#reeling/3, #reeling/exam), and the
 // classroom's mode before it (#reeling/simple/3; the old word beginner still works); a link without a mode keeps the viewer's, and the hash written back carries it.
-const SECTIONS = { tutorial: ['sizes','drinkme','whoareyou','tumtum','pocketwatch','pooloftears','bothpills','teaparty'], classroom: ['reeling'], reference: ['glossary','algorithms'], kids: ['k-hello','k-padlock','k-wobble','k-stamp','k-print','k-noisy','k-twolocks','k-quiz'] };
+const SECTIONS = { tutorial: ['sizes','drinkme','whoareyou','tumtum','pocketwatch','pooloftears','bothpills','teaparty'], classroom: ['reeling'], tls: ['squares','queenalice','glasshouse'], reference: ['glossary','algorithms'], kids: ['k-hello','k-padlock','k-wobble','k-stamp','k-print','k-noisy','k-twolocks','k-quiz'] };
 const TABS = Object.values(SECTIONS).flat();
 const LESSONS = [...document.querySelectorAll('#tab-reeling details.lesson')].map(d => d.id);
 const lastIn = Object.fromEntries(Object.entries(SECTIONS).map(([k, v]) => [k, v[0]]));
@@ -5008,9 +5929,9 @@ let initial = location.hash.slice(1);
 if (!initial){ try { initial = localStorage.getItem('rabbit-hole-tab') || ''; } catch (e) {} }
 if (window.__SITE && window.__SITE.site !== 'all'){ const first = String(initial).split('/')[0], s0 = SECTIONS[first] ? first : secOf(first);   // a site build: a hash for another page goes there; a remembered tab from elsewhere is dropped
   if (s0 && s0 !== window.__SITE.site){ if (location.hash && window.__SITE.urls[s0] && !FRAMED) location.replace(window.__SITE.urls[s0] + location.hash); initial = ''; } else if (!s0) initial = ''; }
-tpDriver.reset(); dmDriver.reset(); wyDriver.reset(); ttDriver.reset(); pwDriver.reset(); bpDriver.reset(); hqDriver.reset(); drawWall();
+tpDriver.reset(); dmDriver.reset(); wyDriver.reset(); ttDriver.reset(); pwDriver.reset(); bpDriver.reset(); hqDriver.reset(); sqDriver.reset(); ghDriver.reset(); qaDriver.reset(); drawWall();
 try { $('realdate').textContent = new Date().toISOString().slice(0, 10); $('pqsrc').textContent = 'bundled'; } catch (e) {}
-window.__rabbitHole = { PQ, last: LAST, drivers: { tp: tpDriver, dm: dmDriver, wy: wyDriver, tt: ttDriver, pw: pwDriver, bp: bpDriver, hq: hqDriver, rw: rwDriver }, demos: { DEMOS, open: dmOpen, go: dmGo, close: dmClose, state: dmState, rng: dmRng }, theme: { set: themeSet, get: () => THEME.pick, all: () => Object.keys(THEMES) }, site: { go: siteGo, framed: FRAMED }, view: { set: viewSet, get: () => VIEW.pick, step: viewStep, card: k => cardShow(k), cards: () => VIEW.cards.map(c => c.name), demoH: L => parseFloat(($('rw-demo' + L) || { style: { getPropertyValue: () => '' } }).style.getPropertyValue('--dm-svg-h')) || 0, fit: on => { VIEW.fit = !!on; viewFit(); } } }; showTab(initial || SITE_HOME, false);
+window.__rabbitHole = { PQ, last: LAST, drivers: { tp: tpDriver, dm: dmDriver, wy: wyDriver, tt: ttDriver, pw: pwDriver, bp: bpDriver, hq: hqDriver, rw: rwDriver, sq: sqDriver, gh: ghDriver, qa: qaDriver }, demos: { DEMOS, open: dmOpen, go: dmGo, close: dmClose, state: dmState, rng: dmRng }, theme: { set: themeSet, get: () => THEME.pick, all: () => Object.keys(THEMES) }, site: { go: siteGo, framed: FRAMED }, view: { set: viewSet, get: () => VIEW.pick, step: viewStep, card: k => cardShow(k), cards: () => VIEW.cards.map(c => c.name), demoH: L => parseFloat(($('rw-demo' + L) || { style: { getPropertyValue: () => '' } }).style.getPropertyValue('--dm-svg-h')) || 0, fit: on => { VIEW.fit = !!on; viewFit(); } } }; showTab(initial || SITE_HOME, false);
 
 // ============================ PQC WONDERLAND: the astronaut skin (the lite edition's second skin) ============================
 // Ridley, 2026-10-02: the same page without the lore, light, in a modern flat palette (the red worm only on the title), astronauts for people, Alice and Bob
