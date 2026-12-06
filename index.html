@@ -433,6 +433,7 @@ body.astro .deck-btn[data-sec="kids"]{--c:var(--tangerine) !important} body.astr
 .ks{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px dashed var(--line);font-size:18px;color:var(--faint);background:var(--panel)}
 .ks.on{border:2px solid var(--tangerine);background:color-mix(in srgb,var(--tangerine) 16%,var(--panel));animation:kpop .5s ease-out}
 @keyframes kpop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+
 .tab.kids{font-size:17px;max-width:900px}
 .tab.kids h2{font-family:"Righteous",sans-serif;font-size:clamp(26px,3.6vw,38px);color:var(--tangerine);margin-bottom:12px}
 .kid-h{font-family:"Righteous",sans-serif;font-size:21px;color:var(--pink);margin:22px 0 6px}
@@ -521,6 +522,51 @@ input.kid-in:not(.kid-small){width:min(420px,100%)} textarea.kid-in{width:100%;r
 .kid-toast.show{opacity:1;transform:translate(-50%,0)}
 .kid-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .kid-confetti i{position:absolute;top:-12px;left:var(--x);width:8px;height:12px;border-radius:2px;background:hsl(var(--h) 85% 60%);animation:kfall var(--d) ease-in forwards;transform:rotate(var(--r))}
+/* ---- Kids, space skin: levels, crew, patches, Pup games (kids.js) ---- */
+.tab.kids h2{color:var(--magenta);text-shadow:var(--glow-m)}
+.tab.kids .kid-btn{background:var(--magenta);color:var(--black);box-shadow:0 3px 0 color-mix(in srgb,var(--magenta) 45%,#000),0 0 12px color-mix(in srgb,var(--magenta) 45%,transparent)}
+.tab.kids .kid-btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.tab.kids .kid-in:focus,.tab.kids .kid-mode[aria-pressed="true"]{outline-color:var(--magenta);border-color:var(--magenta)}
+.tab.kids .kid-big{background:radial-gradient(1.5px 1.5px at 12% 30%,#fff8,transparent),radial-gradient(1px 1px at 38% 70%,#fff7,transparent),radial-gradient(1.5px 1.5px at 66% 24%,#fff8,transparent),radial-gradient(1px 1px at 88% 62%,#fff7,transparent),color-mix(in srgb,var(--magenta) 10%,var(--panel));border-color:color-mix(in srgb,var(--magenta) 55%,transparent);position:relative}
+.tab.kids .kid-h{color:var(--cyan)}
+.k-say{font-size:20px;line-height:1;border:2px solid var(--line);background:var(--ground);color:var(--ink);border-radius:999px;padding:8px 11px;cursor:pointer;flex:0 0 auto}
+.k-say:hover{border-color:var(--magenta)} .k-say:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.k-levels{display:inline-flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.k-lv{font:600 15px/1 "Exo 2",sans-serif;padding:9px 16px;border-radius:999px;border:2px solid color-mix(in srgb,var(--magenta) 50%,transparent);background:var(--panel);color:var(--ink);cursor:pointer}
+.k-lv[aria-pressed="true"]{background:var(--magenta);color:var(--black);border-color:var(--magenta);box-shadow:0 0 12px color-mix(in srgb,var(--magenta) 50%,transparent)}
+.k-lv:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sec-blurb .k-levels{flex-basis:100%}
+body[data-klevel="pup"] .kids [data-lv]:not([data-lv~="pup"]),body[data-klevel="cadet"] .kids [data-lv]:not([data-lv~="cadet"]),body[data-klevel="agent"] .kids [data-lv]:not([data-lv~="agent"]){display:none}
+.k-lock{display:none;background:color-mix(in srgb,var(--violet) 12%,var(--panel));border:2px dashed var(--violet);border-radius:22px;padding:14px 18px;margin:12px 0;max-width:520px}
+.k-locked .k-lock{display:block} .k-locked .k-body{display:none}
+.tabs.kids .tab-btn.k-off,.tab-btn.k-off[data-tab^="k-"]{display:none}
+.kid-big .k-say{margin-left:auto}
+.k-crew{display:inline-block;width:56px;height:56px} .k-crew svg{width:100%;height:100%;display:block}
+.kid-who-e .k-crew{width:64px;height:64px} .kid-actor-e .k-crew{width:62px;height:62px}
+.k-crew-e{font-size:40px;line-height:1}
+.ks.on{border-color:#c98a4b;background:color-mix(in srgb,#c98a4b 18%,var(--panel))} .ks.on.gold{border-color:#ffd23f;box-shadow:0 0 8px color-mix(in srgb,#ffd23f 55%,transparent);background:color-mix(in srgb,#ffd23f 18%,var(--panel))}
+.kid-opts-row{grid-auto-flow:column;grid-auto-columns:1fr;max-width:640px} @media (max-width:560px){.kid-opts-row{grid-auto-flow:row}}
+.kid-brute{list-style:none;padding:0;margin:8px 0;columns:2;font:15px/1.6 "Share Tech Mono",monospace} .kid-brute li{break-inside:avoid;color:var(--muted)} .kid-brute li b{color:var(--faint);margin-right:6px} .kid-brute li.hit{color:var(--green)}
+.kid-bits{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;max-width:480px;margin:6px 0} .kid-bits i{aspect-ratio:1;border-radius:2px;background:var(--ground)} .kid-bits i.on{background:var(--magenta)}
+/* Pup */
+.pup-card{background:radial-gradient(1.5px 1.5px at 14% 22%,#fff8,transparent),radial-gradient(1.5px 1.5px at 82% 70%,#fff8,transparent),color-mix(in srgb,var(--cyan) 6%,var(--panel));border:3px solid color-mix(in srgb,var(--magenta) 55%,transparent);border-radius:30px;padding:20px;text-align:center;position:relative;overflow:hidden;max-width:640px}
+.pup-who{display:flex;justify-content:center;align-items:center;gap:14px} .pup-who .k-crew{width:84px;height:84px} .pup-arrow{font-size:36px}
+.pup-say{font:400 clamp(22px,3vw,30px)/1.25 "Righteous",sans-serif;margin:12px 0;min-height:1.3em}
+.pup-box{display:flex;justify-content:center;align-items:center;gap:18px;font-size:72px;min-height:100px} .pup-padlock{filter:drop-shadow(0 0 8px var(--c));color:var(--c);-webkit-text-fill-color:initial;display:inline-block;padding:6px 12px;border-radius:20px;border:6px solid var(--c);background:color-mix(in srgb,var(--c) 18%,var(--ground))}
+.pup-toy{opacity:.35;transition:opacity .4s,transform .4s} .pup-box.open .pup-toy{opacity:1;transform:scale(1.25) rotate(-8deg)}
+.pup-keys,.pup-opts{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin:12px 0}
+.pup-key{width:104px;height:104px;border-radius:50%;border:6px solid var(--c);background:color-mix(in srgb,var(--c) 22%,var(--ground));font-size:52px;cursor:pointer;transition:transform .12s}
+.pup-key:hover:not(:disabled){transform:scale(1.08)} .pup-key:focus-visible,.pup-fp:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.pup-key.wrong,.pup-fp.wrong{opacity:.35;animation:kshake .4s}
+.pup-stars{font-size:34px;min-height:1.3em;letter-spacing:6px}
+.pup-word{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ground);border-radius:22px;padding:12px 18px} .pup-pic{font-size:64px} .pup-word b{font:400 34px "Righteous",sans-serif} .pup-print{font-size:34px;background:var(--panel);border-radius:14px;padding:4px 12px}
+.pup-fp{font-size:40px;padding:14px 18px;border-radius:22px;border:5px solid var(--line);background:var(--panel);cursor:pointer;color:inherit} .pup-fp:hover:not(:disabled){border-color:var(--magenta)}
+.pup-again{font-size:22px;padding:14px 28px}
+.sec-blurb .k-levels{flex-wrap:nowrap;gap:4px} .sec-blurb .k-lv{padding:7px 8px;font-size:12.5px;white-space:nowrap}
+.k-rank{align-self:center;font-size:13px;color:var(--muted);margin-left:8px} .sec-blurb .kid-stickers{gap:3px;margin:2px 0 0;flex-wrap:nowrap} .sec-blurb .ks-lbl{display:none} .sec-blurb .ks{width:24px;height:24px;font-size:13px;border-width:1.5px}
+.tab.kids .kid-big-e{font-size:58px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--magenta) 55%,transparent))} .tab.kids h2>span[aria-hidden]{font-size:1.15em;margin-right:4px}
+/* Kids panes: no visible scrollbar at any size (they still scroll by wheel, touch and keys) */
+html body .tab.ref.kids,html body .tab.kids{scrollbar-width:none !important;-ms-overflow-style:none} .tab.kids::-webkit-scrollbar{display:none;width:0}
 @keyframes kfall{to{top:110%;transform:rotate(calc(var(--r) + 540deg))}}
 @media (prefers-reduced-motion:reduce){.ks.on,.kid-eve.shake,.kid-in.flash{animation:none} .kid-parcel,.kid-toast{transition:none}}
 body.phone .kid-stage{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 6px} body.phone .kid-actor{min-width:56px} body.phone .kid-actor-e{font-size:36px}
@@ -5779,7 +5825,7 @@ const extLink = a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; };
 document.querySelectorAll('a[href^="http"]').forEach(extLink);
 document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href^="http"]'); if (a) extLink(a); }, true);
 // ---------- Crypto 4 Kids (vendor/kids.js, loaded the first time the section opens; it gets PQ and the router) ----------
-function kidsLoad(){ return kidsLoad.p || (kidsLoad.p = import('./vendor/kids.js').then(K => K.mount(PQ, h => { showTab(h); viewTop(); })).catch(e => { kidsLoad.p = null; console.warn('kids:', e); })); }
+function kidsLoad(){ return kidsLoad.p || (kidsLoad.p = import('./vendor/kids.js').then(K => K.mount(PQ, h => { showTab(h); viewTop(); }, typeof ASTRO_GLYPHS !== 'undefined' ? ASTRO_GLYPHS : {})).catch(e => { kidsLoad.p = null; console.warn('kids:', e); })); }
 // ---------- the Reference shelf: the glossary and the algorithm cards (vendor/reference.js, loaded the first time it opens) ----------
 // In the module's texts [[id]] links to a glossary entry and [[id|words]] links with other words; #glossary/<id> and
 // #algorithms/<id> are links anyone can share. "Where you meet it" is found by searching the scenes' and lessons' own text.
