@@ -868,6 +868,12 @@ body.rail .tabs.lessons .tab-btn.exam .std{display:inline;font-size:9px}
 body.rail .rwmodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px} body.rail .rwmodes .lbl{grid-column:1/-1;margin:0 0 2px}
 body.rail .rwmodes button{padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel-2);color:var(--ink);box-shadow:none;align-items:center} body.rail .rwmodes button:hover:not([aria-pressed="true"]){border-color:var(--sec);color:var(--sec)} body.rail .rwmodes button .fun{display:none}
 body.rail .rwmodes button[aria-pressed="true"]{background:color-mix(in srgb,var(--sec) 20%,var(--panel));color:var(--sec);border-color:var(--sec)} body.rail .rwmodes button[aria-pressed="true"] .std{color:var(--sec)}
+/* the narrow shell, as on the Research Ledger and PQC-Card: rail + page share one 1320px column, centred */
+@media (min-width:901px){
+  body.rail{--shell-l:max(0px,calc((100vw - 1320px)/2))}
+  body.rail .dock{left:calc(var(--shell-l) + 2px);border-right:0}
+  body.rail>.wrap{margin-left:calc(var(--shell-l) + var(--rail-w) + 8px);margin-right:calc(var(--shell-l) + 16px);padding:0}
+}
 @media (max-width:900px){body.rail{--rail-w:224px} body.rail>.wrap{padding:0 18px}}
 /* the lesson in two columns (docked, wide screens): the words left, the demo, the boards and the bench right */
 .lbody.spread{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start;column-gap:18px}
