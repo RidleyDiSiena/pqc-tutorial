@@ -843,7 +843,7 @@ body.hud .menus{position:absolute;left:0;right:0;bottom:100%;max-height:min(72vh
 body.hud .dock.open .menus{transform:none;opacity:1;visibility:visible;transition:transform .25s,opacity .2s}
 body.hud .menus>*{max-width:1180px;margin-inline:auto}
 /* the rail: the menus down the left side, the brand and the tools at the top of it; the pane takes the rest of the screen */
-body.rail{--rail-w:272px}
+body.rail{--rail-w:252px}
 body.rail .dock{left:0;right:auto;top:0;bottom:0;width:var(--rail-w);border-top:0;border-right:1px solid var(--line);padding:0;overflow:hidden}
 body.rail>.wrap{margin-left:var(--rail-w);height:100dvh;padding:0 32px}
 body.rail .dockbar{order:-1;flex-wrap:wrap;gap:8px 10px;padding:14px 14px 12px;border-bottom:1px solid var(--line)}
@@ -940,7 +940,7 @@ body.astro[data-theme="console"][data-sec="kids"] .tab>h2{color:#f2a6f5;text-sha
 body.astro[data-theme="console"] .tab>h2::before{content:"";display:block;height:14px;margin:0 0 12px;border-radius:7px 3px 3px 7px;
   background:linear-gradient(180deg,var(--k-s2),var(--k-s1b)) 0 0/76px 14px no-repeat,linear-gradient(var(--k-m1),var(--k-m1)) 88px 50%/calc(100% - 88px) 5px no-repeat;box-shadow:none}
 /* the title logotype glows blue */
-body.astro[data-theme="console"] .h1-astro .worm,body.astro[data-theme="console"] .db-worm{color:#78b4ff;filter:drop-shadow(0 0 8px rgba(70,150,255,.55))}
+body.astro[data-theme="console"] .h1-astro .worm,body.astro[data-theme="console"] .db-worm{color:#78b4ff}
 /* text by role, in blues: lede sky, bold terms light blue, the idea's lead-ins green, the key's terms pink */
 body.astro[data-theme="console"] .line,body.astro[data-theme="console"] .lbody p.line{color:#9cccff}
 body.astro[data-theme="console"] .lbody p b,body.astro[data-theme="console"] .lbody li b{color:#8ccfff}
@@ -1007,6 +1007,7 @@ body.astro[data-theme="console"].rail .deck{display:contents}
 body.astro[data-theme="console"].rail .menus::before{order:0} body.astro[data-theme="console"].rail .menus::after{order:99}
 body.astro[data-theme="console"].rail .deck-btn[data-sec="tutorial"]{order:2} body.astro[data-theme="console"].rail .deck-btn[data-sec="classroom"]{order:4}
 body.astro[data-theme="console"].rail .deck-btn[data-sec="tls"]{order:6}
+.deck-ext{text-decoration:none;box-sizing:border-box} body.rail .deck-ext .s{display:none} body.astro[data-theme="console"].rail .deck-ext{background:transparent;box-shadow:none;border:1px solid var(--line);color:#8ccfff;margin-top:10px} body.astro[data-theme="console"].rail .deck-ext:hover:not(:active){background:#e4efff;color:#01030a;border:1px solid #e4efff} body.astro[data-theme="console"].rail .deck-ext{order:12}
 body.astro[data-theme="console"].rail .deck-btn[data-sec="reference"]{order:8} body.astro[data-theme="console"].rail .deck-btn[data-sec="kids"]{order:10}
 body.astro[data-theme="console"].rail .secframe{order:3;margin:0 0 4px}
 body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="classroom"][aria-selected="true"]) .secframe{order:5}
@@ -1057,6 +1058,7 @@ body.astro[data-theme="console"] .dockbar{border-top-color:var(--k-deep2)}
   <button class="deck-btn" role="tab" data-sec="tls" aria-selected="false" style="--c:var(--violet)"><span class="t">TLS 1.3 KE</span><span class="s">key exchange · classical, hybrid, pure</span></button>
   <button class="deck-btn" role="tab" data-sec="reference" aria-selected="false" style="--c:var(--violet)"><span class="t">Reference</span><span class="s">glossary &amp; the standards</span></button>
   <button class="deck-btn" role="tab" data-sec="kids" aria-selected="false" style="--c:var(--tangerine)"><span class="t">Crypto 4 Kids</span><span class="s">secret codes &amp; games</span></button>
+  <a class="deck-btn deck-ext" href="https://ridleydisiena.github.io/spaced-research-ledger/index.html" target="_blank" rel="noopener" style="--c:var(--cyan);--g1:#2a6f8f;--g2:#174a66"><span class="t">PQC Research Tracking</span><span class="s">the research ledger</span></a>
 </nav>
 
 <div class="secframe">
