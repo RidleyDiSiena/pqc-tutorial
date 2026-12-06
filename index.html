@@ -983,7 +983,7 @@ body[data-site]:not(.dockrow):not(.rail) .deck{grid-template-columns:repeat(5,mi
    selection with dark text, an elbow cap and foot on the rail, a pill-and-line bar over each title, Antonio capitals for the
    chrome, Figtree for the prose, JetBrains Mono for data. Each section keeps its own family in the rail: the tutorial blue, the
    classroom cyan, the reference indigo, Crypto 4 Kids purple. Chart and actor colours stay distinct (tangerine, green, pink). */
-body.astro[data-theme="console"]{color-scheme:dark;
+body.astro:is([data-theme="console"],[data-theme="classic"]){color-scheme:dark;
   --ground:#01030a; --panel:#050d1e; --panel-2:#0b1834; --line:#1a2b52; --black:#020713;
   --ink:#d6e4f8; --muted:#a6bcdc; --faint:#6f86a8; --alien:#a3acb6;
   --magenta:#c46ae0; --pink:#e08ad0; --rose:#d58ac4; --blush:#e9c6e6; --cyan:#5cc4f7; --blue:#5c9ef2; --violet:#8f86ff; --purple:#6d70e6; --green:#5fd3a0; --lime:#a6e36b;
@@ -995,134 +995,191 @@ body.astro[data-theme="console"]{color-scheme:dark;
   --f-disp:"Antonio","Arial Narrow","Roboto Condensed",sans-serif; --f-body:"Figtree","Segoe UI",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   font-family:var(--f-body);
   background:radial-gradient(1200px 600px at 20% -10%,#081a3d 0%,transparent 60%),var(--ground)}
-html:has(body.astro[data-theme="console"]){background:#01030a}
+html:has(body.astro:is([data-theme="console"],[data-theme="classic"])){background:#01030a}
 /* section families: the classroom cyan, the reference indigo, the kids purple (PQC-Card's group colours) */
-body.astro[data-theme="console"][data-sec="classroom"]{--k-m1:#0f7fc4;--k-m2:#08548f;--k-s1:#2a9ee0;--k-s1b:#1b86cc;--k-s2:#38aceb;--k-s2b:#2794d8;--k-s3:#2392d6;--k-s3b:#1679bd;--k-hov:#5cc4f7;--k-on:#9ee6ff;--k-ondark:#021624}
-body.astro[data-theme="console"][data-sec="tls"]{--k-m1:#0f8f88;--k-m2:#0a615c;--k-s1:#21aaa2;--k-s1b:#159490;--k-s2:#2fb8b0;--k-s2b:#1fa29b;--k-s3:#1c9f98;--k-s3b:#128680;--k-hov:#5fe0d6;--k-on:#a6fff5;--k-ondark:#022220}
-body.astro[data-theme="console"][data-sec="reference"]{--k-m1:#3a3aa6;--k-m2:#2a2f8c;--k-s1:#5a5ad0;--k-s1b:#4848bc;--k-s2:#6666da;--k-s2b:#5252c6;--k-s3:#5050c8;--k-s3b:#4040b0;--k-hov:#8f86ff;--k-on:#c4c0ff;--k-ondark:#0a0830}
-body.astro[data-theme="console"][data-sec="weaknesses"]{--k-m1:#c9651f;--k-m2:#8f4210;--k-s1:#e0813a;--k-s1b:#cc6e28;--k-s2:#ea9250;--k-s2b:#d97e3a;--k-s3:#d9772f;--k-s3b:#bd6320;--k-hov:#ffb070;--k-on:#ffd2a8;--k-ondark:#2a1204}
-body.astro[data-theme="console"][data-sec="kids"]{--k-m1:#c443d8;--k-m2:#7b2cbf;--k-s1:#d264e0;--k-s1b:#b84fd2;--k-s2:#dc74e6;--k-s2b:#c45cd8;--k-s3:#c858dc;--k-s3b:#a845c8;--k-hov:#ee8ff2;--k-on:#ffc2f4;--k-ondark:#22042a}
-body.astro[data-theme="console"] .deck-btn[data-sec="tutorial"]{--c:#78b4ff !important;--g1:#1f47bf;--g2:#122d88}
-body.astro[data-theme="console"] .deck-btn[data-sec="classroom"]{--c:#5cc4f7 !important;--g1:#0f7fc4;--g2:#08548f}
-body.astro[data-theme="console"] .deck-btn[data-sec="tls"]{--c:#5fe0d6 !important;--g1:#0f8f88;--g2:#0a615c}
-body.astro[data-theme="console"] .deck-btn[data-sec="reference"]{--c:#8f86ff !important;--g1:#3a3aa6;--g2:#2a2f8c}
-body.astro[data-theme="console"] .deck-btn[data-sec="weaknesses"]{--c:#ffb070 !important;--g1:#c9651f;--g2:#8f4210}
-body.astro[data-theme="console"] .deck-btn[data-sec="kids"]{--c:#ee8ff2 !important;--g1:#c443d8;--g2:#7b2cbf}
-body.astro[data-theme="console"][data-sec="weaknesses"]{--sec:#ffb27a;--sec-2:#8ccfff}
-body.astro[data-theme="console"][data-sec="kids"]{--sec:#ee8ff2;--sec-2:#c4c0ff}
-body.astro[data-theme="console"][data-sec="reference"]{--sec:#a9a3ff;--sec-2:#8ccfff}
-body.astro[data-theme="console"][data-sec="tls"]{--sec:#7fe9df;--sec-2:#8ccfff}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="classroom"]{--k-m1:#0f7fc4;--k-m2:#08548f;--k-s1:#2a9ee0;--k-s1b:#1b86cc;--k-s2:#38aceb;--k-s2b:#2794d8;--k-s3:#2392d6;--k-s3b:#1679bd;--k-hov:#5cc4f7;--k-on:#9ee6ff;--k-ondark:#021624}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="tls"]{--k-m1:#0f8f88;--k-m2:#0a615c;--k-s1:#21aaa2;--k-s1b:#159490;--k-s2:#2fb8b0;--k-s2b:#1fa29b;--k-s3:#1c9f98;--k-s3b:#128680;--k-hov:#5fe0d6;--k-on:#a6fff5;--k-ondark:#022220}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="reference"]{--k-m1:#3a3aa6;--k-m2:#2a2f8c;--k-s1:#5a5ad0;--k-s1b:#4848bc;--k-s2:#6666da;--k-s2b:#5252c6;--k-s3:#5050c8;--k-s3b:#4040b0;--k-hov:#8f86ff;--k-on:#c4c0ff;--k-ondark:#0a0830}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="weaknesses"]{--k-m1:#c9651f;--k-m2:#8f4210;--k-s1:#e0813a;--k-s1b:#cc6e28;--k-s2:#ea9250;--k-s2b:#d97e3a;--k-s3:#d9772f;--k-s3b:#bd6320;--k-hov:#ffb070;--k-on:#ffd2a8;--k-ondark:#2a1204}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="kids"]{--k-m1:#c443d8;--k-m2:#7b2cbf;--k-s1:#d264e0;--k-s1b:#b84fd2;--k-s2:#dc74e6;--k-s2b:#c45cd8;--k-s3:#c858dc;--k-s3b:#a845c8;--k-hov:#ee8ff2;--k-on:#ffc2f4;--k-ondark:#22042a}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .deck-btn[data-sec="tutorial"]{--c:#78b4ff !important;--g1:#1f47bf;--g2:#122d88}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .deck-btn[data-sec="classroom"]{--c:#5cc4f7 !important;--g1:#0f7fc4;--g2:#08548f}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .deck-btn[data-sec="tls"]{--c:#5fe0d6 !important;--g1:#0f8f88;--g2:#0a615c}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .deck-btn[data-sec="reference"]{--c:#8f86ff !important;--g1:#3a3aa6;--g2:#2a2f8c}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .deck-btn[data-sec="weaknesses"]{--c:#ffb070 !important;--g1:#c9651f;--g2:#8f4210}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .deck-btn[data-sec="kids"]{--c:#ee8ff2 !important;--g1:#c443d8;--g2:#7b2cbf}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="weaknesses"]{--sec:#ffb27a;--sec-2:#8ccfff}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="kids"]{--sec:#ee8ff2;--sec-2:#c4c0ff}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="reference"]{--sec:#a9a3ff;--sec-2:#8ccfff}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="tls"]{--sec:#7fe9df;--sec-2:#8ccfff}
 
 /* type: Antonio capitals for the chrome and the titles, mono for the small labels */
-body.astro[data-theme="console"] :is(h1,h2,h3,.tab>h2,.lesson>summary,.deck-btn .t,.tab-btn .fun,.tab-btn .std,.rwmodes button,.caption,.step .n,.verdict,.card .t,.runner .n,.game h4,.table3 .thing h4,.ledger h3,.sizes h3,.actor .name,.vp-head,.vp-opt .n,.more-btn .t){font-family:var(--f-disp);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
-body.astro[data-theme="console"] :is(.eyebrow,.db-brand,.dm-n,.skinlevel .lbl,.vp-row .lbl,.vp-more .lbl,.vp-th small,.more-btn .s,.db-where){font-family:var(--f-mono);letter-spacing:.08em}
-body.astro[data-theme="console"] :is(code,pre,.mono,.turtle pre,.formula,.board .readout){font-family:var(--f-mono)}
-body.astro[data-theme="console"] .tab>h2{color:#78b4ff;text-shadow:0 0 18px var(--k-glow);font-size:clamp(26px,2.6vw,34px);line-height:1.05}
-body.astro[data-theme="console"][data-sec="classroom"] .tab>h2,body.astro[data-theme="console"][data-sec="classroom"] .lesson>summary{color:#7fd4ff}
-body.astro[data-theme="console"][data-sec="reference"] .tab>h2{color:#a9a3ff;text-shadow:0 0 18px rgba(130,120,255,.4)}
-body.astro[data-theme="console"][data-sec="tls"] .tab>h2{color:#7fe9df;text-shadow:0 0 18px rgba(80,220,210,.35)}
-body.astro[data-theme="console"][data-sec="weaknesses"] .tab>h2{color:#ffbe8a;text-shadow:0 0 18px rgba(255,150,70,.4)}
-body.astro[data-theme="console"][data-sec="kids"] .tab>h2{color:#f2a6f5;text-shadow:0 0 18px rgba(230,120,240,.4)}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(h1,h2,h3,.tab>h2,.lesson>summary,.deck-btn .t,.tab-btn .fun,.tab-btn .std,.rwmodes button,.caption,.step .n,.verdict,.card .t,.runner .n,.game h4,.table3 .thing h4,.ledger h3,.sizes h3,.actor .name,.vp-head,.vp-opt .n,.more-btn .t){font-family:var(--f-disp);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.eyebrow,.db-brand,.dm-n,.skinlevel .lbl,.vp-row .lbl,.vp-more .lbl,.vp-th small,.more-btn .s,.db-where){font-family:var(--f-mono);letter-spacing:.08em}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(code,pre,.mono,.turtle pre,.formula,.board .readout){font-family:var(--f-mono)}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .tab>h2{color:#78b4ff;text-shadow:0 0 18px var(--k-glow);font-size:clamp(26px,2.6vw,34px);line-height:1.05}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="classroom"] .tab>h2,body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="classroom"] .lesson>summary{color:#7fd4ff}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="reference"] .tab>h2{color:#a9a3ff;text-shadow:0 0 18px rgba(130,120,255,.4)}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="tls"] .tab>h2{color:#7fe9df;text-shadow:0 0 18px rgba(80,220,210,.35)}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="weaknesses"] .tab>h2{color:#ffbe8a;text-shadow:0 0 18px rgba(255,150,70,.4)}
+body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="kids"] .tab>h2{color:#f2a6f5;text-shadow:0 0 18px rgba(230,120,240,.4)}
 /* the bar over each title: a pill, a gap and a line, in the section's family */
-body.astro[data-theme="console"] .tab>h2::before{content:"";display:block;height:14px;margin:0 0 12px;border-radius:7px 3px 3px 7px;
+body.astro:is([data-theme="console"],[data-theme="classic"]) .tab>h2::before{content:"";display:block;height:14px;margin:0 0 12px;border-radius:7px 3px 3px 7px;
   background:linear-gradient(180deg,var(--k-s2),var(--k-s1b)) 0 0/76px 14px no-repeat,linear-gradient(var(--k-m1),var(--k-m1)) 88px 50%/calc(100% - 88px) 5px no-repeat;box-shadow:none}
 /* the title logotype glows blue */
-body.astro[data-theme="console"] .h1-astro .worm,body.astro[data-theme="console"] .db-worm{color:#78b4ff}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .h1-astro .worm,body.astro:is([data-theme="console"],[data-theme="classic"]) .db-worm{color:#78b4ff}
 /* text by role, in blues: lede sky, bold terms light blue, the idea's lead-ins green, the key's terms pink */
-body.astro[data-theme="console"] .line,body.astro[data-theme="console"] .lbody p.line{color:#9cccff}
-body.astro[data-theme="console"] .lbody p b,body.astro[data-theme="console"] .lbody li b{color:#8ccfff}
-body.astro[data-theme="console"] h3{color:#9cccff}
-body.astro[data-theme="console"] a{color:#8ccfff}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .line,body.astro:is([data-theme="console"],[data-theme="classic"]) .lbody p.line{color:#9cccff}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .lbody p b,body.astro:is([data-theme="console"],[data-theme="classic"]) .lbody li b{color:#8ccfff}
+body.astro:is([data-theme="console"],[data-theme="classic"]) h3{color:#9cccff}
+body.astro:is([data-theme="console"],[data-theme="classic"]) a{color:#8ccfff}
 
 /* panels: the PQC-Card fact block, an 8px left rule and rounded right corners */
-body.astro[data-theme="console"] :is(.idea,.demo,.key,.bench){border-left-width:8px;border-radius:0 10px 10px 0}
-body.astro[data-theme="console"] :is(.board,.ledger,.sizes,.controls,.lesson,.scene,.card,.step,.actor,.runner,.exam .q){border-radius:10px}
-body.astro[data-theme="console"] .controls{border-left:8px solid var(--k-s1);border-radius:0 10px 10px 0}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.idea,.demo,.key,.bench){border-left-width:8px;border-radius:0 10px 10px 0}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.board,.ledger,.sizes,.controls,.lesson,.scene,.card,.step,.actor,.runner,.exam .q){border-radius:10px}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .controls{border-left:8px solid var(--k-s1);border-radius:0 10px 10px 0}
 
 /* buttons: backlit pills in the section family; pressed or selected = sky with dark text */
-body.astro[data-theme="console"] button.act{font:600 14px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:10px 18px;color:#eef5ff;background:linear-gradient(180deg,var(--k-s1),var(--k-s1b))}
-body.astro[data-theme="console"] button.act.primary{background:linear-gradient(180deg,#5c9ef2,#2f6fd8);color:#eef5ff;box-shadow:0 0 12px var(--k-glow)}
-body.astro[data-theme="console"] button.act.reset{background:linear-gradient(180deg,var(--k-deep2),var(--k-deep))}
-body.astro[data-theme="console"] button.act:hover:not(:disabled){filter:none;background:var(--k-hov);color:#fff}
-body.astro[data-theme="console"] :is(.skinlevel button,.vp-row button:not(.vp-th),.db-btn){font-family:var(--f-disp);letter-spacing:.07em;text-transform:uppercase;border:0;border-radius:999px;color:#eef5ff;background:linear-gradient(180deg,#2f64e0,#1f4abd)}
-body.astro[data-theme="console"] :is(.skinlevel button,.vp-row button:not(.vp-th),.db-btn):hover:not(:disabled){background:#5a95fa;color:#fff;border:0}
-body.astro[data-theme="console"] :is(.skinlevel button[aria-pressed="true"],.vp-row button[aria-pressed="true"],.db-btn[aria-pressed="true"],.db-btn[aria-expanded="true"]){background:var(--k-sel);color:#021024;border:0}
-body.astro[data-theme="console"] .db-btn:disabled{opacity:.3}
-body.astro[data-theme="console"] .lesson>summary .num{border-radius:999px;background:linear-gradient(180deg,var(--k-s1),var(--k-s1b));color:#eef5ff;border:0}
-body.astro[data-theme="console"] :is(.controls select,.board select,.controls input[type=text],.board input[type=text],.board input[type=number]){border-radius:999px;font-family:var(--f-mono)}
+body.astro:is([data-theme="console"],[data-theme="classic"]) button.act{font:600 14px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:10px 18px;color:#eef5ff;background:linear-gradient(180deg,var(--k-s1),var(--k-s1b))}
+body.astro:is([data-theme="console"],[data-theme="classic"]) button.act.primary{background:linear-gradient(180deg,#5c9ef2,#2f6fd8);color:#eef5ff;box-shadow:0 0 12px var(--k-glow)}
+body.astro:is([data-theme="console"],[data-theme="classic"]) button.act.reset{background:linear-gradient(180deg,var(--k-deep2),var(--k-deep))}
+body.astro:is([data-theme="console"],[data-theme="classic"]) button.act:hover:not(:disabled){filter:none;background:var(--k-hov);color:#fff}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.skinlevel button,.vp-row button:not(.vp-th),.db-btn){font-family:var(--f-disp);letter-spacing:.07em;text-transform:uppercase;border:0;border-radius:999px;color:#eef5ff;background:linear-gradient(180deg,#2f64e0,#1f4abd)}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.skinlevel button,.vp-row button:not(.vp-th),.db-btn):hover:not(:disabled){background:#5a95fa;color:#fff;border:0}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.skinlevel button[aria-pressed="true"],.vp-row button[aria-pressed="true"],.db-btn[aria-pressed="true"],.db-btn[aria-expanded="true"]){background:var(--k-sel);color:#021024;border:0}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .db-btn:disabled{opacity:.3}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .lesson>summary .num{border-radius:999px;background:linear-gradient(180deg,var(--k-s1),var(--k-s1b));color:#eef5ff;border:0}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.controls select,.board select,.controls input[type=text],.board input[type=text],.board input[type=number]){border-radius:999px;font-family:var(--f-mono)}
 
 /* the gear's panel: an elbow on top */
-body.astro[data-theme="console"] .view-panel{border:0;border-top:10px solid var(--k-deep2);border-left:10px solid var(--k-deep2);border-radius:22px 10px 10px 10px;background:var(--panel)}
-body.astro[data-theme="console"] :is(.vp-opt,.vp-th,.more-btn){border-radius:10px}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .view-panel{border:0;border-top:10px solid var(--k-deep2);border-left:10px solid var(--k-deep2);border-radius:22px 10px 10px 10px;background:var(--panel)}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.vp-opt,.vp-th,.more-btn){border-radius:10px}
 
 /* ---- the rail (Console view): PQC-Card's elbow rail ---- */
-body.astro[data-theme="console"].rail .dock{background:transparent;border-right:0}
-body.astro[data-theme="console"].rail .dockbar{border-bottom:0;padding:16px 14px 6px}
-body.astro[data-theme="console"].rail .menus{gap:4px;padding:0 14px 16px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .dock{background:transparent;border-right:0}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .dockbar{border-bottom:0;padding:16px 14px 6px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus{gap:4px;padding:0 14px 16px}
 /* the cap: an elbow block above the first menu; the foot: an elbow below the last */
-body.astro[data-theme="console"].rail .menus::before{content:"";flex:0 0 auto;height:44px;border-radius:24px 24px 0 24px;background:linear-gradient(180deg,var(--k-deep2),var(--k-deep));box-shadow:0 0 12px rgba(90,80,220,.35);margin-bottom:2px}
-body.astro[data-theme="console"].rail .menus::after{content:"";flex:0 0 auto;min-height:30px;flex-grow:1;max-height:120px;border-radius:0 0 0 24px;background:linear-gradient(180deg,var(--k-deep),var(--k-deep2));box-shadow:0 0 12px rgba(90,80,220,.35);margin-top:2px}
-body.astro[data-theme="console"].rail .deck{gap:3px}
-body.astro[data-theme="console"].rail .deck-btn{border:0;border-radius:0;text-align:right;padding:11px 12px 9px;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);color:#eef5ff;box-shadow:inset 0 0 12px rgba(110,170,255,.35)}
-body.astro[data-theme="console"].rail .deck-btn .t{font:600 15px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;color:inherit}
-body.astro[data-theme="console"].rail .deck-btn:hover:not([aria-selected="true"]){background:var(--c);color:#021024;border:0}
-body.astro[data-theme="console"].rail .deck-btn[aria-selected="true"]{position:relative;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);color:#fff;border:0;box-shadow:inset 0 0 14px rgba(160,210,255,.55),0 0 12px var(--k-glow)}
-body.astro[data-theme="console"].rail .deck-btn[aria-selected="true"] .t{color:#fff}
-body.astro[data-theme="console"].rail .deck-btn[aria-selected="true"]::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;border-radius:4px;background:#eef5ff;transform:translateY(-50%)}
-body.astro[data-theme="console"].rail .secframe{margin-top:3px}
-body.astro[data-theme="console"].rail .sec{gap:3px}
-body.astro[data-theme="console"].rail .tabs{gap:2px;padding-left:12px}
-body.astro[data-theme="console"].rail .tab-btn{justify-content:flex-end;text-align:right;border:0;border-radius:0;padding:7px 10px 6px;background:linear-gradient(180deg,var(--k-s1),var(--k-s1b));color:#eef5ff}
-body.astro[data-theme="console"].rail .tab-btn:nth-child(3n+2){background:linear-gradient(180deg,var(--k-s2),var(--k-s2b))}
-body.astro[data-theme="console"].rail .tab-btn:nth-child(3n){background:linear-gradient(180deg,var(--k-s3),var(--k-s3b))}
-body.astro[data-theme="console"].rail .tab-btn .fun{font:600 13px/1.15 var(--f-disp);letter-spacing:.06em;text-transform:uppercase;color:inherit}
-body.astro[data-theme="console"].rail .tab-btn:hover:not([disabled]):not([aria-selected="true"]){background:var(--k-hov);color:#fff;border:0}
-body.astro[data-theme="console"].rail .tab-btn[aria-selected="true"]{background:var(--k-on);color:var(--k-ondark);margin-left:-12px;padding-top:9px;padding-bottom:8px;border:0;box-shadow:none}
-body.astro[data-theme="console"].rail .tab-btn[aria-selected="true"] :is(.fun,.std){color:var(--k-ondark);font-weight:700}
-body.astro[data-theme="console"].rail .rwmodes{padding-left:12px;gap:2px}
-body.astro[data-theme="console"].rail .rwmodes .lbl{text-align:right;color:var(--muted)}
-body.astro[data-theme="console"].rail .rwmodes button{border:0;border-radius:0;justify-content:flex-end;background:linear-gradient(180deg,var(--k-s3),var(--k-s3b));color:#eef5ff}
-body.astro[data-theme="console"].rail .rwmodes button:nth-child(odd){border-radius:14px 0 0 14px}
-body.astro[data-theme="console"].rail .rwmodes button:hover:not([aria-pressed="true"]){background:var(--k-hov);color:#fff;border:0}
-body.astro[data-theme="console"].rail .rwmodes button[aria-pressed="true"]{background:var(--k-on);color:var(--k-ondark);border:0}
-body.astro[data-theme="console"].rail .rwmodes button[aria-pressed="true"] :is(.std,.fun){color:var(--k-ondark)}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus::before{content:"";flex:0 0 auto;height:44px;border-radius:24px 24px 0 24px;background:linear-gradient(180deg,var(--k-deep2),var(--k-deep));box-shadow:0 0 12px rgba(90,80,220,.35);margin-bottom:2px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus::after{content:"";flex:0 0 auto;min-height:30px;flex-grow:1;max-height:120px;border-radius:0 0 0 24px;background:linear-gradient(180deg,var(--k-deep),var(--k-deep2));box-shadow:0 0 12px rgba(90,80,220,.35);margin-top:2px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck{gap:3px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn{border:0;border-radius:0;text-align:right;padding:11px 12px 9px;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);color:#eef5ff;box-shadow:inset 0 0 12px rgba(110,170,255,.35)}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn .t{font:600 15px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;color:inherit}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn:hover:not([aria-selected="true"]){background:var(--c);color:#021024;border:0}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn[aria-selected="true"]{position:relative;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);color:#fff;border:0;box-shadow:inset 0 0 14px rgba(160,210,255,.55),0 0 12px var(--k-glow)}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn[aria-selected="true"] .t{color:#fff}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn[aria-selected="true"]::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;border-radius:4px;background:#eef5ff;transform:translateY(-50%)}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .secframe{margin-top:3px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .sec{gap:3px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .tabs{gap:2px;padding-left:12px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .tab-btn{justify-content:flex-end;text-align:right;border:0;border-radius:0;padding:7px 10px 6px;background:linear-gradient(180deg,var(--k-s1),var(--k-s1b));color:#eef5ff}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .tab-btn:nth-child(3n+2){background:linear-gradient(180deg,var(--k-s2),var(--k-s2b))}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .tab-btn:nth-child(3n){background:linear-gradient(180deg,var(--k-s3),var(--k-s3b))}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .tab-btn .fun{font:600 13px/1.15 var(--f-disp);letter-spacing:.06em;text-transform:uppercase;color:inherit}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .tab-btn:hover:not([disabled]):not([aria-selected="true"]){background:var(--k-hov);color:#fff;border:0}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .tab-btn[aria-selected="true"]{background:var(--k-on);color:var(--k-ondark);margin-left:-12px;padding-top:9px;padding-bottom:8px;border:0;box-shadow:none}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .tab-btn[aria-selected="true"] :is(.fun,.std){color:var(--k-ondark);font-weight:700}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .rwmodes{padding-left:12px;gap:2px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .rwmodes .lbl{text-align:right;color:var(--muted)}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .rwmodes button{border:0;border-radius:0;justify-content:flex-end;background:linear-gradient(180deg,var(--k-s3),var(--k-s3b));color:#eef5ff}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .rwmodes button:nth-child(odd){border-radius:14px 0 0 14px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .rwmodes button:hover:not([aria-pressed="true"]){background:var(--k-hov);color:#fff;border:0}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .rwmodes button[aria-pressed="true"]{background:var(--k-on);color:var(--k-ondark);border:0}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .rwmodes button[aria-pressed="true"] :is(.std,.fun){color:var(--k-ondark)}
 
 /* each section opens its own sub-menu right under its button (PQC-Card's rail): the deck's buttons join the rail's column and
    the open section's tabs are ordered straight after the selected button */
-body.astro[data-theme="console"].rail .menus{display:flex;flex-direction:column;gap:3px}
-body.astro[data-theme="console"].rail .deck{display:contents}
-body.astro[data-theme="console"].rail .menus::before{order:0} body.astro[data-theme="console"].rail .menus::after{order:99}
-body.astro[data-theme="console"].rail .deck-btn[data-sec="tutorial"]{order:2} body.astro[data-theme="console"].rail .deck-btn[data-sec="classroom"]{order:4}
-body.astro[data-theme="console"].rail .deck-btn[data-sec="tls"]{order:6}
-.deck-ext{text-decoration:none;box-sizing:border-box} body.rail .deck-ext .s{display:none} body.astro[data-theme="console"].rail .deck-ext{background:transparent;box-shadow:none;border:1px solid var(--line);color:#8ccfff;margin-top:10px} body.astro[data-theme="console"].rail .deck-ext:hover:not(:active){background:#e4efff;color:#01030a;border:1px solid #e4efff} body.astro[data-theme="console"].rail .deck-ext{order:14}
-body.astro[data-theme="console"].rail .deck-btn[data-sec="weaknesses"]{order:8} body.astro[data-theme="console"].rail .deck-btn[data-sec="reference"]{order:10} body.astro[data-theme="console"].rail .deck-btn[data-sec="kids"]{order:12}
-body.astro[data-theme="console"].rail .secframe{order:3;margin:0 0 4px}
-body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="classroom"][aria-selected="true"]) .secframe{order:5}
-body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="tls"][aria-selected="true"]) .secframe{order:7}
-body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="weaknesses"][aria-selected="true"]) .secframe{order:9}
-body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="reference"][aria-selected="true"]) .secframe{order:11}
-body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="kids"][aria-selected="true"]) .secframe{order:13}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus{display:flex;flex-direction:column;gap:3px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck{display:contents}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus::before{order:0} body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus::after{order:99}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn[data-sec="tutorial"]{order:2} body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn[data-sec="classroom"]{order:4}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn[data-sec="tls"]{order:6}
+.deck-ext{text-decoration:none;box-sizing:border-box} body.rail .deck-ext .s{display:none} body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-ext{background:transparent;box-shadow:none;border:1px solid var(--line);color:#8ccfff;margin-top:10px} body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-ext:hover:not(:active){background:#e4efff;color:#01030a;border:1px solid #e4efff} body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-ext{order:14}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn[data-sec="weaknesses"]{order:8} body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn[data-sec="reference"]{order:10} body.astro:is([data-theme="console"],[data-theme="classic"]).rail .deck-btn[data-sec="kids"]{order:12}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .secframe{order:3;margin:0 0 4px}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus:has(.deck-btn[data-sec="classroom"][aria-selected="true"]) .secframe{order:5}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus:has(.deck-btn[data-sec="tls"][aria-selected="true"]) .secframe{order:7}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus:has(.deck-btn[data-sec="weaknesses"][aria-selected="true"]) .secframe{order:9}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus:has(.deck-btn[data-sec="reference"][aria-selected="true"]) .secframe{order:11}
+body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus:has(.deck-btn[data-sec="kids"][aria-selected="true"]) .secframe{order:13}
 /* ---- the other views: the deck and the tabs as backlit pills ---- */
-body.astro[data-theme="console"]:not(.rail) .deck-btn{border:0;border-radius:22px 0 0 22px;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);color:#eef5ff;box-shadow:inset 0 0 12px rgba(110,170,255,.3)}
-body.astro[data-theme="console"]:not(.rail) .deck-btn .s{color:#cfe3ff;font-family:var(--f-mono)}
-body.astro[data-theme="console"]:not(.rail) .deck-btn[aria-selected="true"]{background:var(--c);color:#021024}
-body.astro[data-theme="console"]:not(.rail) .deck-btn[aria-selected="true"] :is(.t,.s){color:#021024}
-body.astro[data-theme="console"]:not(.rail) .tab-btn{border:0;border-radius:0;background:linear-gradient(180deg,var(--k-s1),var(--k-s1b));color:#eef5ff}
-body.astro[data-theme="console"]:not(.rail) .tab-btn :is(.std,.fun){color:inherit}
-body.astro[data-theme="console"]:not(.rail) .tab-btn:first-child{border-radius:16px 0 0 16px} body.astro[data-theme="console"]:not(.rail) .tab-btn:last-child{border-radius:0 16px 16px 0}
-body.astro[data-theme="console"]:not(.rail) .tab-btn[aria-selected="true"]{background:var(--k-on);color:var(--k-ondark);box-shadow:none}
-body.astro[data-theme="console"]:not(.rail) .tabs{border-bottom:0;gap:3px}
-body.astro[data-theme="console"]:not(.rail) .rwmodes button{border:0;border-radius:999px;background:linear-gradient(180deg,var(--k-s3),var(--k-s3b));color:#eef5ff}
-body.astro[data-theme="console"]:not(.rail) .rwmodes button[aria-pressed="true"]{background:var(--k-on);color:var(--k-ondark)}
-body.astro[data-theme="console"]:not(.rail) .rwmodes button[aria-pressed="true"] :is(.std,.fun){color:var(--k-ondark)} body.astro[data-theme="console"]:not(.rail) .rwmodes button :is(.std,.fun){color:inherit}
-body.astro[data-theme="console"] .dockbar{border-top-color:var(--k-deep2)}
-@media (prefers-reduced-motion:reduce){body.astro[data-theme="console"] *{transition:none}}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .deck-btn{border:0;border-radius:22px 0 0 22px;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);color:#eef5ff;box-shadow:inset 0 0 12px rgba(110,170,255,.3)}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .deck-btn .s{color:#cfe3ff;font-family:var(--f-mono)}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .deck-btn[aria-selected="true"]{background:var(--c);color:#021024}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .deck-btn[aria-selected="true"] :is(.t,.s){color:#021024}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tab-btn{border:0;border-radius:0;background:linear-gradient(180deg,var(--k-s1),var(--k-s1b));color:#eef5ff}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tab-btn :is(.std,.fun){color:inherit}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tab-btn:first-child{border-radius:16px 0 0 16px} body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tab-btn:last-child{border-radius:0 16px 16px 0}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tab-btn[aria-selected="true"]{background:var(--k-on);color:var(--k-ondark);box-shadow:none}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tabs{border-bottom:0;gap:3px}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .rwmodes button{border:0;border-radius:999px;background:linear-gradient(180deg,var(--k-s3),var(--k-s3b));color:#eef5ff}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .rwmodes button[aria-pressed="true"]{background:var(--k-on);color:var(--k-ondark)}
+body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .rwmodes button[aria-pressed="true"] :is(.std,.fun){color:var(--k-ondark)} body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .rwmodes button :is(.std,.fun){color:inherit}
+body.astro:is([data-theme="console"],[data-theme="classic"]) .dockbar{border-top-color:var(--k-deep2)}
+@media (prefers-reduced-motion:reduce){body.astro:is([data-theme="console"],[data-theme="classic"]) *{transition:none}}
+
+/* CLASSIC (2026-12-06): the Research Ledger's Classic theme, the original console colours: black ground, peach, gold, lavender and
+   sky bars with black type, cream text, a cream selection. The Blue button flips Console blue and this one. It reuses the Console
+   layout above (the selectors are shared) and restates only the colours. */
+body.astro[data-theme="classic"]{color-scheme:dark;
+  --ground:#000; --panel:#0c0b14; --panel-2:#17152a; --line:#2a2740; --black:#000;
+  --ink:#f3e9dc; --muted:#c8b9a9; --faint:#8f8577; --alien:#c8b9a9; --worm:#ff9966; --tangerine:#ff9966;
+  --sec-tut:#ff9966; --sec-tut2:#ffcc66; --sec-cls:#99ccff; --sec-cls2:#cc99cc; --sec-gl:#cc99cc; --sec-gl2:#9999cc;
+  --spectrum:linear-gradient(90deg,#ff9966,#ffcc66,#cc99cc,#99ccff);
+  --k-sel:#ffcc66; --k-glow:transparent; --k-deep:#cc99cc; --k-deep2:#cc99cc;
+  --k-m1:#ff9966; --k-m2:#ff9966; --k-s1:#17152a; --k-s1b:#17152a; --k-s2:#17152a; --k-s2b:#17152a; --k-s3:#17152a; --k-s3b:#17152a;
+  --k-hov:#f3e9dc; --k-on:#f3e9dc; --k-ondark:#000;
+  background:#000}
+html:has(body.astro[data-theme="classic"]){background:#000}
+body.astro[data-theme="classic"][data-sec]{--k-m1:#ff9966;--k-m2:#ff9966;--k-s1:#17152a;--k-s1b:#17152a;--k-s2:#17152a;--k-s2b:#17152a;--k-s3:#17152a;--k-s3b:#17152a;--k-hov:#f3e9dc;--k-on:#f3e9dc;--k-ondark:#000}
+body.astro[data-theme="classic"] .deck-btn[data-sec="tutorial"]{--c:#ff9966 !important;--g1:#ff9966;--g2:#ff9966}
+body.astro[data-theme="classic"][data-sec="tutorial"]{--sec:#ff9966;--sec-2:#99ccff}
+body.astro[data-theme="classic"] .deck-btn[data-sec="classroom"]{--c:#99ccff !important;--g1:#99ccff;--g2:#99ccff}
+body.astro[data-theme="classic"][data-sec="classroom"]{--sec:#99ccff;--sec-2:#99ccff}
+body.astro[data-theme="classic"] .deck-btn[data-sec="tls"]{--c:#ffcc66 !important;--g1:#ffcc66;--g2:#ffcc66}
+body.astro[data-theme="classic"][data-sec="tls"]{--sec:#ffcc66;--sec-2:#99ccff}
+body.astro[data-theme="classic"] .deck-btn[data-sec="weaknesses"]{--c:#cc6666 !important;--g1:#cc6666;--g2:#cc6666}
+body.astro[data-theme="classic"][data-sec="weaknesses"]{--sec:#cc6666;--sec-2:#99ccff}
+body.astro[data-theme="classic"] .deck-btn[data-sec="reference"]{--c:#cc99cc !important;--g1:#cc99cc;--g2:#cc99cc}
+body.astro[data-theme="classic"][data-sec="reference"]{--sec:#cc99cc;--sec-2:#99ccff}
+body.astro[data-theme="classic"] .deck-btn[data-sec="kids"]{--c:#cc6699 !important;--g1:#cc6699;--g2:#cc6699}
+body.astro[data-theme="classic"][data-sec="kids"]{--sec:#cc6699;--sec-2:#99ccff}
+body.astro[data-theme="classic"] .tab>h2{color:#ff9966;text-shadow:none}
+body.astro[data-theme="classic"][data-sec="classroom"] .tab>h2,body.astro[data-theme="classic"][data-sec="classroom"] .lesson>summary{color:#99ccff}
+body.astro[data-theme="classic"][data-sec="tls"] .tab>h2{color:#ffcc66} body.astro[data-theme="classic"][data-sec="weaknesses"] .tab>h2{color:#ff9966}
+body.astro[data-theme="classic"][data-sec="reference"] .tab>h2{color:#cc99cc} body.astro[data-theme="classic"][data-sec="kids"] .tab>h2{color:#ff99bb}
+body.astro[data-theme="classic"] :is(.h1-astro .worm,.db-worm){color:#ff9966}
+body.astro[data-theme="classic"] :is(.line,.lbody p.line){color:#ffcc99}
+body.astro[data-theme="classic"] :is(.lbody p b,.lbody li b,h3){color:#ffcc66}
+body.astro[data-theme="classic"] a{color:#99ccff}
+body.astro[data-theme="classic"] button.act{color:#f3e9dc;background:#17152a}
+body.astro[data-theme="classic"] button.act.primary{background:#ff9966;color:#000;box-shadow:none}
+body.astro[data-theme="classic"] button.act.reset{background:#cc99cc;color:#000}
+body.astro[data-theme="classic"] button.act:hover:not(:disabled){background:#f3e9dc;color:#000}
+body.astro[data-theme="classic"] :is(.skinlevel button,.vp-row button:not(.vp-th),.db-btn){color:#f3e9dc;background:#17152a}
+body.astro[data-theme="classic"] :is(.skinlevel button,.vp-row button:not(.vp-th),.db-btn):hover:not(:disabled){background:#f3e9dc;color:#000}
+body.astro[data-theme="classic"] :is(.skinlevel button[aria-pressed="true"],.vp-row button[aria-pressed="true"],.db-btn[aria-pressed="true"],.db-btn[aria-expanded="true"]){background:#ffcc66;color:#000}
+body.astro[data-theme="classic"] .lesson>summary .num{background:#ff9966;color:#000}
+body.astro[data-theme="classic"].rail .menus::before,body.astro[data-theme="classic"].rail .menus::after{box-shadow:none;background:#cc99cc}
+body.astro[data-theme="classic"].rail .deck-btn{color:#000;box-shadow:none}
+body.astro[data-theme="classic"].rail .deck-btn:hover:not([aria-selected="true"]){background:#f3e9dc;color:#000}
+body.astro[data-theme="classic"].rail .deck-btn[aria-selected="true"]{background:#f3e9dc;color:#000;box-shadow:none}
+body.astro[data-theme="classic"].rail .deck-btn[aria-selected="true"] .t{color:#000}
+body.astro[data-theme="classic"].rail .deck-btn[aria-selected="true"]::before{background:#000}
+body.astro[data-theme="classic"].rail .tab-btn{color:#f3e9dc}
+body.astro[data-theme="classic"].rail .tab-btn:hover:not([disabled]):not([aria-selected="true"]){background:#f3e9dc;color:#000}
+body.astro[data-theme="classic"].rail .rwmodes button{color:#f3e9dc}
+body.astro[data-theme="classic"].rail .rwmodes button:hover:not([aria-pressed="true"]){background:#f3e9dc;color:#000}
+body.astro[data-theme="classic"].rail .deck-ext{color:#99ccff} body.astro[data-theme="classic"].rail .deck-ext:hover:not(:active){background:#f3e9dc;color:#000;border-color:#f3e9dc}
+body.astro[data-theme="classic"]:not(.rail) .deck-btn{color:#000;box-shadow:none} body.astro[data-theme="classic"]:not(.rail) .deck-btn .s{color:#000}
+body.astro[data-theme="classic"]:not(.rail) .deck-btn[aria-selected="true"]{background:#f3e9dc;color:#000} body.astro[data-theme="classic"]:not(.rail) .deck-btn[aria-selected="true"] :is(.t,.s){color:#000}
+body.astro[data-theme="classic"]:not(.rail) .tab-btn{color:#f3e9dc} body.astro[data-theme="classic"]:not(.rail) .rwmodes button{color:#f3e9dc}
 </style>
 
 <div class="wrap">
 <script>window.__SITE = {"site": "all", "title": "PQC Wonderland", "label": "", "urls": {}}; document.body.dataset.site = "all";</script>
 <script>(function(){ var astro = true; try { astro = localStorage.getItem('rabbit-hole-skin') !== 'wonder'; } catch (e) {} if (astro) document.body.classList.add('astro');
-  try { var t = localStorage.getItem('rabbit-hole-theme'); if (t === 'light') t = 'dawn'; if (t === 'dark') t = 'terminal'; if (/^(console|terminal|nebula|phosphor|glacier|paper|dawn)$/.test(t || '')){ document.body.dataset.theme = t; if (t === 'paper' || t === 'dawn') document.body.classList.add('light'); } } catch (e) {}
+  try { var t = localStorage.getItem('rabbit-hole-theme'); if (t === 'light') t = 'dawn'; if (t === 'dark') t = 'terminal'; if (/^(console|classic|terminal|nebula|phosphor|glacier|paper|dawn)$/.test(t || '')){ document.body.dataset.theme = t; if (t === 'paper' || t === 'dawn') document.body.classList.add('light'); } } catch (e) {}
   setTimeout(function(){ document.body.classList.add('astro-ready'); }, 2500); })();</script>
 <header>
   <div>
@@ -1253,6 +1310,7 @@ body.astro[data-theme="console"] .dockbar{border-top-color:var(--k-deep2)}
   <div class="vp-row vp-theme"><span class="lbl">Theme</span>
     <div class="vp-themes" role="radiogroup" aria-label="Theme">
       <button type="button" class="vp-th" role="radio" data-theme="console" aria-checked="true" style="--a:#01030a;--b:#3d7fe6;--c:#8ccfff;--d:#3a3aa6"><i></i><span>Console blue<small>dark · backlit blues</small></span></button>
+      <button type="button" class="vp-th" role="radio" data-theme="classic" aria-checked="false" style="--a:#000;--b:#ff9966;--c:#ffcc66;--d:#cc99cc"><i></i><span>Classic<small>dark · peach, gold, lavender</small></span></button>
       <button type="button" class="vp-th" role="radio" data-theme="terminal" aria-checked="false" style="--a:#07090d;--b:#5cc98e;--c:#58b9c9;--d:#9c8ae0"><i></i><span>Terminal<small>dark · grey, green, cyan</small></span></button>
       <button type="button" class="vp-th" role="radio" data-theme="nebula" aria-checked="false" style="--a:#0a0614;--b:#b596ff;--c:#ee8fd3;--d:#6fd7ea"><i></i><span>Nebula<small>dark · purple, pink</small></span></button>
       <button type="button" class="vp-th" role="radio" data-theme="phosphor" aria-checked="false" style="--a:#030806;--b:#3dff8a;--c:#45e3d6;--d:#b8ff5c"><i></i><span>Phosphor<small>dark · terminal green</small></span></button>
@@ -6021,7 +6079,7 @@ new MutationObserver(() => viewSync()).observe($('tab-reeling'), { attributes: t
 // the space skin's themes (2026-10-24): four dark (terminal, nebula, phosphor, glacier) and two light (paper, dawn), picked under
 // the gear and stored as rabbit-hole-theme; the bar's ☾/☀ flips between the last dark and the last light one (rabbit-hole-theme-dark,
 // -light). Old values: 'light' was the first light theme (now paper), 'dark' the terminal.
-const THEMES = { console: 'dark', terminal: 'dark', nebula: 'dark', phosphor: 'dark', glacier: 'dark', paper: 'light', dawn: 'light' }, THEME_KEY = 'rabbit-hole-theme';
+const THEMES = { console: 'dark', classic: 'dark', terminal: 'dark', nebula: 'dark', phosphor: 'dark', glacier: 'dark', paper: 'light', dawn: 'light' }, THEME_KEY = 'rabbit-hole-theme';
 const THEME = { pick: 'console', dark: 'console', light: 'dawn' };   // Console blue is the default since 2026-12-04 (PQC-Card's look)
    // the light/dark switch's light side is Dawn (Ridley, 2026-10-31)
 try { let t = localStorage.getItem(THEME_KEY); if (t === 'light') t = 'dawn'; if (THEMES[t]) THEME.pick = t; const d = localStorage.getItem(THEME_KEY + '-dark'), l = localStorage.getItem(THEME_KEY + '-light');
@@ -6031,13 +6089,13 @@ try { let t = localStorage.getItem(THEME_KEY); if (t === 'light') t = 'dawn'; if
   if (!localStorage.getItem(THEME_KEY + '-v3')){ if (THEME.pick === 'terminal'){ THEME.pick = 'console'; localStorage.setItem(THEME_KEY, 'console'); } if (d === 'terminal'){ localStorage.setItem(THEME_KEY + '-dark', 'console'); } localStorage.setItem(THEME_KEY + '-v3', '1'); }
   { const d2 = localStorage.getItem(THEME_KEY + '-dark'); if (THEMES[d2] === 'dark') THEME.dark = d2; } if (THEMES[lt] === 'light') THEME.light = lt; THEME[THEMES[THEME.pick]] = THEME.pick; } catch (e) {}
 function themeSync(){ const b = document.body, light = THEMES[THEME.pick] === 'light'; b.dataset.theme = THEME.pick; b.classList.toggle('light', light);
-  // the bar's button flips Blue (Console blue) and Classic (Terminal, the older look), as on the Research Ledger and PQC-Card; the gear still has every theme
-  const t = $('theme-btn'); if (t){ const blue = THEME.pick === 'console', nm = blue ? 'Blue' : THEME.pick === 'terminal' ? 'Classic' : THEME.pick[0].toUpperCase() + THEME.pick.slice(1); t.textContent = nm; t.setAttribute('aria-pressed', String(!blue)); t.title = blue ? 'Blue; click for Classic' : nm + '; click for Blue'; }
+  // the bar's button flips Blue (Console blue) and Classic (the Research Ledger's Classic: peach, gold, lavender), as on the Research Ledger and PQC-Card; the gear still has every theme
+  const t = $('theme-btn'); if (t){ const blue = THEME.pick === 'console', nm = blue ? 'Blue' : THEME.pick === 'classic' ? 'Classic' : THEME.pick[0].toUpperCase() + THEME.pick.slice(1); t.textContent = nm; t.setAttribute('aria-pressed', String(!blue)); t.title = blue ? 'Blue; click for Classic' : nm + '; click for Blue'; }
   document.querySelectorAll('.vp-th').forEach(o => o.setAttribute('aria-checked', String(o.dataset.theme === THEME.pick))); }
 function themeSet(name){ if (name === 'light' || name === true) name = THEME.light; if (name === 'dark' || name === false) name = THEME.dark; if (!THEMES[name]) return;
   THEME.pick = name; THEME[THEMES[name]] = name; try { localStorage.setItem(THEME_KEY, name); localStorage.setItem(THEME_KEY + '-' + THEMES[name], name); } catch (e) {}
   themeSync(); requestAnimationFrame(rwRedraw); if (VIEW.ready && document.fonts) document.fonts.ready.then(() => viewSync()); }
-if ($('theme-btn')) $('theme-btn').addEventListener('click', () => themeSet(THEME.pick === 'console' ? 'terminal' : 'console'));
+if ($('theme-btn')) $('theme-btn').addEventListener('click', () => themeSet(THEME.pick === 'console' ? 'classic' : 'console'));
 document.querySelectorAll('.vp-th').forEach(b => b.addEventListener('click', () => themeSet(b.dataset.theme))); themeSync();
 // a site build: the brand names the page and the gear's 'More demos' is not needed (the deck has the three pages);
 // the Look row keeps both skin buttons
