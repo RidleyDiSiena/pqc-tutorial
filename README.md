@@ -13,6 +13,10 @@ A post-quantum cryptography tutorial and classroom that runs entirely in the bro
 - **The Reference:** a searchable, cross-linked glossary of every term the Tutorial and the Classroom use, and a card for
   each algorithm (FIPS 203 to 207, SP 800-208, X-Wing, FrodoKEM, Classic McEliece) explaining what it is, the mathematics
   under it, its sizes, and the official references. Any entry can be linked, for example `#glossary/lwe`.
+- **Weaknesses:** a sortable, filterable index of the known attacks and published weaknesses on the post-quantum standards, RSA and
+  elliptic curves, and the hashes (32 rows, plus 11 device attacks), each with a plain-English account, sources, and a realism check
+  that turns a cost like 2^182 into time on a machine you pick, as plain words, years or ages of the universe. Any row can be
+  linked, for example `#wk-index/a1`. The data is `vendor/weaknesses-data.js`.
 - **Crypto 4 Kids:** the same ideas told for children, in eight short pages with a game each: a Caesar decoder wheel, the
   magic padlock (ML-KEM), the wobbly number game (LWE), the super stamp (ML-DSA), the fingerprint machine (hashes and
   SLH-DSA), the noisy message (HQC's error correction), two locks on one door (X-Wing hybrids), and a quiz that ends in a

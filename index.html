@@ -343,8 +343,38 @@ table.levels td.safe{color:var(--green)} table.levels td.exposed{color:var(--hot
 /* links that leave the page: an arrow, and words for screen readers */
 a[href^="http"]::after{content:"\00a0↗";content:"\00a0↗" / " (opens in a new tab)";font-size:.8em;text-decoration:none;display:inline-block}
 /* the reference shelf */
-.tabs.reference{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tabs.reference,.tabs.weaknesses{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-sec="weaknesses"]{--sec:var(--tangerine);--sec-2:var(--rose)}
+body.astro .deck-btn[data-sec="weaknesses"]{--c:var(--tangerine) !important} body.astro[data-sec="weaknesses"]{--sec:var(--tangerine);--sec-2:var(--rose)}
 body.astro .deck-btn[data-sec="reference"]{--c:var(--sec-gl) !important} body.astro[data-sec="reference"]{--sec:var(--sec-gl);--sec-2:var(--sec-gl2)}
+/* Weaknesses: the attack index (vendor/weaknesses.js) */
+.tab.wk{max-width:1180px}
+.wk-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:8px 0 4px} .wk-tools input[type=search],.gl-tools input[type=search]{font:inherit;font-size:15px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-width:min(420px,100%)}
+.wk-opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0;font-size:14px;color:var(--muted)} .wk-opts select,.wk-real-ctl select{font:inherit;font-size:14px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.wk-real-ctl{border:1px solid var(--line);border-radius:14px;padding:8px 14px 10px;margin:8px 0 12px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:var(--muted)} .wk-real-ctl legend{padding:0 8px;color:var(--ink);font-weight:600}
+.wk-units{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .wk-fine{flex:1 1 100%;font-size:13px;color:var(--muted);margin:2px 0 0;max-width:100ch}
+.wk-tablewrap{overflow-x:auto} .wk-main{border:1px solid var(--line);border-radius:14px;margin:6px 0 12px}
+.wk-table{border-collapse:collapse;width:100%;font-size:14px;min-width:900px} .wk-cap{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:8px 12px}
+.wk-table th,.wk-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top} .wk-table thead th{position:sticky;top:0;background:var(--ground);z-index:1;font-weight:600;color:var(--muted)}
+.wk-table small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.wk-sort,.wk-open{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:0;text-align:left} .wk-sort:hover,.wk-open:hover{color:var(--sec-2)} .wk-open{font-family:"Share Tech Mono",monospace;font-weight:600;color:var(--sec-2)}
+.wk-row-main:hover{background:color-mix(in srgb,var(--panel) 70%,transparent)} .wk-row-main.flash{animation:glflash 1.6s ease-out}
+.wk-num,.wk-yr{white-space:nowrap;font-family:"Share Tech Mono",monospace} .wk-att{max-width:42ch} .wk-dim{color:var(--muted)} .wk-none{padding:18px;color:var(--muted)}
+.wk-chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--c,var(--muted)) 20%,transparent);border-color:color-mix(in srgb,var(--c,var(--muted)) 60%,transparent)}
+.wk-t-small{--c:var(--rose)} .wk-t-misuse{--c:var(--tangerine)} .wk-t-quantum{--c:var(--magenta)} .wk-t-asymptotic{--c:var(--violet)} .wk-t-galactic{--c:var(--blue)} .wk-t-unverified{--c:var(--tangerine)} .wk-t-gap{--c:var(--cyan)} .wk-t-infeasible{--c:var(--green)} .wk-t-fixed{--c:var(--lime)} .wk-t-withdrawn{--c:var(--muted)} .wk-t-na{--c:var(--muted)}
+.wk-ai{font:600 11px "Share Tech Mono",monospace;padding:1px 6px;border-radius:6px;border:1px solid var(--sec-2);color:var(--sec-2)}
+.wk-detail>td{background:color-mix(in srgb,var(--panel) 60%,transparent);padding:4px 16px 16px}
+.wk-detail-in{max-width:1080px} .wk-plain p,.wk-row{margin:6px 0;line-height:1.55;max-width:90ch} .wk-real{border-left:3px solid var(--sec-2);padding-left:10px}
+.wk-ptable{border-collapse:collapse;font-size:13.5px;width:100%;min-width:760px;margin:8px 0;table-layout:fixed} .wk-ptable th:nth-child(1){width:15%} .wk-ptable th:nth-child(2),.wk-ptable th:nth-child(3){width:28%} .wk-ptable th:nth-child(4){width:29%} .wk-ptable th,.wk-ptable td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left} .wk-ptable thead th{color:var(--muted)}
+.wk-cost{font:600 14px "Share Tech Mono",monospace} .wk-note{color:var(--muted)} .wk-qram{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.45;max-width:46ch}
+.wk-time{margin-top:4px} .wk-time b{display:block;font-size:14px;color:var(--ink)} .wk-time small{margin:0}
+.wk-bar{display:block;position:relative;height:6px;border-radius:3px;background:var(--line);margin:5px 0 2px;max-width:220px} .wk-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--sec-2)} .wk-bar b{position:absolute;top:-3px;width:2px;height:12px;background:var(--ink);opacity:.8}
+.wk-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 18px;margin:10px 0} .wk-facts div{font-size:13.5px} .wk-facts dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em} .wk-facts dd{margin:2px 0 0}
+.wk-box{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0;max-width:100ch} .wk-box summary{cursor:pointer;font-weight:600} .wk-news{padding-left:18px} .wk-news li{margin:5px 0;line-height:1.5}
+.wk-ruler{border-collapse:collapse;font-size:14px} .wk-ruler th,.wk-ruler td{text-align:left;padding:4px 14px 4px 0;border-bottom:1px solid var(--line)}
+.wk-dtable .wk-att{max-width:none;width:38%} .wk-dtable .wk-att p{margin:4px 0;font-weight:400;line-height:1.5}
+@media (max-width:960px){.wk-detail-in{position:sticky;left:0;width:calc(100vw - 56px)}}
+@media (max-width:700px){.wk-tools input[type=search]{min-width:100%}}
 .gl-tools{position:sticky;top:0;z-index:2;background:var(--ground);padding:8px 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;border-bottom:1px solid var(--line)}
 .gl-tools .gl-count{margin:0}
 .gl-nav{margin:6px 0 4px}
@@ -420,7 +450,7 @@ body.phone-land .dockbar{padding-top:2px;padding-bottom:calc(2px + env(safe-area
 body.phone-land .db-btn{min-height:38px}
 body.phone-land .menus{left:auto;right:0;width:min(420px,70vw);max-height:calc(100dvh - var(--dock-h,44px));border-left:1px solid var(--line)}
 body.phone-land .view-panel{left:auto;width:min(460px,70vw);max-height:calc(100dvh - var(--dock-h,44px) - 8px);border-radius:18px 0 0 0}
-@media (max-width:640px){.tabs.tutorial{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs.reference{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tabs.tutorial{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs.weaknesses,.tabs.reference{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Crypto 4 Kids: big type, round corners, the theme's warm colours */
 body[data-sec="kids"]{--sec:var(--tangerine);--sec-2:var(--pink)}
 body.astro .deck-btn[data-sec="tls"]{--c:var(--sec-gl2) !important} body.astro[data-sec="tls"]{--sec:var(--sec-gl2);--sec-2:var(--sec-tut)}
@@ -970,12 +1000,15 @@ html:has(body.astro[data-theme="console"]){background:#01030a}
 body.astro[data-theme="console"][data-sec="classroom"]{--k-m1:#0f7fc4;--k-m2:#08548f;--k-s1:#2a9ee0;--k-s1b:#1b86cc;--k-s2:#38aceb;--k-s2b:#2794d8;--k-s3:#2392d6;--k-s3b:#1679bd;--k-hov:#5cc4f7;--k-on:#9ee6ff;--k-ondark:#021624}
 body.astro[data-theme="console"][data-sec="tls"]{--k-m1:#0f8f88;--k-m2:#0a615c;--k-s1:#21aaa2;--k-s1b:#159490;--k-s2:#2fb8b0;--k-s2b:#1fa29b;--k-s3:#1c9f98;--k-s3b:#128680;--k-hov:#5fe0d6;--k-on:#a6fff5;--k-ondark:#022220}
 body.astro[data-theme="console"][data-sec="reference"]{--k-m1:#3a3aa6;--k-m2:#2a2f8c;--k-s1:#5a5ad0;--k-s1b:#4848bc;--k-s2:#6666da;--k-s2b:#5252c6;--k-s3:#5050c8;--k-s3b:#4040b0;--k-hov:#8f86ff;--k-on:#c4c0ff;--k-ondark:#0a0830}
+body.astro[data-theme="console"][data-sec="weaknesses"]{--k-m1:#c9651f;--k-m2:#8f4210;--k-s1:#e0813a;--k-s1b:#cc6e28;--k-s2:#ea9250;--k-s2b:#d97e3a;--k-s3:#d9772f;--k-s3b:#bd6320;--k-hov:#ffb070;--k-on:#ffd2a8;--k-ondark:#2a1204}
 body.astro[data-theme="console"][data-sec="kids"]{--k-m1:#c443d8;--k-m2:#7b2cbf;--k-s1:#d264e0;--k-s1b:#b84fd2;--k-s2:#dc74e6;--k-s2b:#c45cd8;--k-s3:#c858dc;--k-s3b:#a845c8;--k-hov:#ee8ff2;--k-on:#ffc2f4;--k-ondark:#22042a}
 body.astro[data-theme="console"] .deck-btn[data-sec="tutorial"]{--c:#78b4ff !important;--g1:#1f47bf;--g2:#122d88}
 body.astro[data-theme="console"] .deck-btn[data-sec="classroom"]{--c:#5cc4f7 !important;--g1:#0f7fc4;--g2:#08548f}
 body.astro[data-theme="console"] .deck-btn[data-sec="tls"]{--c:#5fe0d6 !important;--g1:#0f8f88;--g2:#0a615c}
 body.astro[data-theme="console"] .deck-btn[data-sec="reference"]{--c:#8f86ff !important;--g1:#3a3aa6;--g2:#2a2f8c}
+body.astro[data-theme="console"] .deck-btn[data-sec="weaknesses"]{--c:#ffb070 !important;--g1:#c9651f;--g2:#8f4210}
 body.astro[data-theme="console"] .deck-btn[data-sec="kids"]{--c:#ee8ff2 !important;--g1:#c443d8;--g2:#7b2cbf}
+body.astro[data-theme="console"][data-sec="weaknesses"]{--sec:#ffb27a;--sec-2:#8ccfff}
 body.astro[data-theme="console"][data-sec="kids"]{--sec:#ee8ff2;--sec-2:#c4c0ff}
 body.astro[data-theme="console"][data-sec="reference"]{--sec:#a9a3ff;--sec-2:#8ccfff}
 body.astro[data-theme="console"][data-sec="tls"]{--sec:#7fe9df;--sec-2:#8ccfff}
@@ -988,6 +1021,7 @@ body.astro[data-theme="console"] .tab>h2{color:#78b4ff;text-shadow:0 0 18px var(
 body.astro[data-theme="console"][data-sec="classroom"] .tab>h2,body.astro[data-theme="console"][data-sec="classroom"] .lesson>summary{color:#7fd4ff}
 body.astro[data-theme="console"][data-sec="reference"] .tab>h2{color:#a9a3ff;text-shadow:0 0 18px rgba(130,120,255,.4)}
 body.astro[data-theme="console"][data-sec="tls"] .tab>h2{color:#7fe9df;text-shadow:0 0 18px rgba(80,220,210,.35)}
+body.astro[data-theme="console"][data-sec="weaknesses"] .tab>h2{color:#ffbe8a;text-shadow:0 0 18px rgba(255,150,70,.4)}
 body.astro[data-theme="console"][data-sec="kids"] .tab>h2{color:#f2a6f5;text-shadow:0 0 18px rgba(230,120,240,.4)}
 /* the bar over each title: a pill, a gap and a line, in the section's family */
 body.astro[data-theme="console"] .tab>h2::before{content:"";display:block;height:14px;margin:0 0 12px;border-radius:7px 3px 3px 7px;
@@ -1060,13 +1094,14 @@ body.astro[data-theme="console"].rail .deck{display:contents}
 body.astro[data-theme="console"].rail .menus::before{order:0} body.astro[data-theme="console"].rail .menus::after{order:99}
 body.astro[data-theme="console"].rail .deck-btn[data-sec="tutorial"]{order:2} body.astro[data-theme="console"].rail .deck-btn[data-sec="classroom"]{order:4}
 body.astro[data-theme="console"].rail .deck-btn[data-sec="tls"]{order:6}
-.deck-ext{text-decoration:none;box-sizing:border-box} body.rail .deck-ext .s{display:none} body.astro[data-theme="console"].rail .deck-ext{background:transparent;box-shadow:none;border:1px solid var(--line);color:#8ccfff;margin-top:10px} body.astro[data-theme="console"].rail .deck-ext:hover:not(:active){background:#e4efff;color:#01030a;border:1px solid #e4efff} body.astro[data-theme="console"].rail .deck-ext{order:12}
-body.astro[data-theme="console"].rail .deck-btn[data-sec="reference"]{order:8} body.astro[data-theme="console"].rail .deck-btn[data-sec="kids"]{order:10}
+.deck-ext{text-decoration:none;box-sizing:border-box} body.rail .deck-ext .s{display:none} body.astro[data-theme="console"].rail .deck-ext{background:transparent;box-shadow:none;border:1px solid var(--line);color:#8ccfff;margin-top:10px} body.astro[data-theme="console"].rail .deck-ext:hover:not(:active){background:#e4efff;color:#01030a;border:1px solid #e4efff} body.astro[data-theme="console"].rail .deck-ext{order:14}
+body.astro[data-theme="console"].rail .deck-btn[data-sec="weaknesses"]{order:8} body.astro[data-theme="console"].rail .deck-btn[data-sec="reference"]{order:10} body.astro[data-theme="console"].rail .deck-btn[data-sec="kids"]{order:12}
 body.astro[data-theme="console"].rail .secframe{order:3;margin:0 0 4px}
 body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="classroom"][aria-selected="true"]) .secframe{order:5}
 body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="tls"][aria-selected="true"]) .secframe{order:7}
-body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="reference"][aria-selected="true"]) .secframe{order:9}
-body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="kids"][aria-selected="true"]) .secframe{order:11}
+body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="weaknesses"][aria-selected="true"]) .secframe{order:9}
+body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="reference"][aria-selected="true"]) .secframe{order:11}
+body.astro[data-theme="console"].rail .menus:has(.deck-btn[data-sec="kids"][aria-selected="true"]) .secframe{order:13}
 /* ---- the other views: the deck and the tabs as backlit pills ---- */
 body.astro[data-theme="console"]:not(.rail) .deck-btn{border:0;border-radius:22px 0 0 22px;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);color:#eef5ff;box-shadow:inset 0 0 12px rgba(110,170,255,.3)}
 body.astro[data-theme="console"]:not(.rail) .deck-btn .s{color:#cfe3ff;font-family:var(--f-mono)}
@@ -1096,7 +1131,7 @@ body.astro[data-theme="console"] .dockbar{border-top-color:var(--k-deep2)}
       <span class="h1-astro"><svg class="worm" viewBox="0 0 1404 100" role="img" aria-label="PQC Wonderland" preserveAspectRatio="xMinYMid meet"><g fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 0)" d="M11 89V11h31a22 22 0 0 1 0 44H11"/><path transform="translate(90 0)" d="M50 11a39 39 0 1 0 .1 0M60 60l26 26"/><path transform="translate(206 0)" d="M86 23A39 39 0 1 0 86 77"/><path transform="translate(368 0)" d="M11 11v56a22 22 0 0 0 44 0V37M55 37v30a22 22 0 0 0 44 0V11"/><path transform="translate(496 0)" d="M50 11a39 39 0 1 0 .1 0"/><path transform="translate(612 0)" d="M11 89V11h22a22 22 0 0 1 22 22v56"/><path transform="translate(706 0)" d="M11 89V11h25a39 39 0 0 1 0 78H11"/><path transform="translate(808 0)" d="M73 11H33a22 22 0 0 0-22 22v34a22 22 0 0 0 22 22h40M11 50h54"/><path transform="translate(908 0)" d="M11 89V11h31a22 22 0 0 1 0 44H11M44 55l31 34"/><path transform="translate(1010 0)" d="M11 11v56a22 22 0 0 0 22 22h40"/><path transform="translate(1108 0)" d="M11 89V50a39 39 0 0 1 78 0v39"/><path transform="translate(1224 0)" d="M11 89V11h22a22 22 0 0 1 22 22v56"/><path transform="translate(1318 0)" d="M11 89V11h25a39 39 0 0 1 0 78H11"/></g></svg></span>
     </h1>
   </div>
-  <p>Four doors at the bottom of the hole: the algorithms, the mathematics under them, a reference shelf for every word and standard, and a little door for kids.</p>
+  <p>Five doors at the bottom of the hole: the algorithms, the mathematics under them, an index of known weaknesses, a reference shelf for every word and standard, and a little door for kids.</p>
   <div class="skinbar" id="skinbar">
     <div class="skinlevel" id="skin-level" role="group" aria-label="Depth"><span class="lbl">Depth</span><button type="button" data-level="b" aria-pressed="false">Simple</button><button type="button" data-level="a" aria-pressed="true">Advanced</button><button type="button" data-level="x" aria-pressed="false">Expert</button></div>
     <button class="skin-switch" id="skin-switch" type="button" role="switch" aria-checked="false" aria-label="Wonderland skin" title="Astronaut: PQC Wonderland, plain and light. Rabbit: Down the Rabbit Hole, the Wonderland version."><svg class="ico astro" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="6.5" width="8" height="4.5" rx="2" fill="currentColor"/><path d="M4 22c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="knob"></span><svg class="ico rabbit" viewBox="0 0 64 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="24" cy="27" rx="19" ry="11"/><circle cx="7" cy="30" r="4.5"/><circle cx="46" cy="24" r="10"/><path d="M40 16 30 3q-3-2-3 2l5 14z"/><path d="M46 15 40 1q-2-3-3 1l3 15z"/></g><circle cx="50" cy="22" r="1.8" fill="var(--panel-2)"/></svg></button>
@@ -1109,6 +1144,7 @@ body.astro[data-theme="console"] .dockbar{border-top-color:var(--k-deep2)}
   <button class="deck-btn" role="tab" data-sec="tutorial" aria-selected="true" style="--c:var(--cyan)"><span class="t">PQC Algorithm Tutorial</span><span class="s">FIPS 203–207 · X-Wing</span></button>
   <button class="deck-btn" role="tab" data-sec="classroom" aria-selected="false" style="--c:var(--green)"><span class="t">PQC Classroom</span><span class="s">thirteen lessons &amp; the exam</span></button>
   <button class="deck-btn" role="tab" data-sec="tls" aria-selected="false" style="--c:var(--violet)"><span class="t">TLS 1.3 KE</span><span class="s">key exchange · classical, hybrid, pure</span></button>
+  <button class="deck-btn" role="tab" data-sec="weaknesses" aria-selected="false" style="--c:var(--tangerine)"><span class="t">Weaknesses</span><span class="s">known attacks, in plain English</span></button>
   <button class="deck-btn" role="tab" data-sec="reference" aria-selected="false" style="--c:var(--violet)"><span class="t">Reference</span><span class="s">glossary &amp; the standards</span></button>
   <button class="deck-btn" role="tab" data-sec="kids" aria-selected="false" style="--c:var(--tangerine)"><span class="t">Crypto 4 Kids</span><span class="s">secret codes &amp; games</span></button>
   <a class="deck-btn deck-ext" href="https://ridleydisiena.github.io/spaced-research-ledger/index.html" target="_blank" rel="noopener" style="--c:var(--cyan);--g1:#2a6f8f;--g2:#174a66"><span class="t">PQC Research Tracking</span><span class="s">the research ledger</span></a>
@@ -1154,6 +1190,13 @@ body.astro[data-theme="console"] .dockbar{border-top-color:var(--k-deep2)}
       <button class="tab-btn" role="tab" data-tab="squares" aria-selected="false" aria-controls="tab-squares"><span class="std">TLS 1.3 · Hybrid · RFC 10024</span><span class="fun">The Eight Squares</span></button>
       <button class="tab-btn" role="tab" data-tab="queenalice" aria-selected="false" aria-controls="tab-queenalice"><span class="std">TLS 1.3 · PQC · ML-KEM draft</span><span class="fun">Queen Alice</span></button>
       <button class="tab-btn" role="tab" data-tab="glasshouse" aria-selected="false" aria-controls="tab-glasshouse"><span class="std">classical ⇄ hybrid ⇄ pure</span><span class="fun">Looking-Glass House</span></button>
+    </nav>
+  </div>
+  <div class="sec" id="sec-weaknesses" hidden>
+    <div class="sec-blurb"><span class="fun">The weak spots</span><p>Every published attack or weakness in the notes, one row each, with the year, the maths it uses, what it would take to run, and a plain-English realism check: how many steps, how much memory, and how long that would be on a machine you pick. Sort, filter, and open a row. A catalogue of the public record, not advice.</p></div>
+    <nav class="tabs weaknesses" role="tablist" aria-label="Weaknesses">
+      <button class="tab-btn" role="tab" data-tab="wk-index" aria-selected="false" aria-controls="tab-wk-index"><span class="std">The attacks on the maths</span><span class="fun">Attack index</span></button>
+      <button class="tab-btn" role="tab" data-tab="wk-devices" aria-selected="false" aria-controls="tab-wk-devices"><span class="std">Attacks on the device, not the maths</span><span class="fun">Device attacks</span></button>
     </nav>
   </div>
   <div class="sec" id="sec-reference" hidden>
@@ -2482,6 +2525,24 @@ Lattices, hashes, codes: no Shor.  Best known quantum sieving 2^0.257d against c
   <p class="foot">Construction: RFC 8446 with any of the three cipher suites and a pure group of draft-ietf-tls-mlkem: MLKEM512 (0x0200; ek 800 B, ct 768 B), MLKEM768 (0x0201; 1184, 1088) or MLKEM1024 (0x0202; 1568, 1568). The client's key_share is the encapsulation key, the server's is the ciphertext, and the shared secret is the 32-byte ML-KEM secret alone; the client's supported_groups lists the one group and nothing else, so a server without ML-KEM has no group to retry with. The examination is FIPS 203 §7.2 (the encapsulation key check: the set's length, and ByteEncode₁₂(ByteDecode₁₂(ek)) = ek, i.e. every coefficient below q = 3329) and §7.3 (the ciphertext check: the set's length, and Decaps with implicit rejection: K̄ = J(z ‖ c) = SHAKE256(z ‖ c, 32) when re-encryption does not match); a failed check is an illegal_parameter alert in TLS, and a silently rejected ciphertext surfaces as the first sealed record failing its tag. Warrants and signatures as on the Eight Squares. The Jabberwock's dreams are simulated by handing him the secrets each dream would yield; the classical (x25519) and hybrid (X25519MLKEM768) recordings are played with <code>tlsPlay</code>, the same warrant and the same suite. The groups are draft-ietf-tls-mlkem's (Connolly; the page cites revision 09, July 2026; the draft is Informational and its groups are Recommended = N in the IANA registry).</p>
 </section>
 
+<section class="tab ref wk" id="tab-wk-index" role="tabpanel" hidden>
+  <h2>Attack index</h2>
+  <p class="lede">Every known attack or published weakness on the post-quantum standards, the RSA and elliptic-curve baseline, and the hashes: <span id="wk-n">32</span> rows. Open a row for a plain-English account, a table by parameter set, and links to the sources. Data as of <span id="wk-asof">2026-12-01</span>; results marked as preprints or claims have not been peer reviewed. “2^182” means 2 multiplied by itself 182 times.</p>
+  <div id="wk-controls"></div>
+  <div class="wk-tablewrap wk-main"><table class="wk-table" id="wk-table"><caption class="wk-cap">Click a column heading to sort; click an ID to open the row. Costs are the cheapest parameter set of each attack, as powers of two (“2^n steps”).</caption><thead id="wk-head"></thead><tbody id="wk-body"><tr><td class="wk-none">Loading the index…</td></tr></tbody></table></div>
+  <details class="wk-box"><summary>How to read the numbers</summary>
+    <p>Costs are log2 of the number of steps: “182” means 2^182. Lattice rows use the core-SVP model that the NIST submissions use, plus refined gate counts where a spec gives them. Compare within a model, not across models. A quantum step is far slower and costlier than a classical one.</p>
+    <p>Time on the classical machine you picked:</p><div id="wk-ruler"></div>
+    <p class="wk-fine">The “world's data” and atom counts used for memory are round outside figures (about 10^23 bytes stored on Earth, about 10^50 atoms in the Earth, about 10^80 in the observable universe), only there to give a feel for scale.</p></details>
+  <details class="wk-box"><summary>What changed lately (newest first)</summary><ul class="wk-news" id="wk-news"></ul></details>
+  <details class="wk-box"><summary>Not in the table yet</summary><ul><li>The Exponential Time Hypothesis refutation claims (October 2026): context only, no row; independent review is ongoing.</li><li>The 2026 HOV/HOVER key-recovery work on Classic McEliece (Goppa codes): noted at G3 because it does not apply to HQC; no row of its own yet.</li></ul></details>
+</section>
+<section class="tab ref wk" id="tab-wk-devices" role="tabpanel" hidden>
+  <h2>Device attacks</h2>
+  <p class="lede">These attack the machine that runs the maths, not the maths: its timing, its power draw, its glitches. They depend on the implementation, not on the key size, so they have no cost in steps. Each one lists what the attacker has to be able to do, and the usual fix.</p>
+  <div class="wk-tools"><input type="search" id="wd-q" placeholder="Search device attacks" aria-label="Search device attacks" autocomplete="off"><p class="gl-count" id="wd-count" aria-live="polite"></p></div>
+  <div class="wk-tablewrap wk-main"><table class="wk-table wk-dtable" id="wd-table"><thead id="wd-head"></thead><tbody id="wd-body"></tbody></table></div>
+</section>
 <section class="tab ref" id="tab-glossary" role="tabpanel" hidden>
   <h2>Glossary</h2>
   <p class="lede">Every term the Tutorial and the Classroom use, in plain words first. Search, pick a topic, or jump to a letter. Underlined terms inside a definition open their own entry; your browser’s Back button returns you.</p>
@@ -5666,7 +5727,7 @@ $('qa-depth').addEventListener('change', () => sqApplyDepth($('qa-steps'), 'qa')
 // Four sections on the deck; each owns its tabs. The classroom's second rail picks a lesson instead of a tab.
 // The hash stays the tab's name (#teaparty, #drinkme); a lesson rides after a slash (#reeling/3, #reeling/exam), and the
 // classroom's mode before it (#reeling/simple/3; the old word beginner still works); a link without a mode keeps the viewer's, and the hash written back carries it.
-const SECTIONS = { tutorial: ['sizes','drinkme','whoareyou','tumtum','pocketwatch','pooloftears','bothpills','teaparty'], classroom: ['reeling'], tls: ['squares','queenalice','glasshouse'], reference: ['glossary','algorithms'], kids: ['k-hello','k-padlock','k-wobble','k-stamp','k-print','k-noisy','k-twolocks','k-quiz'] };
+const SECTIONS = { tutorial: ['sizes','drinkme','whoareyou','tumtum','pocketwatch','pooloftears','bothpills','teaparty'], classroom: ['reeling'], tls: ['squares','queenalice','glasshouse'], weaknesses: ['wk-index','wk-devices'], reference: ['glossary','algorithms'], kids: ['k-hello','k-padlock','k-wobble','k-stamp','k-print','k-noisy','k-twolocks','k-quiz'] };
 const TABS = Object.values(SECTIONS).flat();
 const LESSONS = [...document.querySelectorAll('#tab-reeling details.lesson')].map(d => d.id);
 const lastIn = Object.fromEntries(Object.entries(SECTIONS).map(([k, v]) => [k, v[0]]));
@@ -5698,8 +5759,9 @@ function showTab(hash, push=true){
   TABS.forEach(t => { $('tab-' + t).hidden = t !== name; });
   document.body.dataset.tab = name;
   if (name === 'reeling') showLesson(sub ? (sub === 'exam' ? 'rw-lx' : 'rw-l' + sub) : lesson);
-  const refSub = (name === 'glossary' || name === 'algorithms') && sub && /^[a-z0-9-]+$/.test(sub) ? sub : '';
+  const refSub = (name === 'glossary' || name === 'algorithms' || name === 'wk-index') && sub && /^[a-z0-9-]+$/.test(sub) ? sub : '';
   if (name === 'glossary' || name === 'algorithms') refShow(name, refSub);
+  if (sec === 'weaknesses') wkLoad().then(w => w && w.show(name, refSub));
   if (sec === 'kids') kidsLoad();
   const h = name === 'reeling' ? `reeling/${RW_MODES[rw.mode]}/${lessonKey(lesson)}` : refSub ? `${name}/${refSub}` : name;
   if (push && location.hash !== '#' + h) history.replaceState(null, '', '#' + h);
@@ -5722,7 +5784,7 @@ const SITE = window.__SITE || null;
 const VIEW = { pick: 'rail', fit: true, ready: false, card: 0, cards: [], host: null, raf: 0 };   // Console (the left menu) is the default (Ridley, 2026-10-24; again 2026-12-04)
 try { let v = localStorage.getItem(VIEW_KEY);   // once: undo ca36983's brief move of the left menu (rail) to Mission control (dock)
   if (localStorage.getItem(VIEW_KEY + '-v2') && !localStorage.getItem(VIEW_KEY + '-v3') && v === 'dock'){ v = 'rail'; localStorage.setItem(VIEW_KEY, v); } localStorage.setItem(VIEW_KEY + '-v3', '1'); if (VIEWS.includes(v)) VIEW.pick = v; VIEW.fit = localStorage.getItem(FIT_KEY) !== 'off'; } catch (e) {}
-const viewEff = () => ['tutorial', 'classroom', 'tls', 'reference', 'kids'].includes(document.body.dataset.sec) && !document.body.classList.contains('matrix') ? (document.body.classList.contains('phone') ? 'hud' : VIEW.pick) : 'classic';
+const viewEff = () => ['tutorial', 'classroom', 'tls', 'weaknesses', 'reference', 'kids'].includes(document.body.dataset.sec) && !document.body.classList.contains('matrix') ? (document.body.classList.contains('phone') ? 'hud' : VIEW.pick) : 'classic';
 const viewSpread = v => v !== 'classic' && innerWidth >= (v === 'rail' ? 1240 : 1100);
 const paneTab = () => document.querySelector('.wrap > .tab:not([hidden])');
 // two columns: the words on the left, the demo, the boards and the bench on the right; every block keeps its order within its
@@ -5750,7 +5812,7 @@ function cardsOf(host){ host.querySelectorAll('.card-off').forEach(e => e.classL
   if (tryEl) cards[cards.length - 1].els.push(tryEl);
   const out = cards.filter(c => c.els.length), nb = out.filter(c => c.board).length; let k = 0;
   out.forEach(c => { if (c.board && nb > 1) c.name = `Board ${++k} of ${nb}`; }); return out; }
-function viewHost(){ if (document.body.dataset.sec === 'reference' || document.body.dataset.sec === 'kids') return null;   // the reference shelf and the kids' pages read as one page, not flight cards
+function viewHost(){ if (document.body.dataset.sec === 'weaknesses' || document.body.dataset.sec === 'reference' || document.body.dataset.sec === 'kids') return null;   // the reference shelf and the kids' pages read as one page, not flight cards
   if (document.body.dataset.sec === 'classroom') return $(lesson) && $(lesson).querySelector('.lbody'); return paneTab(); }
 // back to the top of whatever scrolls: the page, the open pane, a lesson's body and its columns
 function viewTop(){ scrollTo(0, 0); const t = paneTab(); if (t){ t.scrollTop = 0; t.querySelectorAll('.lbody, .lcol').forEach(e => { e.scrollTop = 0; }); } }
@@ -5825,6 +5887,8 @@ document.querySelectorAll('.tab-btn[data-lesson]').forEach(o => o.addEventListen
 const extLink = a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; };
 document.querySelectorAll('a[href^="http"]').forEach(extLink);
 document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href^="http"]'); if (a) extLink(a); }, true);
+// ---------- Weaknesses (vendor/weaknesses.js + weaknesses-data.js, loaded the first time the section opens) ----------
+function wkLoad(){ return wkLoad.p || (wkLoad.p = import('./vendor/weaknesses.js').then(W => W.mount()).catch(e => { wkLoad.p = null; console.warn('weaknesses:', e); })); }
 // ---------- Crypto 4 Kids (vendor/kids.js, loaded the first time the section opens; it gets PQ and the router) ----------
 function kidsLoad(){ return kidsLoad.p || (kidsLoad.p = import('./vendor/kids.js').then(K => K.mount(PQ, h => { showTab(h); viewTop(); }, typeof ASTRO_GLYPHS !== 'undefined' ? ASTRO_GLYPHS : {})).catch(e => { kidsLoad.p = null; console.warn('kids:', e); })); }
 // ---------- the Reference shelf: the glossary and the algorithm cards (vendor/reference.js, loaded the first time it opens) ----------

@@ -93,6 +93,33 @@ code{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:14px;color:v
   <li>UK NCSC, “Timelines for migration to post-quantum cryptography” (2025); NSA, CNSA 2.0 (<i>secondary</i>); SEC Regulation S-X Rule 2-06; Executive Order 13526; US census 72-year rule; NHS England Records Management Code of Practice (<i>secondary</i>).</li>
 </ul>
 
+<h2>The Weaknesses index</h2>
+<p>The Weaknesses section catalogues the public record of attacks and weaknesses on the standards. Costs, years and statuses come from a research index (v1, 2026-12-01); the plain-English text is a rewrite of those rows. Preprints and claims are labelled as such there and are not endorsed here. Main sources:</p>
+<ul>
+  <li>Anthropic lattice papers and Lean 4 formalization. <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener noreferrer">github.com/anthropics/formal-math/tree/main/lattices</a></li>
+  <li>CIRG initial assessment. <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener noreferrer">cirg.org/statements/1/</a></li>
+  <li>Anthropic, Discovering cryptographic weaknesses with Claude. <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses" target="_blank" rel="noopener noreferrer">www.anthropic.com/research/discovering-cryptographic-weaknes</a></li>
+  <li>HAWK key recovery, ePrint 2026/1593. <a href="https://eprint.iacr.org/2026/1593" target="_blank" rel="noopener noreferrer">eprint.iacr.org/2026/1593</a></li>
+  <li>Wagner-style subexponential preprints, ePrint 2026/2261, 2026/2386, 2026/2420. <a href="https://eprint.iacr.org/2026/2261" target="_blank" rel="noopener noreferrer">eprint.iacr.org/2026/2261</a></li>
+  <li>Simon dihedral coset claim and refutation, ePrint 2026/1591 and 2026/1693. <a href="https://eprint.iacr.org/2026/1591" target="_blank" rel="noopener noreferrer">eprint.iacr.org/2026/1591</a></li>
+  <li>Chen 2024 claim, ePrint 2024/555. <a href="https://eprint.iacr.org/2024/555" target="_blank" rel="noopener noreferrer">eprint.iacr.org/2024/555</a></li>
+  <li>Luo claim, arXiv 2605.17412. <a href="https://arxiv.org/abs/2605.17412" target="_blank" rel="noopener noreferrer">arxiv.org/abs/2605.17412</a></li>
+  <li>Kyber round-3 specification. <a href="https://www.pq-crystals.org/kyber/data/kyber-specification-round3-20210131.pdf" target="_blank" rel="noopener noreferrer">www.pq-crystals.org/kyber/data/kyber-specification-round3-20</a></li>
+  <li>Dilithium round-3 specification. <a href="https://pq-crystals.org/dilithium/data/dilithium-specification-round3-20210208.pdf" target="_blank" rel="noopener noreferrer">pq-crystals.org/dilithium/data/dilithium-specification-round</a></li>
+  <li>Falcon specification v1.2. <a href="https://falcon-sign.info/falcon.pdf" target="_blank" rel="noopener noreferrer">falcon-sign.info/falcon.pdf</a></li>
+  <li>Falcon security-proof analysis, ePrint 2024/1769. <a href="https://eprint.iacr.org/2024/1769" target="_blank" rel="noopener noreferrer">eprint.iacr.org/2024/1769</a></li>
+  <li>FrodoKEM specification (2021). <a href="https://frodokem.org/files/FrodoKEM-specification-20210604.pdf" target="_blank" rel="noopener noreferrer">frodokem.org/files/FrodoKEM-specification-20210604.pdf</a></li>
+  <li>HQC specification (2025-08-22). <a href="https://www.pqc-hqc.org/doc/hqc_specifications_2025_08_22.pdf" target="_blank" rel="noopener noreferrer">www.pqc-hqc.org/doc/hqc_specifications_2025_08_22.pdf</a></li>
+  <li>Esser-Bellini, Syndrome Decoding Estimator, PKC 2022. <a href="https://iacr.org/archive/pkc2022/131770103/131770103.pdf" target="_blank" rel="noopener noreferrer">iacr.org/archive/pkc2022/131770103/131770103.pdf</a></li>
+  <li>NIST IR 8545 (HQC selection). <a href="https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf" target="_blank" rel="noopener noreferrer">nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf</a></li>
+  <li>MATZOV dual-attack report. <a href="https://zenodo.org/records/6412487" target="_blank" rel="noopener noreferrer">zenodo.org/records/6412487</a></li>
+  <li>Gidney, RSA-2048 with under a million noisy qubits. <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener noreferrer">arxiv.org/abs/2505.15917</a></li>
+  <li>Google Quantum AI, ECDLP-256 whitepaper. <a href="https://arxiv.org/abs/2603.28846" target="_blank" rel="noopener noreferrer">arxiv.org/abs/2603.28846</a></li>
+  <li>HOVER (Classic McEliece), ePrint 2026/1778. <a href="https://eprint.iacr.org/2026/1778" target="_blank" rel="noopener noreferrer">eprint.iacr.org/2026/1778</a></li>
+  <li>KyberSlash. <a href="https://kyberslash.cr.yp.to" target="_blank" rel="noopener noreferrer">kyberslash.cr.yp.to</a></li>
+  <li>Device attacks are cited by author and venue in the table itself (CRYPTO, CHES, TCHES, PKC, PQCrypto, EUROCRYPT, DAC).</li>
+</ul>
+
 <h2>Software</h2>
 <ul>
   <li><b>noble-post-quantum</b> 0.7.1, <b>noble-curves</b> 2.4.0, <b>noble-hashes</b> 2.4.0 and <b>noble-ciphers</b> 2.4.0 by Paul Miller (noble-ciphers also credits Thomas Pornin), MIT licence, bundled as <code>vendor/pq.js</code>. They supply ML-KEM, ML-DSA, SLH-DSA, Falcon, X-Wing and QSF, the elliptic curves, SHA-2/SHA-3 and ChaCha20-Poly1305. Licences: <code>LICENSES/noble-*.txt</code>. <a href="https://github.com/paulmillr/noble-post-quantum" target="_blank" rel="noopener noreferrer">github.com/paulmillr</a></li>
