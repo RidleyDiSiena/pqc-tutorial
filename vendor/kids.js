@@ -24,7 +24,7 @@ function setLevel(l, quiet){ if (!OPEN[l]) return; level = l; try { localStorage
   document.body.dataset.klevel = l; paintLevels(); stickerRow(); levelHooks.forEach(f => { try { f(l); } catch (e) { console.warn('kids:', e); } });
   const cur = document.querySelector('.tab.kids:not([hidden])'); if (cur && !quiet && !OPEN[l].includes(cur.id.slice(4))) { /* locked page shows its own notice */ } }
 function levelBar(){ return `<div class="k-levels" role="group" aria-label="Pick your level">${LEVELS.map(([id, name, e, d]) =>
-  `<button type="button" class="k-lv" data-lv-set="${id}" aria-pressed="${id === level}" title="${esc(d)}"><span aria-hidden="true">${e}</span> ${name}</button>`).join('')}<span class="k-rank"></span></div>`; }
+  `<button type="button" class="k-lv" data-lv-set="${id}" aria-pressed="${id === level}" title="${esc(d)}"><span aria-hidden="true">${e}</span> ${name}</button>`).join('')}<span class="k-rank"></span><span class="k-clear"><button type="button" class="k-clr" data-clear="ask">Clear patches</button></span></div>`; }
 function paintLevels(){ document.querySelectorAll('.k-lv').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lvSet === level)));
   document.querySelectorAll('.kids [data-k-id]').forEach(el => el.classList.toggle('k-locked', !OPEN[level].includes(el.dataset.kId)));
   document.querySelectorAll('.tabs.kids .tab-btn').forEach(b => b.classList.toggle('k-off', !OPEN[level].includes(b.dataset.tab))); }
@@ -59,6 +59,11 @@ function stickerRow(){ const el = $('kid-stickers'); if (!el) return; document.q
 function earn(id){ const hard = level === 'agent', fresh = !got.has(id), up = hard && !gold.has(id); if (!fresh && !up) return;
   got.add(id); if (hard) gold.add(id); try { localStorage.setItem(KEY, JSON.stringify([...got])); localStorage.setItem(GKEY, JSON.stringify([...gold])); } catch (e) {}
   stickerRow(); const s = STICKERS.find(x => x[0] === id); toast(`${s[1]} ${hard ? 'Gold' : 'New'} patch: <b>${esc(s[2])}</b>!`); }
+// clearing asks first: "Clear patches" turns into "Sure? Yes, clear all / Keep them"
+function clearPatches(step){ const box = document.querySelectorAll('.k-clear');
+  if (step === 'ask'){ box.forEach(b => { b.innerHTML = `<span class="k-sure">Clear all patches and start again?</span> <button type="button" class="k-clr danger" data-clear="yes">Yes, clear</button> <button type="button" class="k-clr" data-clear="no">Keep them</button>`; }); return; }
+  if (step === 'yes'){ got = new Set(); gold = new Set(); try { localStorage.removeItem(KEY); localStorage.removeItem(GKEY); } catch (e) {} stickerRow(); toast('Patches cleared. Fresh start!'); }
+  box.forEach(b => { b.innerHTML = '<button type="button" class="k-clr" data-clear="ask">Clear patches</button>'; }); }
 function toast(html){ let t = $('kid-toast'); if (!t){ t = document.createElement('div'); t.id = 'kid-toast'; t.className = 'kid-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
   t.innerHTML = html; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3200); }
 function confetti(host){ if (calm()) return; const box = document.createElement('div'); box.className = 'kid-confetti'; box.setAttribute('aria-hidden', 'true');
@@ -467,7 +472,7 @@ export function mount(PQ, go, glyphs){
     for (const [id, html] of Object.entries(PAGES)){ const el = $('kb-' + id.slice(2)); if (!el) continue; el.dataset.kId = id;
     el.innerHTML = levelBar() + `<div class="k-lock" role="note"><p class="kid-big-t">This mission is for <b>${id === 'k-wobble' || id === 'k-noisy' ? 'Agents' : 'bigger kids'}</b>.</p><p>Pick another level above to play it.</p><button type="button" class="kid-btn" data-lv-set="agent">Be an Agent 🕶️</button></div>`
       + `<div class="k-body"><div data-lv="cadet agent">${html()}</div>${PUP[id] ? `<div data-lv="pup">${PUP[id]()}</div>` : ''}</div>`; }
-  document.querySelectorAll('.kids').forEach(el => el.addEventListener('click', e => { const b = e.target.closest('[data-lv-set]'), sp = e.target.closest('.k-say'); if (b) setLevel(b.dataset.lvSet); else if (sp) speak(sp.dataset.say); }));
+  document.querySelectorAll('.kids').forEach(el => el.addEventListener('click', e => { const b = e.target.closest('[data-lv-set]'), sp = e.target.closest('.k-say'), cl = e.target.closest('[data-clear]'); if (b) setLevel(b.dataset.lvSet); else if (sp) speak(sp.dataset.say); else if (cl) clearPatches(cl.dataset.clear); }));
   stickerRow(); paintLevels();
   const w = [wireHello, () => wirePadlock(PQ), wireWobble, () => wireStamp(PQ), () => wirePrint(PQ), wireNoisy, wireTwoLocks, wireQuiz, wirePupKeys, () => wirePupPrint(PQ)];
   for (const f of w){ try { f(); } catch (e) { console.warn('kids:', e); } }
