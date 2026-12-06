@@ -1141,7 +1141,7 @@ body.astro[data-theme="console"] .dockbar{border-top-color:var(--k-deep2)}
   <span class="db-tools">
     <button type="button" class="db-btn" id="dock-prev" aria-label="Previous" title="Previous (←)">◂</button>
     <button type="button" class="db-btn" id="dock-next" aria-label="Next" title="Next (→)">▸</button>
-    <button type="button" class="db-btn db-theme" id="theme-btn" aria-label="Light or dark" title="Light or dark">☾ Dark</button>
+    <button type="button" class="db-btn db-theme" id="theme-btn" aria-label="Blue or Classic" title="Blue or Classic">Blue</button>
     <button type="button" class="db-btn db-menu" id="dock-menu" aria-expanded="false" aria-controls="menus">☰ Menu</button>
     <button type="button" class="db-btn view-gear" id="view-gear" aria-expanded="false" aria-controls="view-panel" aria-label="View and settings" title="View and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="10.3" y="1.2" width="3.4" height="5" rx="1"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(45 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(90 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(135 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(180 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(225 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(270 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="7"/></g><circle cx="12" cy="12" r="2.8" fill="var(--panel-2)"/></svg></button>
   </span>
@@ -5675,7 +5675,7 @@ const SITE = window.__SITE || null;
 const VIEW = { pick: 'rail', fit: true, ready: false, card: 0, cards: [], host: null, raf: 0 };   // Console (the left menu) is the default (Ridley, 2026-10-24; again 2026-12-04)
 try { let v = localStorage.getItem(VIEW_KEY);   // once: undo ca36983's brief move of the left menu (rail) to Mission control (dock)
   if (localStorage.getItem(VIEW_KEY + '-v2') && !localStorage.getItem(VIEW_KEY + '-v3') && v === 'dock'){ v = 'rail'; localStorage.setItem(VIEW_KEY, v); } localStorage.setItem(VIEW_KEY + '-v3', '1'); if (VIEWS.includes(v)) VIEW.pick = v; VIEW.fit = localStorage.getItem(FIT_KEY) !== 'off'; } catch (e) {}
-const viewEff = () => ['tutorial', 'classroom', 'reference', 'kids'].includes(document.body.dataset.sec) && !document.body.classList.contains('matrix') ? (document.body.classList.contains('phone') ? 'hud' : VIEW.pick) : 'classic';
+const viewEff = () => ['tutorial', 'classroom', 'tls', 'reference', 'kids'].includes(document.body.dataset.sec) && !document.body.classList.contains('matrix') ? (document.body.classList.contains('phone') ? 'hud' : VIEW.pick) : 'classic';
 const viewSpread = v => v !== 'classic' && innerWidth >= (v === 'rail' ? 1240 : 1100);
 const paneTab = () => document.querySelector('.wrap > .tab:not([hidden])');
 // two columns: the words on the left, the demo, the boards and the bench on the right; every block keeps its order within its
@@ -5920,12 +5920,13 @@ try { let t = localStorage.getItem(THEME_KEY); if (t === 'light') t = 'dawn'; if
   if (!localStorage.getItem(THEME_KEY + '-v3')){ if (THEME.pick === 'terminal'){ THEME.pick = 'console'; localStorage.setItem(THEME_KEY, 'console'); } if (d === 'terminal'){ localStorage.setItem(THEME_KEY + '-dark', 'console'); } localStorage.setItem(THEME_KEY + '-v3', '1'); }
   { const d2 = localStorage.getItem(THEME_KEY + '-dark'); if (THEMES[d2] === 'dark') THEME.dark = d2; } if (THEMES[lt] === 'light') THEME.light = lt; THEME[THEMES[THEME.pick]] = THEME.pick; } catch (e) {}
 function themeSync(){ const b = document.body, light = THEMES[THEME.pick] === 'light'; b.dataset.theme = THEME.pick; b.classList.toggle('light', light);
-  const t = $('theme-btn'); if (t){ const short = document.body.classList.contains('phone'); t.textContent = light ? (short ? '☀' : '☀ Light') : (short ? '☾' : '☾ Dark'); t.setAttribute('aria-pressed', String(light)); t.title = light ? `Light (${THEME.light}); click for ${THEME.dark}` : `Dark (${THEME.dark}); click for ${THEME.light}`; }
+  // the bar's button flips Blue (Console blue) and Classic (Terminal, the older look), as on the Research Ledger and PQC-Card; the gear still has every theme
+  const t = $('theme-btn'); if (t){ const blue = THEME.pick === 'console', nm = blue ? 'Blue' : THEME.pick === 'terminal' ? 'Classic' : THEME.pick[0].toUpperCase() + THEME.pick.slice(1); t.textContent = nm; t.setAttribute('aria-pressed', String(!blue)); t.title = blue ? 'Blue; click for Classic' : nm + '; click for Blue'; }
   document.querySelectorAll('.vp-th').forEach(o => o.setAttribute('aria-checked', String(o.dataset.theme === THEME.pick))); }
 function themeSet(name){ if (name === 'light' || name === true) name = THEME.light; if (name === 'dark' || name === false) name = THEME.dark; if (!THEMES[name]) return;
   THEME.pick = name; THEME[THEMES[name]] = name; try { localStorage.setItem(THEME_KEY, name); localStorage.setItem(THEME_KEY + '-' + THEMES[name], name); } catch (e) {}
   themeSync(); requestAnimationFrame(rwRedraw); if (VIEW.ready && document.fonts) document.fonts.ready.then(() => viewSync()); }
-if ($('theme-btn')) $('theme-btn').addEventListener('click', () => themeSet(THEMES[THEME.pick] === 'light' ? THEME.dark : THEME.light));
+if ($('theme-btn')) $('theme-btn').addEventListener('click', () => themeSet(THEME.pick === 'console' ? 'terminal' : 'console'));
 document.querySelectorAll('.vp-th').forEach(b => b.addEventListener('click', () => themeSet(b.dataset.theme))); themeSync();
 // a site build: the brand names the page and the gear's 'More demos' is not needed (the deck has the three pages);
 // the Look row keeps both skin buttons
