@@ -1291,7 +1291,10 @@ body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-e
 body.astro[data-theme="console"] #tab-home{--hm-rule:#1a2b52;--hm-ink:#e4efff;--hm-strong:#fff;--hm-ink3:#a6bcdc;--hm-mute:#7f95b5;--hm-ground:#01030a}
 body.astro[data-theme="classic"] #tab-home{--hm-rule:#2a2740;--hm-ink:#f3e9dc;--hm-strong:#fff;--hm-ink3:#c8b9a9;--hm-mute:#8f8577;--hm-ground:#000}
 #tab-home{min-width:0;max-width:100%;box-sizing:border-box} #tab-home>*{max-width:min(42rem,100%);box-sizing:border-box}
-#tab-home .kicker{margin:14px 0 8px;color:var(--hm-mute);font:600 12px/1.2 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase}
+/* the Ledger's PQC banner: black art on a transparent ground, set on white and inverted for the dark page, as the Ledger does */
+#tab-home .banner{margin:14px 0 28px;line-height:0}
+#tab-home .banner img{display:block;width:100%;max-width:38rem;height:auto;box-sizing:border-box;background:#fff;border-radius:6px;padding:6px;filter:invert(1);opacity:.62}
+#tab-home .kicker{margin:0 0 8px;color:var(--hm-mute);font:600 12px/1.2 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase}
 #tab-home .standfirst{margin:10px 0 0;color:var(--hm-ink3);font:400 18.4px/1.4 var(--f-body,sans-serif)}
 #tab-home .group-heading{margin:36px 0 12px;color:var(--hm-ink);font:700 24px/1.15 var(--f-disp,sans-serif);letter-spacing:.04em;text-transform:uppercase}
 #tab-home .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:13.6px;width:auto}
@@ -1466,6 +1469,7 @@ body.astro[data-theme="classic"] #tab-home{--hm-rule:#2a2740;--hm-ink:#f3e9dc;--
 
 <!-- ============================ HOME: the landing page ============================ -->
 <section class="tab" id="tab-home" role="tabpanel" hidden>
+  <p class="banner"><img src="vendor/pqc-banner.png" alt="" width="2075" height="301"></p>
   <p class="kicker">Post-quantum cryptography, hands on</p>
   <h2>PQC Tutorial</h2>
   <p class="standfirst">Interactive scenes, lessons and references for the new public-key algorithms: ML-KEM, ML-DSA, SLH-DSA, FN-DSA and HQC. The demos run the real algorithms in your browser, and nothing is sent anywhere.</p>
