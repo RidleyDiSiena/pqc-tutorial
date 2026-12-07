@@ -426,7 +426,7 @@ body.phone .vp-opts,body.phone .vp-row:has(.vp-skin),body.phone .skin-switch,bod
 body.phone.docked>.wrap{padding:0 12px}
 body.phone .dockbar{gap:4px;padding:4px 8px calc(4px + env(safe-area-inset-bottom));padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right))}
 body.phone .db-btn{min-width:42px;min-height:42px;justify-content:center}
-body.phone .db-where{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+body.phone .db-where{display:none!important;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 body.phone .db-tools{flex:0 0 auto}
 body.phone:not(.phone-land) .db-theme{display:none}   /* upright, the colour schemes (light ones too) live under the gear */
 body.phone .menus{max-height:min(78dvh,640px);padding:12px 14px}
@@ -1174,6 +1174,138 @@ body.astro[data-theme="classic"].rail .deck-ext{color:#99ccff} body.astro[data-t
 body.astro[data-theme="classic"]:not(.rail) .deck-btn{color:#000;box-shadow:none} body.astro[data-theme="classic"]:not(.rail) .deck-btn .s{color:#000}
 body.astro[data-theme="classic"]:not(.rail) .deck-btn[aria-selected="true"]{background:#f3e9dc;color:#000} body.astro[data-theme="classic"]:not(.rail) .deck-btn[aria-selected="true"] :is(.t,.s){color:#000}
 body.astro[data-theme="classic"]:not(.rail) .tab-btn{color:#f3e9dc} body.astro[data-theme="classic"]:not(.rail) .rwmodes button{color:#f3e9dc}
+
+/* ==== THE RESEARCH LEDGER'S LOOK (2026-12-06): the rail, the masthead and the landing cards copied from the Spaced Research Ledger
+   (assets/console.css + site.css) so the two sites read as one. Rail items: Antonio 600 14.4px, .08em, uppercase, right-aligned,
+   flat fills cycling the Ledger's palette (Blue: #1f47bf #5a3fc0 #0d7a99 #2f6fd8 #7a3fa8; Classic: peach, sky, gold), sub-items
+   lighter, the selection sky (#8ccfff) with dark type; a 52px cap and a 36px foot. ==== */
+/* the scene's subtitle, under its title */
+.pane-sub{margin:2px 0 10px;font:500 13px/1.35 var(--f-mono,"Share Tech Mono",monospace);letter-spacing:.04em;color:var(--muted)}
+body.astro[data-theme="console"] .pane-sub{color:#a6bcdc} body.astro[data-theme="classic"] .pane-sub{color:#c8b9a9}
+/* the masthead: only in the rail view */
+.masthead{display:none}
+body.rail .masthead{display:flex;align-items:center;gap:10px;height:52px;padding:0;margin:12px 0 10px}   /* level with the menu's top block: same top, same centre */
+.mh-bar{flex:1 1 auto;display:flex;align-items:center;gap:10px;min-width:0}
+.mh-bar>span{display:block;height:34px;flex:0 0 auto;margin:0}
+.mh-bar .mh-el{width:110px;border-radius:17px 0 0 17px;background:var(--sec)}
+.mh-bar .mh-sb{width:90px;background:var(--sec-2,var(--sec))}
+.mh-bar .mh-sg{flex:1 1 auto;min-width:40px;border-radius:0 17px 17px 0;background:var(--line)}
+.mh-tools{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mh-tools .db-tools{display:inline-flex;align-items:center;gap:6px;margin:0}
+.mh-tools .db-theme{display:none!important}
+.thm{display:inline-flex;gap:6px}
+body:not(.astro) .thm{display:none}
+:is(.thm button,#mh-tools .db-btn){font:600 11.84px/1 var(--f-disp,"Antonio",sans-serif);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:0;border-radius:999px;padding:8px 14px 7px;background:var(--panel-2);color:var(--muted);box-shadow:none}
+#mh-tools .db-btn{min-width:0;height:auto}
+.mh-tools .view-gear{padding:5px 10px} .mh-tools .view-gear svg{width:16px;height:16px;display:block}
+:is(.thm button,#mh-tools .db-btn):hover:not(:disabled){background:var(--ink);color:var(--ground)}
+.thm button[aria-pressed="true"],#mh-tools .db-btn[aria-expanded="true"]{background:#8ccfff;color:#01030a}
+body.astro[data-theme="classic"] :is(.thm button[aria-pressed="true"],#mh-tools .db-btn[aria-expanded="true"]){background:#ffcc66;color:#000}
+body.astro[data-theme="console"] :is(.thm button,#mh-tools .db-btn){background:#0b1834;color:#a6bcdc}
+body.astro[data-theme="console"] :is(.thm button,#mh-tools .db-btn):hover:not(:disabled){background:#e4efff;color:#01030a}
+body.astro[data-theme="console"] :is(.thm button[aria-pressed="true"],#mh-tools .db-btn[aria-expanded="true"]){background:#8ccfff;color:#01030a}
+body.astro[data-theme="classic"] :is(.thm button,#mh-tools .db-btn){background:#17152a;color:#c8b9a9}
+body.astro[data-theme="classic"] :is(.thm button,#mh-tools .db-btn):hover:not(:disabled){background:#f3e9dc;color:#000}
+body.astro[data-theme="console"] .mh-bar .mh-el{background:linear-gradient(180deg,#5c9ef2,#2f6fd8);box-shadow:0 0 14px rgba(70,150,255,.45)}
+body.astro[data-theme="console"] .mh-bar .mh-sg{background:#2a2f8c} body.astro[data-theme="console"] .mh-bar .mh-sb{background:#1f47bf}
+body.astro[data-theme="classic"] .mh-bar .mh-el{background:#ff9966;box-shadow:none}
+body.astro[data-theme="classic"] .mh-bar .mh-sg{background:#cc99cc} body.astro[data-theme="classic"] .mh-bar .mh-sb{background:#ffcc66}
+/* the rail view: the title block and its buttons leave the rail (they are in the masthead now) */
+body.rail .dockbar{display:none}
+/* the rail view scrolls as one page, as on the Ledger: the menu stays put on the left, no pane or column scrolls on its own */
+html:has(body.rail){overflow:auto}
+body.rail{height:auto;overflow:visible}
+body.rail>.wrap{height:auto;display:block;padding-bottom:48px}
+body.rail>.wrap>.tab:not([hidden]),body.rail>.wrap>#tab-reeling{height:auto;overflow:visible;padding-bottom:0}
+body.rail #tab-reeling .lesson>.lbody{height:auto;overflow:visible}
+body.rail .lbody.spread{overflow:visible;align-items:start}
+body.rail .lbody.spread>.lcol{overflow:visible;min-height:0}
+/* the masthead's elbow bar replaces the short bar over each title, as on the Ledger */
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .tab>h2::before{display:none}
+/* every scene title in the Ledger's head colour */
+body.astro[data-theme="console"][data-sec] .tab>h2{color:#78b4ff;text-shadow:0 0 18px rgba(70,150,255,.45)}
+body.astro[data-theme="classic"][data-sec] .tab>h2{color:#ff9966;text-shadow:none}
+
+/* ---- the Ledger's palette, by position: home, tutorial, classroom, TLS, weaknesses, reference, kids ---- */
+body.astro[data-theme="console"]:is([data-sec="home"],[data-sec="reference"]),body.astro[data-theme="console"] .deck-btn:is([data-sec="home"],[data-sec="reference"]){--lc:#1f47bf}
+body.astro[data-theme="console"]:is([data-sec="tutorial"],[data-sec="kids"]),body.astro[data-theme="console"] .deck-btn:is([data-sec="tutorial"],[data-sec="kids"]){--lc:#5a3fc0}
+body.astro[data-theme="console"][data-sec="classroom"],body.astro[data-theme="console"] .deck-btn[data-sec="classroom"]{--lc:#0d7a99}
+body.astro[data-theme="console"][data-sec="tls"],body.astro[data-theme="console"] .deck-btn[data-sec="tls"]{--lc:#2f6fd8}
+body.astro[data-theme="console"][data-sec="weaknesses"],body.astro[data-theme="console"] .deck-btn[data-sec="weaknesses"]{--lc:#7a3fa8}
+body.astro[data-theme="classic"]:is([data-sec="home"],[data-sec="tls"],[data-sec="kids"]),body.astro[data-theme="classic"] .deck-btn:is([data-sec="home"],[data-sec="tls"],[data-sec="kids"]){--lc:#ff9966}
+body.astro[data-theme="classic"]:is([data-sec="tutorial"],[data-sec="weaknesses"]),body.astro[data-theme="classic"] .deck-btn:is([data-sec="tutorial"],[data-sec="weaknesses"]){--lc:#99ccff}
+body.astro[data-theme="classic"]:is([data-sec="classroom"],[data-sec="reference"]),body.astro[data-theme="classic"] .deck-btn:is([data-sec="classroom"],[data-sec="reference"]){--lc:#ffcc66}
+/* the pane's accents (buttons, the controls' edge, the menus of the other views) follow the section's colour (Blue) */
+body.astro[data-theme="console"][data-sec]{--k-m1:var(--lc);--k-m2:color-mix(in srgb,var(--lc) 70%,#000);
+  --k-s1:color-mix(in srgb,var(--lc) 88%,#fff);--k-s1b:var(--lc);--k-s2:color-mix(in srgb,var(--lc) 82%,#fff);--k-s2b:color-mix(in srgb,var(--lc) 94%,#fff);
+  --k-s3:color-mix(in srgb,var(--lc) 85%,#fff);--k-s3b:color-mix(in srgb,var(--lc) 90%,#000);--k-hov:color-mix(in srgb,var(--lc) 55%,#fff);--k-on:#8ccfff;--k-ondark:#021024;
+  --sec:color-mix(in srgb,var(--lc) 40%,#fff);--sec-2:#8ccfff}
+body.astro[data-theme="console"] .deck-btn[data-sec]{--c:color-mix(in srgb,var(--lc) 45%,#fff) !important;--g1:var(--lc);--g2:color-mix(in srgb,var(--lc) 70%,#000)}
+
+/* ---- the rail itself ---- */
+body.astro.rail[data-theme="console"]{--rl-ink:#eef5ff;--rl-on:#8ccfff;--rl-ondark:#021024;--rl-trim:#2a2f8c;--rl-dot:#01030a;--rl-glow:inset 0 0 12px rgba(110,170,255,.35);
+  --rl-subbg:color-mix(in srgb,var(--lc) 72%,#ffffff);--rl-subink:#eef5ff;--rl-mute:#7f95b5;--rl-line:#1a2b52;--rl-link:#8ccfff;--rl-hov:#8ccfff;--rl-hovink:#021024}
+body.astro.rail[data-theme="classic"]{--rl-ink:#000;--rl-on:#f3e9dc;--rl-ondark:#000;--rl-trim:#cc99cc;--rl-dot:#000;--rl-glow:none;
+  --rl-subbg:#17152a;--rl-subink:#f3e9dc;--rl-mute:#8f8577;--rl-line:#2a2740;--rl-link:#99ccff;--rl-hov:#f3e9dc;--rl-hovink:#000}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus{gap:4px;padding:12px 14px 16px}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus::before{height:52px;flex:0 0 52px;margin:0;border-radius:26px 26px 0 26px;background:var(--rl-trim);box-shadow:none}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus::after{height:36px;flex:0 0 36px;min-height:0;max-height:none;margin:0;border-radius:0 0 0 26px;background:var(--rl-trim);box-shadow:none}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-btn{position:relative;border:0;border-radius:0;text-align:right;padding:11px 12px 9px;background:var(--lc);color:var(--rl-ink);box-shadow:var(--rl-glow)}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-btn .t{font:600 14.4px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;color:inherit}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-btn:hover:not([aria-selected="true"]),
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-home[aria-selected="true"]{background:var(--rl-hov);color:var(--rl-hovink);border:0}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-btn[aria-selected="true"]{background:var(--lc);color:var(--rl-ink);border:0;box-shadow:var(--rl-glow)}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-home[aria-selected="true"]{background:var(--rl-on);color:var(--rl-ondark)}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-btn[aria-selected="true"] .t{color:inherit}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-btn[aria-selected="true"]::before{left:6px;width:6px;height:6px;border-radius:3px;background:var(--rl-dot)}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-home[aria-selected="true"]::before{display:none}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-home{order:1}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus:has(.deck-home[aria-selected="true"]) .secframe{display:none}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .secframe{margin:-2px 0 0}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .sec{gap:2px}
+/* the sub-items */
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .tabs{gap:2px;padding-left:10px}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .tab-btn,
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .tab-btn:nth-child(3n+2),
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .tab-btn:nth-child(3n){justify-content:flex-end;text-align:right;border:0;border-radius:0;margin:0;padding:7px 10px 6px;background:var(--rl-subbg);color:var(--rl-subink);box-shadow:var(--rl-glow)}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .tab-btn .fun{font:600 11.84px/1.15 var(--f-disp);letter-spacing:.05em;text-transform:uppercase;color:inherit}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .tab-btn:hover:not([disabled]):not([aria-selected="true"]){background:var(--rl-hov);color:var(--rl-hovink);border:0}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .tab-btn[aria-selected="true"]{background:var(--rl-on);color:var(--rl-ondark);margin:0;padding:7px 10px 6px;border:0;box-shadow:var(--rl-glow)}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .tab-btn[aria-selected="true"] :is(.fun,.std){color:var(--rl-ondark);font-weight:700}
+/* the Classroom's depth buttons: sub-items too, under a Ledger label */
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .rwmodes{padding-left:10px;gap:2px}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .rwmodes .lbl{font:600 10.88px/1 var(--f-disp);letter-spacing:.14em;text-transform:uppercase;color:var(--rl-mute);text-align:right;padding:12px 12px 2px;margin:0}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .rwmodes button,
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .rwmodes button:nth-child(odd){border:0;border-radius:0;justify-content:flex-end;padding:7px 10px 6px;background:var(--rl-subbg);color:var(--rl-subink);box-shadow:var(--rl-glow)}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .rwmodes button .std{font:600 11.84px/1.15 var(--f-disp);letter-spacing:.05em;text-transform:uppercase;color:inherit}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .rwmodes button:hover:not([aria-pressed="true"]){background:var(--rl-hov);color:var(--rl-hovink)}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .rwmodes button[aria-pressed="true"]{background:var(--rl-on);color:var(--rl-ondark)}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .rwmodes button[aria-pressed="true"] :is(.std,.fun){color:var(--rl-ondark);font-weight:700}
+/* the link out: the Ledger's .ext */
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-ext{background:transparent;box-shadow:none;border:1px solid var(--rl-line);color:var(--rl-link);margin-top:0}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-ext .t{font-size:12.48px}
+body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-ext:hover:not(:active){background:var(--rl-on);color:var(--rl-ondark);border-color:var(--rl-on)}
+
+/* ---- the landing page: the Ledger's landing (titleblock, group headings, boxed cards that invert on hover) ---- */
+#tab-home{--hm-rule:var(--line);--hm-ink:var(--ink);--hm-strong:var(--ink);--hm-ink3:var(--muted);--hm-mute:var(--faint,var(--muted));--hm-ground:var(--ground)}
+body.astro[data-theme="console"] #tab-home{--hm-rule:#1a2b52;--hm-ink:#e4efff;--hm-strong:#fff;--hm-ink3:#a6bcdc;--hm-mute:#7f95b5;--hm-ground:#01030a}
+body.astro[data-theme="classic"] #tab-home{--hm-rule:#2a2740;--hm-ink:#f3e9dc;--hm-strong:#fff;--hm-ink3:#c8b9a9;--hm-mute:#8f8577;--hm-ground:#000}
+#tab-home{min-width:0;max-width:100%;box-sizing:border-box} #tab-home>*{max-width:min(42rem,100%);box-sizing:border-box}
+#tab-home .kicker{margin:14px 0 8px;color:var(--hm-mute);font:600 12px/1.2 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase}
+#tab-home .standfirst{margin:10px 0 0;color:var(--hm-ink3);font:400 18.4px/1.4 var(--f-body,sans-serif)}
+#tab-home .group-heading{margin:36px 0 12px;color:var(--hm-ink);font:700 24px/1.15 var(--f-disp,sans-serif);letter-spacing:.04em;text-transform:uppercase}
+#tab-home .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:13.6px;width:auto}
+#tab-home .card{border:0;padding:0;margin:0;background:none;box-shadow:none}
+#tab-home .card-link{display:block;border:1px solid var(--hm-rule);border-radius:3px;padding:20px 21.6px;color:var(--hm-ink);text-decoration:none;transition:background-color .12s ease,border-color .12s ease,color .12s ease}
+#tab-home .card-link::after{content:none}
+#tab-home .card-link:hover,#tab-home .card-link:focus-visible{background:var(--hm-ink);border-color:var(--hm-ink);color:var(--hm-ground)}
+#tab-home .card-title{display:block;color:var(--hm-strong);font:700 19px/1.3 var(--f-body,sans-serif);letter-spacing:0;text-transform:none}
+#tab-home .card-summary{display:block;margin:6.4px 0 0;color:var(--hm-ink3);font:400 15px/1.55 var(--f-body,sans-serif)}
+#tab-home .card-meta{display:flex;flex-wrap:wrap;gap:5.6px 14.4px;margin:8.8px 0 0;color:var(--hm-mute);font:400 13px/1.4 var(--f-body,sans-serif)}
+#tab-home .card-link:hover :is(.card-title,.card-summary,.card-meta),#tab-home .card-link:focus-visible :is(.card-title,.card-summary,.card-meta){color:inherit}
+#tab-home .card-ext .card-link{border-style:dashed}
+#tab-home .badge{display:inline-block;margin-left:8.8px;padding:2px 7px;border:1px solid currentColor;border-radius:2px;color:var(--hm-mute);font:700 10px/1.4 var(--f-body,sans-serif);letter-spacing:.12em;text-transform:uppercase;vertical-align:.18em}
+@media (prefers-reduced-motion:reduce){#tab-home .card-link{transition:none}}
 </style>
 
 <div class="wrap">
@@ -1198,6 +1330,7 @@ body.astro[data-theme="classic"]:not(.rail) .tab-btn{color:#f3e9dc} body.astro[d
 <div class="dock" id="dock">
 <div class="menus" id="menus">
 <nav class="deck" role="tablist" aria-label="Sections">
+  <button class="deck-btn deck-home" role="tab" data-sec="home" aria-selected="false" style="--c:var(--cyan)"><span class="t">PQC Tutorial</span><span class="s">start here · what is on the site</span></button>
   <button class="deck-btn" role="tab" data-sec="tutorial" aria-selected="true" style="--c:var(--cyan)"><span class="t">PQC Algorithm Tutorial</span><span class="s">FIPS 203–207 · X-Wing</span></button>
   <button class="deck-btn" role="tab" data-sec="classroom" aria-selected="false" style="--c:var(--green)"><span class="t">PQC Classroom</span><span class="s">thirteen lessons &amp; the exam</span></button>
   <button class="deck-btn" role="tab" data-sec="tls" aria-selected="false" style="--c:var(--violet)"><span class="t">TLS 1.3 KE</span><span class="s">key exchange · classical, hybrid, pure</span></button>
@@ -1208,7 +1341,10 @@ body.astro[data-theme="classic"]:not(.rail) .tab-btn{color:#f3e9dc} body.astro[d
 </nav>
 
 <div class="secframe">
-  <div class="sec" id="sec-tutorial">
+  <div class="sec" id="sec-home" hidden>
+    <div class="sec-blurb"><span class="fun">Start here</span><p>What the site has, and where to begin.</p></div>
+  </div>
+  <div class="sec" id="sec-tutorial" hidden>
     <div class="sec-blurb"><span class="fun">Down the Rabbit Hole</span><p>Every scene runs the real FIPS 203, 204 and 205 algorithms in your browser, plus Falcon from the FIPS 206 draft and the X-Wing hybrid. Nothing is sent anywhere. Pick a scene, press Play, and watch the bytes.</p></div>
     <nav class="tabs tutorial" role="tablist" aria-label="Algorithm scenes">
       <button class="tab-btn" role="tab" data-tab="sizes" aria-selected="true" aria-controls="tab-sizes" style="--c:var(--blue)"><span class="std">All of them</span><span class="fun">The Sizes Wall</span></button>
@@ -1321,6 +1457,59 @@ body.astro[data-theme="classic"]:not(.rail) .tab-btn{color:#f3e9dc} body.astro[d
   <div class="vp-row"><span class="lbl">Look</span><button type="button" class="vp-skin" data-skin="astro" aria-pressed="false">PQC Wonderland</button><button type="button" class="vp-skin" data-skin="wonder" aria-pressed="false">Down the Rabbit Hole</button></div>
   <p class="vp-credit">Created by <strong>Ridley DiSiena</strong> · <a href="https://github.com/RidleyDiSiena">github.com/RidleyDiSiena</a> · <a href="https://ridleydisiena.github.io/spaced-research-ledger/">Spaced Research Ledger</a> · <a href="credits.html">Credits &amp; sources</a></p>
 </div>
+
+<!-- ============================ MASTHEAD (rail view): the Research Ledger's ============================ -->
+<div class="masthead" id="masthead">
+  <div class="mh-bar" aria-hidden="true"><span class="mh-el"></span><span class="mh-sb"></span><span class="mh-sg"></span></div>
+  <span class="mh-tools" id="mh-tools"><span class="thm" id="mh-theme" role="group" aria-label="Theme"><button type="button" data-t="console" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span></span>
+</div>
+
+<!-- ============================ HOME: the landing page ============================ -->
+<section class="tab" id="tab-home" role="tabpanel" hidden>
+  <p class="kicker">Post-quantum cryptography, hands on</p>
+  <h2>PQC Tutorial</h2>
+  <p class="standfirst">Interactive scenes, lessons and references for the new public-key algorithms: ML-KEM, ML-DSA, SLH-DSA, FN-DSA and HQC. The demos run the real algorithms in your browser, and nothing is sent anywhere.</p>
+  <h3 class="group-heading">Learn</h3>
+  <ul class="cards cards-boxed">
+    <li class="card"><a class="card-link" href="#tutorial">
+      <span class="card-title">PQC Algorithm Tutorial</span>
+      <span class="card-summary">Eight scenes, each running a real algorithm: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), Falcon from the FIPS 206 draft, HQC-KEM (FIPS 207 to come), the X-Wing hybrid and KEM authentication, plus a wall of every key and signature size drawn to scale. Pick a scene, press Play, and watch the bytes.</span>
+      <span class="card-meta"><span>8 scenes</span><span>FIPS 203–207</span><span>X-Wing</span></span></a></li>
+    <li class="card"><a class="card-link" href="#classroom">
+      <span class="card-title">PQC Classroom</span>
+      <span class="card-summary">Thirteen lessons and an exam on the mathematics under the algorithms, from vectors and lattices to LWE, the NTT, hashes and Merkle trees, on boards small enough to see and checked against the real-size algorithms. It ends on Q-day: what breaking today's keys would take, and when to worry.</span>
+      <span class="card-meta"><span>13 lessons</span><span>1 exam</span></span></a></li>
+    <li class="card"><a class="card-link" href="#tls">
+      <span class="card-title">TLS 1.3 Key Exchange</span>
+      <span class="card-summary">Real TLS 1.3 handshakes built in your browser with the classical groups, the hybrid groups of RFC 10024 and the pure ML-KEM groups, side by side so the differences show, then taken apart one message and one byte at a time.</span>
+      <span class="card-meta"><span>3 scenes</span><span>RFC 10024</span><span>draft-ietf-tls-mlkem</span></span></a></li>
+  </ul>
+  <h3 class="group-heading">Look up</h3>
+  <ul class="cards cards-boxed">
+    <li class="card"><a class="card-link" href="#weaknesses">
+      <span class="card-title">Weaknesses</span>
+      <span class="card-summary">Every published attack in the notes, one row each: the year, the maths it uses, what it would take to run, and a plain-English realism check. Attacks on the maths and attacks on the device, to sort and filter. A catalogue of the public record, not advice.</span>
+      <span class="card-meta"><span>Attack index</span><span>Device attacks</span></span></a></li>
+    <li class="card"><a class="card-link" href="#reference">
+      <span class="card-title">Reference</span>
+      <span class="card-summary">Every term the Tutorial and the Classroom use, with its meaning, and a card for each algorithm: what it is, the mathematics under it, and where to read more.</span>
+      <span class="card-meta"><span>Glossary</span><span>Algorithms</span></span></a></li>
+  </ul>
+  <h3 class="group-heading">For kids</h3>
+  <ul class="cards cards-boxed">
+    <li class="card"><a class="card-link" href="#kids">
+      <span class="card-title">Crypto 4 Kids</span>
+      <span class="card-summary">Secret codes, magic padlocks, super stamps and a quantum robot called Q-Bot: the same big ideas, explained for kids, with games to play and stickers to collect.</span>
+      <span class="card-meta"><span>8 pages</span><span>Agent Quiz</span></span></a></li>
+  </ul>
+  <h3 class="group-heading">Research</h3>
+  <ul class="cards cards-boxed">
+    <li class="card card-ext"><a class="card-link" href="https://ridleydisiena.github.io/spaced-research-ledger/index.html" target="_blank" rel="noopener">
+      <span class="card-title">PQC Research Tracking<span class="badge">Ledger</span></span>
+      <span class="card-summary">The Spaced Research Ledger: research on the post-quantum migration, Merkle Tree Certificates, the CA/Browser Forum and quantum computing, gathered from public sources, with every statement cited.</span>
+      <span class="card-meta"><span>Opens in a new tab</span></span></a></li>
+  </ul>
+</section>
 
 <!-- ============================ THE TEA PARTY DOOR ============================ -->
 <section class="tab" id="tab-teaparty" role="tabpanel" hidden>
@@ -5785,7 +5974,7 @@ $('qa-depth').addEventListener('change', () => sqApplyDepth($('qa-steps'), 'qa')
 // Four sections on the deck; each owns its tabs. The classroom's second rail picks a lesson instead of a tab.
 // The hash stays the tab's name (#teaparty, #drinkme); a lesson rides after a slash (#reeling/3, #reeling/exam), and the
 // classroom's mode before it (#reeling/simple/3; the old word beginner still works); a link without a mode keeps the viewer's, and the hash written back carries it.
-const SECTIONS = { tutorial: ['sizes','drinkme','whoareyou','tumtum','pocketwatch','pooloftears','bothpills','teaparty'], classroom: ['reeling'], tls: ['squares','queenalice','glasshouse'], weaknesses: ['wk-index','wk-devices'], reference: ['glossary','algorithms'], kids: ['k-hello','k-padlock','k-wobble','k-stamp','k-print','k-noisy','k-twolocks','k-quiz'] };
+const SECTIONS = { home: ['home'], tutorial: ['sizes','drinkme','whoareyou','tumtum','pocketwatch','pooloftears','bothpills','teaparty'], classroom: ['reeling'], tls: ['squares','queenalice','glasshouse'], weaknesses: ['wk-index','wk-devices'], reference: ['glossary','algorithms'], kids: ['k-hello','k-padlock','k-wobble','k-stamp','k-print','k-noisy','k-twolocks','k-quiz'] };
 const TABS = Object.values(SECTIONS).flat();
 const LESSONS = [...document.querySelectorAll('#tab-reeling details.lesson')].map(d => d.id);
 const lastIn = Object.fromEntries(Object.entries(SECTIONS).map(([k, v]) => [k, v[0]]));
@@ -5801,7 +5990,7 @@ function showLesson(id){
 }
 // going to another page: when this page is shown inside a frame it opens a new tab instead of navigating the frame
 const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
-const SITE_HOME = window.__SITE && SECTIONS[window.__SITE.site] ? SECTIONS[window.__SITE.site][0] : 'sizes';   // the first tab shown
+const SITE_HOME = window.__SITE && SECTIONS[window.__SITE.site] ? SECTIONS[window.__SITE.site][0] : 'home';   // the first tab shown
 function siteGo(url){ if (FRAMED){ const w = window.open(url, '_blank'); if (w) w.opener = null; return; } location.href = url; }
 function showTab(hash, push=true){
   let [name, sub, sub2] = String(hash || '').split('/');
@@ -5842,7 +6031,7 @@ const SITE = window.__SITE || null;
 const VIEW = { pick: 'rail', fit: true, ready: false, card: 0, cards: [], host: null, raf: 0 };   // Console (the left menu) is the default (Ridley, 2026-10-24; again 2026-12-04)
 try { let v = localStorage.getItem(VIEW_KEY);   // once: undo ca36983's brief move of the left menu (rail) to Mission control (dock)
   if (localStorage.getItem(VIEW_KEY + '-v2') && !localStorage.getItem(VIEW_KEY + '-v3') && v === 'dock'){ v = 'rail'; localStorage.setItem(VIEW_KEY, v); } localStorage.setItem(VIEW_KEY + '-v3', '1'); if (VIEWS.includes(v)) VIEW.pick = v; VIEW.fit = localStorage.getItem(FIT_KEY) !== 'off'; } catch (e) {}
-const viewEff = () => ['tutorial', 'classroom', 'tls', 'weaknesses', 'reference', 'kids'].includes(document.body.dataset.sec) && !document.body.classList.contains('matrix') ? (document.body.classList.contains('phone') ? 'hud' : VIEW.pick) : 'classic';
+const viewEff = () => ['home', 'tutorial', 'classroom', 'tls', 'weaknesses', 'reference', 'kids'].includes(document.body.dataset.sec) && !document.body.classList.contains('matrix') ? (document.body.classList.contains('phone') ? 'hud' : VIEW.pick) : 'classic';
 const viewSpread = v => v !== 'classic' && innerWidth >= (v === 'rail' ? 1240 : 1100);
 const paneTab = () => document.querySelector('.wrap > .tab:not([hidden])');
 // two columns: the words on the left, the demo, the boards and the bench on the right; every block keeps its order within its
@@ -5870,7 +6059,7 @@ function cardsOf(host){ host.querySelectorAll('.card-off').forEach(e => e.classL
   if (tryEl) cards[cards.length - 1].els.push(tryEl);
   const out = cards.filter(c => c.els.length), nb = out.filter(c => c.board).length; let k = 0;
   out.forEach(c => { if (c.board && nb > 1) c.name = `Board ${++k} of ${nb}`; }); return out; }
-function viewHost(){ if (document.body.dataset.sec === 'weaknesses' || document.body.dataset.sec === 'reference' || document.body.dataset.sec === 'kids') return null;   // the reference shelf and the kids' pages read as one page, not flight cards
+function viewHost(){ if (document.body.dataset.sec === 'home' || document.body.dataset.sec === 'weaknesses' || document.body.dataset.sec === 'reference' || document.body.dataset.sec === 'kids') return null;   // the reference shelf and the kids' pages read as one page, not flight cards
   if (document.body.dataset.sec === 'classroom') return $(lesson) && $(lesson).querySelector('.lbody'); return paneTab(); }
 // back to the top of whatever scrolls: the page, the open pane, a lesson's body and its columns
 function viewTop(){ scrollTo(0, 0); const t = paneTab(); if (t){ t.scrollTop = 0; t.querySelectorAll('.lbody, .lcol').forEach(e => { e.scrollTop = 0; }); } }
@@ -5895,7 +6084,11 @@ function viewStep(d){ const v = viewEff();
   const s = viewSteps(), i = s.findIndex(x => x.on) + d; if (!s[i]) return; s[i].go(); if (v === 'cards' && d < 0) cardShow(VIEW.cards.length - 1); viewTop(); }
 function whereSync(){ const sec = document.querySelector('.deck-btn[aria-selected="true"] .t'), sel = document.querySelector(document.body.dataset.sec === 'classroom' ? '.tab-btn[data-lesson][aria-selected="true"]' : `#sec-${document.body.dataset.sec} .tab-btn[data-tab][aria-selected="true"]`);
   const part = sel ? [...sel.querySelectorAll('.std, .fun')].map(e => e.textContent.trim()).filter(Boolean).join(' · ') : '';
-  $('dock-where').textContent = [sec && sec.textContent.trim(), part].filter(Boolean).join(' › ');
+  $('dock-where').textContent = '';   // the section name is already in the menu; the scene's name is the subtitle in the pane
+  // the scene's subtitle (e.g. "FIPS 203 · ML-KEM · Key encapsulation") sits under the open scene's title, in the pane
+  document.querySelectorAll('.pane-sub').forEach(e => e.remove());
+  const open = document.querySelector('section.tab:not([hidden])'), h2 = open && open.querySelector(':scope > h2');
+  if (h2 && part && document.body.dataset.sec !== 'classroom'){ const ps = document.createElement('p'); ps.className = 'pane-sub'; ps.textContent = part; h2.after(ps); }
   document.querySelectorAll('.tab-btn[data-lesson], .tab-btn[data-tab]').forEach(b => { b.title = [...b.querySelectorAll('.std, .fun')].map(e => e.textContent.trim()).join(' · '); }); }
 // the bar's height (the rail takes no height) and the panes: the open tab gets the room under its top edge, a lesson's body the
 // room under its title; the page never scrolls, the panes do
@@ -5925,6 +6118,7 @@ function viewSync(){ if (!VIEW.ready) return; const v = viewEff(), b = document.
   document.querySelectorAll('.vp-opt').forEach(o => o.setAttribute('aria-checked', String(o.dataset.view === VIEW.pick))); $('view-fit').checked = VIEW.fit;
   document.querySelectorAll('.vp-skin').forEach(o => o.setAttribute('aria-pressed', String((o.dataset.skin === 'astro') === b.classList.contains('astro'))));
   const sp = viewSpread(v); document.querySelectorAll('#tab-reeling .lesson:not(#rw-lx) > .lbody').forEach(lb => sp ? spreadOn(lb) : spreadOff(lb));
+  { const tools = document.querySelector('.db-tools'), to = v === 'rail' ? $('mh-tools') : $('dockbar'); if (tools && to && tools.parentNode !== to) to.appendChild(tools); }   // rail: the tools sit in the masthead, as on the Research Ledger
   if (v !== 'hud') drawer(false); dockMeasure(); cardsBuild(v); whereSync(); viewButtons(); viewFit(); requestAnimationFrame(rwRedraw); }
 function viewSet(pick){ if (!VIEWS.includes(pick)) return; VIEW.pick = pick; try { localStorage.setItem(VIEW_KEY, pick); } catch (e) {}
   if (viewEff() !== pick && pick !== 'classic') showTab(SITE_HOME); else viewSync(); viewTop(); }
@@ -6091,10 +6285,12 @@ try { let t = localStorage.getItem(THEME_KEY); if (t === 'light') t = 'dawn'; if
 function themeSync(){ const b = document.body, light = THEMES[THEME.pick] === 'light'; b.dataset.theme = THEME.pick; b.classList.toggle('light', light);
   // the bar's button flips Blue (Console blue) and Classic (the Research Ledger's Classic: peach, gold, lavender), as on the Research Ledger and PQC-Card; the gear still has every theme
   const t = $('theme-btn'); if (t){ const blue = THEME.pick === 'console', nm = blue ? 'Blue' : THEME.pick === 'classic' ? 'Classic' : THEME.pick[0].toUpperCase() + THEME.pick.slice(1); t.textContent = nm; t.setAttribute('aria-pressed', String(!blue)); t.title = blue ? 'Blue; click for Classic' : nm + '; click for Blue'; }
-  document.querySelectorAll('.vp-th').forEach(o => o.setAttribute('aria-checked', String(o.dataset.theme === THEME.pick))); }
+  document.querySelectorAll('.vp-th').forEach(o => o.setAttribute('aria-checked', String(o.dataset.theme === THEME.pick)));
+  document.querySelectorAll('#mh-theme [data-t]').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.t === THEME.pick))); }
 function themeSet(name){ if (name === 'light' || name === true) name = THEME.light; if (name === 'dark' || name === false) name = THEME.dark; if (!THEMES[name]) return;
   THEME.pick = name; THEME[THEMES[name]] = name; try { localStorage.setItem(THEME_KEY, name); localStorage.setItem(THEME_KEY + '-' + THEMES[name], name); } catch (e) {}
   themeSync(); requestAnimationFrame(rwRedraw); if (VIEW.ready && document.fonts) document.fonts.ready.then(() => viewSync()); }
+if ($('mh-theme')) $('mh-theme').addEventListener('click', ev => { const b = ev.target.closest('[data-t]'); if (b) themeSet(b.dataset.t); });
 if ($('theme-btn')) $('theme-btn').addEventListener('click', () => themeSet(THEME.pick === 'console' ? 'classic' : 'console'));
 document.querySelectorAll('.vp-th').forEach(b => b.addEventListener('click', () => themeSet(b.dataset.theme))); themeSync();
 // a site build: the brand names the page and the gear's 'More demos' is not needed (the deck has the three pages);
