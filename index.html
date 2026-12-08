@@ -1305,6 +1305,12 @@ body.astro[data-theme="classic"] #tab-home{--hm-rule:#2a2740;--hm-ink:#f3e9dc;--
 #tab-home .card-ext .card-link{border-style:dashed}
 #tab-home .badge{display:inline-block;margin-left:8.8px;padding:2px 7px;border:1px solid currentColor;border-radius:2px;color:var(--hm-mute);font:700 10px/1.4 var(--f-body,sans-serif);letter-spacing:.12em;text-transform:uppercase;vertical-align:.18em}
 @media (prefers-reduced-motion:reduce){#tab-home .card-link{transition:none}}
+/* Classroom detail level (2026-12-07): in the rail view it sits in the masthead beside Blue / Classic, only in the Classroom; the rail's own copy is hidden */
+.mh-detail{display:none!important;align-items:center}
+body.astro.rail[data-sec="classroom"] .mh-detail{display:inline-flex!important}
+.mh-detail .lbl{font:600 10.88px/1 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--rl-mute,var(--muted));margin:0 2px 0 4px}
+.mh-detail button[hidden]{display:none}
+body.astro.rail .menus .rwmodes{display:none}
 /* landing cards as LCARS menu items (2026-12-07): each card is a rounded button in its section's rail colour; hover lights it like the rail */
 #tab-home>h2{margin-top:14px}
 #tab-home .card-link{--lc:#1f47bf;--hc-ink:#eef5ff;--hc-sub:rgba(238,245,255,.86);--hc-hov:#8ccfff;--hc-hovink:#021024;
@@ -1344,7 +1350,7 @@ body.astro:is([data-theme="console"],[data-theme="classic"]) .lesson>summary{fon
   </div>
   <p>Five doors at the bottom of the hole: the algorithms, the mathematics under them, an index of known weaknesses, a reference shelf for every word and standard, and a little door for kids.</p>
   <div class="skinbar" id="skinbar">
-    <div class="skinlevel" id="skin-level" role="group" aria-label="Depth"><span class="lbl">Depth</span><button type="button" data-level="b" aria-pressed="false">Simple</button><button type="button" data-level="a" aria-pressed="true">Advanced</button><button type="button" data-level="x" aria-pressed="false">Expert</button></div>
+    <div class="skinlevel" id="skin-level" role="group" aria-label="Detail"><span class="lbl">Detail</span><button type="button" data-level="b" aria-pressed="false">Simple</button><button type="button" data-level="a" aria-pressed="true">Advanced</button><button type="button" data-level="x" aria-pressed="false">Expert</button></div>
     <button class="skin-switch" id="skin-switch" type="button" role="switch" aria-checked="false" aria-label="Wonderland skin" title="Astronaut: PQC Wonderland, plain and light. Rabbit: Down the Rabbit Hole, the Wonderland version."><svg class="ico astro" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="6.5" width="8" height="4.5" rx="2" fill="currentColor"/><path d="M4 22c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="knob"></span><svg class="ico rabbit" viewBox="0 0 64 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="24" cy="27" rx="19" ry="11"/><circle cx="7" cy="30" r="4.5"/><circle cx="46" cy="24" r="10"/><path d="M40 16 30 3q-3-2-3 2l5 14z"/><path d="M46 15 40 1q-2-3-3 1l3 15z"/></g><circle cx="50" cy="22" r="1.8" fill="var(--panel-2)"/></svg></button>
   </div>
 </header>
@@ -1464,7 +1470,7 @@ body.astro:is([data-theme="console"],[data-theme="classic"]) .lesson>summary{fon
   </div>
   <p class="vp-phone">Phone layout: the scenes and lessons are under ☰ Menu, and ◂ ▸ step through them. Turn the phone sideways for wider boards. Pick a colour scheme below.</p>
   <label class="vp-fit"><input type="checkbox" id="view-fit" checked> Fit the demo to the screen</label>
-  <div class="vp-row"><span class="lbl">Depth</span><button type="button" data-rwmode="b" aria-pressed="false">Simple</button><button type="button" data-rwmode="n" aria-pressed="false" hidden>Normal</button><button type="button" data-rwmode="a" aria-pressed="false">Advanced</button><button type="button" data-rwmode="x" aria-pressed="false" hidden>Expert</button></div>
+  <div class="vp-row"><span class="lbl">Detail</span><button type="button" data-rwmode="b" aria-pressed="false">Simple</button><button type="button" data-rwmode="n" aria-pressed="false" hidden>Normal</button><button type="button" data-rwmode="a" aria-pressed="false">Advanced</button><button type="button" data-rwmode="x" aria-pressed="false" hidden>Expert</button></div>
   <div class="vp-row vp-theme"><span class="lbl">Theme</span>
     <div class="vp-themes" role="radiogroup" aria-label="Theme">
       <button type="button" class="vp-th" role="radio" data-theme="console" aria-checked="true" style="--a:#01030a;--b:#3d7fe6;--c:#8ccfff;--d:#3a3aa6"><i></i><span>Console blue<small>dark · backlit blues</small></span></button>
@@ -1483,7 +1489,7 @@ body.astro:is([data-theme="console"],[data-theme="classic"]) .lesson>summary{fon
 <!-- ============================ MASTHEAD (rail view): the Research Ledger's ============================ -->
 <div class="masthead" id="masthead">
   <div class="mh-bar" aria-hidden="true"><span class="mh-el"></span><span class="mh-sb"></span><span class="mh-sg"></span></div>
-  <span class="mh-tools" id="mh-tools"><span class="thm" id="mh-theme" role="group" aria-label="Theme"><button type="button" data-t="console" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span></span>
+  <span class="mh-tools" id="mh-tools"><span class="thm mh-detail" id="mh-detail" role="group" aria-label="Detail"><span class="lbl">Detail</span><button type="button" data-rwmode="b" aria-pressed="false">Simple</button><button type="button" data-rwmode="n" aria-pressed="false" hidden>Normal</button><button type="button" data-rwmode="a" aria-pressed="true">Advanced</button><button type="button" data-rwmode="x" aria-pressed="false" hidden>Expert</button></span><span class="thm" id="mh-theme" role="group" aria-label="Theme"><button type="button" data-t="console" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span></span>
 </div>
 
 <!-- ============================ HOME: the landing page ============================ -->
@@ -2583,7 +2589,7 @@ Lattices, hashes, codes: no Shor.  Best known quantum sieving 2^0.257d against c
     </label>
     <label class="toggle" for="sq-mutual"><input type="checkbox" id="sq-mutual"> Mutual: the Queen asks for Alice's warrant too</label>
     <label class="toggle" for="sq-jabber"><input type="checkbox" id="sq-jabber" checked> Wake the Jabberwock at the end</label>
-    <label for="sq-depth">Depth
+    <label for="sq-depth">Detail
       <select id="sq-depth"><option value="simple" selected>simple</option><option value="hole">down the rabbit hole</option><option value="bytes">every byte</option></select>
     </label>
     <span class="spacer"></span>

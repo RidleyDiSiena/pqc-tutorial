@@ -16,7 +16,7 @@ export default {
       },
       '#sec-classroom .sec-blurb > .fun': 'Mathematics',
       '#sec-classroom .sec-blurb > p': {
-        b: 'Thirteen lessons and an exam on the mathematics behind the algorithms, and on when a quantum computer could break today\'s keys, on boards small enough to see. Depth sets how much detail each lesson shows.',
+        b: 'Thirteen lessons and an exam on the mathematics behind the algorithms, and on when a quantum computer could break today\'s keys, on boards small enough to see. Detail sets how much each lesson shows.',
         a: 'Thirteen lessons and an exam on the mathematics under FIPS 203, 204, 205, the FIPS 206 draft and HQC (FIPS 207 to come), on boards small enough to see and checked against the real-size algorithms, and on Q-day: what breaking today\'s keys would take, and when to worry.',
         x: 'Thirteen lessons and an exam: lattices and CVP, LWE and module-LWE, the NTT, the Fujisaki–Okamoto transform, Fiat–Shamir with aborts, SHAKE, one-time and Merkle signatures, the SLH-DSA hypertree, Falcon\'s Gaussian sampling, security categories, QC-MDPC codes for HQC, and the Q-day arithmetic (published Shor and Grover resource estimates, Mosca\'s inequality). Every board is small enough to see; the Expert bench holds each one against the real-size algorithm or a reference KAT.',
       },
@@ -29,7 +29,7 @@ export default {
     },
     exact: {
       'PQC Wonderland ▸ post-quantum tutorial ▸ stardate 1865.07.04 ▸': 'PQC Wonderland ▸ post-quantum tutorial ▸',
-      'Class': 'Depth',
+      'Class': 'Detail',
       '☕': '✓',
     },
     patterns: [],
