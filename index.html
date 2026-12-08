@@ -1291,7 +1291,6 @@ body.astro.rail:is([data-theme="console"],[data-theme="classic"]) .menus .deck-e
 body.astro[data-theme="console"] #tab-home{--hm-rule:#1a2b52;--hm-ink:#e4efff;--hm-strong:#fff;--hm-ink3:#a6bcdc;--hm-mute:#7f95b5;--hm-ground:#01030a}
 body.astro[data-theme="classic"] #tab-home{--hm-rule:#2a2740;--hm-ink:#f3e9dc;--hm-strong:#fff;--hm-ink3:#c8b9a9;--hm-mute:#8f8577;--hm-ground:#000}
 #tab-home{min-width:0;max-width:100%;box-sizing:border-box} #tab-home>*{max-width:min(42rem,100%);box-sizing:border-box}
-#tab-home .kicker{margin:14px 0 8px;color:var(--hm-mute);font:600 12px/1.2 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase}
 #tab-home .standfirst{margin:10px 0 0;color:var(--hm-ink3);font:400 18.4px/1.4 var(--f-body,sans-serif)}
 #tab-home .group-heading{margin:36px 0 12px;color:var(--hm-ink);font:700 24px/1.15 var(--f-disp,sans-serif);letter-spacing:.04em;text-transform:uppercase}
 #tab-home .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:13.6px;width:auto}
@@ -1306,6 +1305,26 @@ body.astro[data-theme="classic"] #tab-home{--hm-rule:#2a2740;--hm-ink:#f3e9dc;--
 #tab-home .card-ext .card-link{border-style:dashed}
 #tab-home .badge{display:inline-block;margin-left:8.8px;padding:2px 7px;border:1px solid currentColor;border-radius:2px;color:var(--hm-mute);font:700 10px/1.4 var(--f-body,sans-serif);letter-spacing:.12em;text-transform:uppercase;vertical-align:.18em}
 @media (prefers-reduced-motion:reduce){#tab-home .card-link{transition:none}}
+/* landing cards as LCARS menu items (2026-12-07): each card is a rounded button in its section's rail colour; hover lights it like the rail */
+#tab-home>h2{margin-top:14px}
+#tab-home .card-link{--lc:#1f47bf;--hc-ink:#eef5ff;--hc-sub:rgba(238,245,255,.86);--hc-hov:#8ccfff;--hc-hovink:#021024;
+  border:0;border-radius:32px 6px 6px 32px;padding:16px 22px 16px 34px;background:var(--lc);color:var(--hc-ink);box-shadow:inset 0 0 12px rgba(110,170,255,.35)}
+#tab-home .card-link[href="#tutorial"],#tab-home .card-link[href="#kids"]{--lc:#5a3fc0}
+#tab-home .card-link[href="#classroom"]{--lc:#0d7a99}
+#tab-home .card-link[href="#tls"]{--lc:#2f6fd8}
+#tab-home .card-link[href="#weaknesses"]{--lc:#7a3fa8}
+#tab-home .card-link[href="#reference"]{--lc:#1f47bf}
+#tab-home .card-ext .card-link{--lc:#2a2f8c}
+body.astro[data-theme="classic"] #tab-home .card-link{--hc-ink:#000;--hc-sub:rgba(0,0,0,.78);--hc-hov:#f3e9dc;--hc-hovink:#000;box-shadow:none}
+body.astro[data-theme="classic"] #tab-home .card-link:is([href="#tls"],[href="#kids"]){--lc:#ff9966}
+body.astro[data-theme="classic"] #tab-home .card-link:is([href="#tutorial"],[href="#weaknesses"]){--lc:#99ccff}
+body.astro[data-theme="classic"] #tab-home .card-link:is([href="#classroom"],[href="#reference"]){--lc:#ffcc66}
+body.astro[data-theme="classic"] #tab-home .card-ext .card-link{--lc:#cc99cc}
+#tab-home .card-title{color:var(--hc-ink);font:600 20px/1.15 var(--f-disp,sans-serif);letter-spacing:.06em;text-transform:uppercase}
+#tab-home .card-summary{color:var(--hc-sub)}
+#tab-home .card-meta{color:var(--hc-sub);font:600 12px/1.4 var(--f-mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+#tab-home .badge{color:inherit}
+#tab-home .card-link:hover,#tab-home .card-link:focus-visible{background:var(--hc-hov);color:var(--hc-hovink);border:0;outline:none}
 /* Classroom lesson titles (2026-12-07): no number badge; the title is the same size as the tutorial's scene titles (.tab>h2) */
 .lesson>summary .num{display:none}
 body.astro:is([data-theme="console"],[data-theme="classic"]) .lesson>summary{font-size:clamp(26px,2.6vw,34px);line-height:1.05}
@@ -1469,7 +1488,6 @@ body.astro:is([data-theme="console"],[data-theme="classic"]) .lesson>summary{fon
 
 <!-- ============================ HOME: the landing page ============================ -->
 <section class="tab" id="tab-home" role="tabpanel" hidden>
-  <p class="kicker">Post-quantum cryptography, hands on</p>
   <h2>PQC Tutorial</h2>
   <p class="standfirst">Interactive scenes, lessons and references for the new public-key algorithms: ML-KEM, ML-DSA, SLH-DSA, FN-DSA and HQC. The demos run the real algorithms in your browser, and nothing is sent anywhere.</p>
   <h3 class="group-heading">Learn</h3>
