@@ -18,7 +18,7 @@ export default {
       actors: { 'gh-a-cat': 'hostile', 'gh-a-jabber': 'hostile' },
       static: {
         '.tab-btn[data-tab="glasshouse"] .fun': 'Three handshakes compared',
-        '#tab-glasshouse > h2': 'Three key exchanges, side by side <span class="draft">classical · hybrid (RFC 10024) · pure (draft-ietf-tls-mlkem): every TLS 1.3 group in the wild</span>',
+        '#tab-glasshouse > h2': 'Three key exchanges, side by side <span class="h2-sub">classical · hybrid (RFC 10024) · pure (draft-ietf-tls-mlkem): every TLS 1.3 group in the wild</span>',
         '#tab-glasshouse > p:nth-of-type(1)': {
           b: 'The same TLS 1.3 handshake is run three times at once: the same server (Bob), the same certificate, the same application message. Only the key exchange differs: a classical group alone (X25519, X448, a NIST curve or a finite-field group), a hybrid of a classical group and ML-KEM (one of RFC 10024\'s three), or ML-KEM alone (512, 768 or 1024, from draft-ietf-tls-mlkem, which is still a draft). Eve records all three handshakes. Years later a quantum computer running Shor\'s algorithm tries to open the recordings. Only the registered groups are compared here.',
           a: 'The same TLS 1.3 handshake, three times side by side: the same server (Bob), the same certificate and signature, the same application data. Only the key_share differs: a classical group alone (X25519, X448, a NIST curve, or a finite-field group), both halves (one of RFC 10024\'s three hybrids), or ML-KEM alone (512, 768 or 1024, draft-ietf-tls-mlkem). Eve records all three, and later the quantum adversary runs Shor\'s algorithm against the recordings. Only IANA-registered groups are compared here.',
@@ -218,7 +218,7 @@ export default {
       actors: { 'qa-a-cat': 'hostile', 'qa-a-jabber': 'hostile' },
       static: {
         '.tab-btn[data-tab="queenalice"] .fun': 'Pure ML-KEM handshake',
-        '#tab-queenalice > h2': 'TLS 1.3 with ML-KEM alone <span class="draft">draft-ietf-tls-mlkem · MLKEM512 · MLKEM768 · MLKEM1024 · FIPS 203 §7</span>',
+        '#tab-queenalice > h2': 'TLS 1.3 with ML-KEM alone <span class="h2-sub">draft-ietf-tls-mlkem · MLKEM512 · MLKEM768 · MLKEM1024 · FIPS 203 §7</span>',
         '#tab-queenalice > .lede': {
           b: 'A TLS 1.3 handshake whose key exchange is ML-KEM alone: Alice sends one ML-KEM public key (512, 768 or 1024), Bob sends one ciphertext back, both hold a 32-byte secret, and there is no classical half to fall back on. Before he encapsulates, Bob checks Alice\'s key (FIPS 203\'s input checks); Mallory may flip one bit of the ciphertext (ML-KEM then returns a wrong secret silently, and the next record fails); and at the end the quantum adversary tries three scenarios on the recording. Press Step; set Depth for the fields and the bytes.',
           a: 'The pure ML-KEM handshake: one ML-KEM key (512, 768 or 1024) from Alice, one ciphertext back from Bob, a 32-byte shared secret, and no classical half to fall back on. Before encapsulating, Bob runs FIPS 203\'s encapsulation key check on Alice\'s key; Mallory may flip one bit of the ciphertext (implicit rejection, caught one record later); and at the end the quantum adversary tries three scenarios over the recording (Shor\'s algorithm, a lattice break, both). The groups come from draft-ietf-tls-mlkem, still a draft. Press Step; set Depth for the fields and the bytes.',
