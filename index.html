@@ -2,6 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* the full website on a phone (pqc-layout = full): lay the page out 1280px wide, zoomed out, as on a computer */
+try { if (localStorage.getItem('pqc-layout') === 'full' && Math.min(screen.width, screen.height) <= 500){ document.querySelector('meta[name=viewport]').content = 'width=1280'; document.documentElement.classList.add('wide-vp'); } } catch (e) {}</script>
 <title>Down the Rabbit Hole</title>
 <meta name="description" content="PQC Wonderland: a post-quantum cryptography tutorial and classroom. Every scene runs the real FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) algorithms in the browser, with Falcon (the FIPS 206 draft), HQC-KEM (the FIPS 207 to come) and the X-Wing hybrid; thirteen lessons on the mathematics underneath, and an exam.">
 <link rel="stylesheet" href="./vendor/fonts.css">
@@ -46,7 +48,6 @@ header p{margin:0;max-width:none;font-size:14.5px;line-height:1.45;color:var(--m
 
 body[data-sec="tutorial"]{--sec:var(--cyan);--sec-2:var(--blue)}
 body[data-sec="classroom"]{--sec:var(--green);--sec-2:var(--cyan)}
-
 
 /* LCARS main deck: the two sections, each its own colour */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
@@ -419,19 +420,10 @@ body.astro .deck-btn[data-sec="reference"]{--c:var(--sec-gl) !important} body.as
 .gl-pop h4{margin:0 28px 6px 0;font-size:16px} .gl-pop-d{margin:0 0 10px;font-size:14px;line-height:1.5}
 .gl-pop-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;font:inherit}
 .gl-pop-x:hover{background:var(--line);color:var(--ink)} .gl-pop-go{font-size:14px;color:var(--sec-2)}
-/* ---------- phones: body.phone (heads-up layout, space skin), body.phone-land when held sideways ---------- */
-.vp-phone{display:none}
-body.phone .vp-phone{display:block;margin:0 0 10px;font-size:14px;color:var(--muted)}
-body.phone .vp-opts,body.phone .vp-row:has(.vp-skin),body.phone .skin-switch,body.phone .db-brand{display:none}
-body.phone.docked>.wrap{padding:0 12px}
-body.phone .dockbar{gap:4px;padding:4px 8px calc(4px + env(safe-area-inset-bottom));padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right))}
+/* ---------- phones: body.phone is the mobile version (the rail as a drawer; see THE MOBILE VERSION in console-style) ---------- */
+body.phone .skin-switch{display:none}
 body.phone .db-btn{min-width:42px;min-height:42px;justify-content:center}
-body.phone .db-where{display:none!important;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 body.phone .db-tools{flex:0 0 auto}
-body.phone:not(.phone-land) .db-theme{display:none}   /* upright, the colour schemes (light ones too) live under the gear */
-body.phone .menus{max-height:min(78dvh,640px);padding:12px 14px}
-body.phone .view-panel{left:0;right:0;width:auto;bottom:var(--dock-h,52px);max-height:calc(100dvh - var(--dock-h,52px) - 12px);border-radius:18px 18px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
-body.phone .vp-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 body.phone .controls{gap:8px;padding:8px 10px}
 body.phone .controls label{flex-wrap:wrap;gap:4px 8px;font-size:12px;max-width:100%}
 body.phone .controls select,body.phone .controls input[type=text]{max-width:100%;min-width:0;font-size:14px}
@@ -446,10 +438,6 @@ body.phone .gl-entry,body.phone .alg-card{padding:10px 12px}
 body.phone h2{font-size:clamp(22px,6.4vw,30px)}
 body.phone .lede{font-size:15px}
 /* sideways: the bar stays one slim line and the drawer opens as a side sheet, so the board keeps the height */
-body.phone-land .dockbar{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom))}
-body.phone-land .db-btn{min-height:38px}
-body.phone-land .menus{left:auto;right:0;width:min(420px,70vw);max-height:calc(100dvh - var(--dock-h,44px));border-left:1px solid var(--line)}
-body.phone-land .view-panel{left:auto;width:min(460px,70vw);max-height:calc(100dvh - var(--dock-h,44px) - 8px);border-radius:18px 0 0 0}
 @media (max-width:640px){.tabs.tutorial{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs.weaknesses,.tabs.reference{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Crypto 4 Kids: big type, round corners, the theme's warm colours */
 body[data-sec="kids"]{--sec:var(--tangerine);--sec-2:var(--pink)}
@@ -673,7 +661,7 @@ body.astro::before{display:none}
 body.astro:not(.astro-ready)>.wrap{visibility:hidden}
 body.astro{background:var(--ground)}   /* a plain ground: the ruled 26px lines of the 10-23 look are gone (Ridley, 2026-10-24: green-bar paper) */
 /* terminal (the default): near-black, soft grey, muted green, cyan, purple and pink */
-body.astro,body.astro[data-theme="terminal"]{color-scheme:dark;
+body.astro{color-scheme:dark;
   --ground:#07090d; --panel:#0b1016; --panel-2:#111922; --line:#1f2b33; --black:#080b10;
   --ink:#bcc6cf; --muted:#8996a3; --faint:#617080;
   --magenta:#c77dc4; --pink:#d98bb6; --rose:#cf7fae; --blush:#dcb0cb; --cyan:#58b9c9; --blue:#6f98d8; --violet:#9c8ae0; --purple:#8576cf; --green:#5cc98e; --lime:#8ccb6a;
@@ -682,57 +670,16 @@ body.astro,body.astro[data-theme="terminal"]{color-scheme:dark;
   --spectrum:linear-gradient(90deg,#5cc98e,#58b9c9,#9c8ae0,#d98bb6)}
 html:has(body.astro){background:#07090d}
 /* nebula: a deep purple ground, lavender text, pink and violet outlines, cyan for the live values */
-body.astro[data-theme="nebula"]{color-scheme:dark;
-  --ground:#0a0614; --panel:#110b1f; --panel-2:#19112c; --line:#2b2046; --black:#080412;
-  --ink:#d9cff0; --muted:#a093c8; --faint:#6d6290;
-  --magenta:#e36ad0; --pink:#ee8fd3; --rose:#dc7fbf; --blush:#f1c5e6; --cyan:#6fd7ea; --blue:#7fa4ff; --violet:#b596ff; --purple:#9272f5; --green:#74d9a5; --lime:#b7e36b;
-  --tangerine:#f0a65a; --hotred:#ff5c7a; --worm:#39ff88;
-  --sec-tut:#b596ff; --sec-tut2:#ee8fd3; --sec-cls:#ee8fd3; --sec-cls2:#b596ff; --sec-gl:#6fd7ea; --sec-gl2:#7fa4ff;
-  --spectrum:linear-gradient(90deg,#6fd7ea,#7fa4ff,#b596ff,#ee8fd3)}
-html:has(body.astro[data-theme="nebula"]){background:#0a0614}
 /* phosphor: the terminal green, with cyan, mint and amber; the one theme that lets the active outline glow a little */
-body.astro[data-theme="phosphor"]{color-scheme:dark;
-  --ground:#030806; --panel:#061009; --panel-2:#0b1810; --line:#153327; --black:#020604;
-  --ink:#b4e6c3; --muted:#7cbb92; --faint:#4c8763;
-  --magenta:#e38ad9; --pink:#e9a0dc; --rose:#d98bc8; --blush:#efc8e8; --cyan:#45e3d6; --blue:#58c8e0; --violet:#9fe8d4; --purple:#5fcf9f; --green:#3dff8a; --lime:#b8ff5c;
-  --tangerine:#d8d26a; --hotred:#ff5a5a; --worm:#39ff88;
-  --sec-tut:#3dff8a; --sec-tut2:#45e3d6; --sec-cls:#45e3d6; --sec-cls2:#3dff8a; --sec-gl:#9fe8d4; --sec-gl2:#58c8e0;
-  --spectrum:linear-gradient(90deg,#3dff8a,#45e3d6,#9fe8d4,#e38ad9)}
-html:has(body.astro[data-theme="phosphor"]){background:#030806}
-body.astro[data-theme="phosphor"] :is(.tab-btn[aria-selected="true"],.deck-btn[aria-selected="true"],.rwmodes button[aria-pressed="true"]){box-shadow:0 0 10px color-mix(in srgb,var(--c,var(--sec)) 30%,transparent)}
 /* glacier: deep navy, blue and light blue, cyan for the live values, violet for the glass */
-body.astro[data-theme="glacier"]{color-scheme:dark;
-  --ground:#060b16; --panel:#0b1322; --panel-2:#121d31; --line:#223354; --black:#050912;
-  --ink:#cfdbee; --muted:#92a6c8; --faint:#607898;
-  --magenta:#c489e8; --pink:#e08ad0; --rose:#d58ac4; --blush:#e9c6e6; --cyan:#4fd8ff; --blue:#5b8dff; --violet:#9ea9ff; --purple:#7d86f0; --green:#5fd3a0; --lime:#a6e36b;
-  --tangerine:#f0b060; --hotred:#ff5f6d; --worm:#39ff88;
-  --sec-tut:#8fc6ff; --sec-tut2:#4fd8ff; --sec-cls:#4fd8ff; --sec-cls2:#5b8dff; --sec-gl:#9ea9ff; --sec-gl2:#5b8dff;
-  --spectrum:linear-gradient(90deg,#4fd8ff,#8fc6ff,#5b8dff,#9ea9ff)}
-html:has(body.astro[data-theme="glacier"]){background:#060b16}
 /* paper (light): warm off-white, never pure white, deep blue for the structure, signal red for the worm and the bad verdicts */
-body.astro[data-theme="paper"]{color-scheme:light;
-  --ground:#d8d4cb; --panel:#e3dfd6; --panel-2:#cdc9bf; --line:#b3ada0; --black:#ebe7df;
-  --ink:#2e333a; --muted:#565d68; --faint:#6f7784; --alien:#8a939e;
-  --magenta:#0b3d91; --pink:#1c67e3; --rose:#0b3d91; --blush:#d8e3f5; --cyan:#0e7c86; --blue:#0b3d91; --violet:#5a4fcf; --purple:#3f3a9e; --green:#2a7a3b; --lime:#2a7a3b;
-  --tangerine:#b8530f; --hotred:#d8321c; --worm:#fc3d21;
-  --sec-tut:#0b3d91; --sec-tut2:#1c67e3; --sec-cls:#0e7c86; --sec-cls2:#0b3d91; --sec-gl:#5a4fcf; --sec-gl2:#3f3a9e;
-  --spectrum:linear-gradient(90deg,#0b3d91 0 70%,#fc3d21 70%)}
-html:has(body.astro[data-theme="paper"]){background:#d8d4cb}
 /* dawn (light): cool grey, slate text, blue, teal and a plum accent */
-body.astro[data-theme="dawn"]{color-scheme:light;
-  --ground:#ccd2db; --panel:#d9dee6; --panel-2:#bfc7d2; --line:#9faab8; --black:#e4e8ee;
-  --ink:#2a303b; --muted:#4f5868; --faint:#6a7587; --alien:#8a939e;
-  --magenta:#b23a8f; --pink:#c94fa5; --rose:#b23a8f; --blush:#ecd2e6; --cyan:#0a86a0; --blue:#1c67e3; --violet:#5d55d6; --purple:#4740b0; --green:#27803f; --lime:#27803f;
-  --tangerine:#c25a12; --hotred:#d6301f; --worm:#e8381f;
-  --sec-tut:#1c67e3; --sec-tut2:#0a86a0; --sec-cls:#0a86a0; --sec-cls2:#1c67e3; --sec-gl:#5d55d6; --sec-gl2:#4740b0;
-  --spectrum:linear-gradient(90deg,#1c67e3,#0a86a0,#5d55d6,#b23a8f)}
-html:has(body.astro[data-theme="dawn"]){background:#ccd2db}
 /* the section colours and the deck, from the theme's six */
 body.astro[data-sec="tutorial"]{--sec:var(--sec-tut);--sec-2:var(--sec-tut2)} body.astro[data-sec="classroom"]{--sec:var(--sec-cls);--sec-2:var(--sec-cls2)} body.astro[data-sec="glass"]{--sec:var(--sec-gl);--sec-2:var(--sec-gl2)}
 body.astro .deck-btn[data-sec="tutorial"]{--c:var(--sec-tut) !important} body.astro .deck-btn[data-sec="classroom"]{--c:var(--sec-cls) !important} body.astro .deck-btn[data-sec="glass"]{--c:var(--sec-gl) !important}
 /* surfaces: flat panels, square corners, a hairline outline at low alpha and a 3px rule on the left in the block's colour; the
    outline alone used to carry the colour and the page read as a wall of boxes */
-body.astro :is(.idea,.try,.demo,.demo .dm-stage,.key,.bench,.board,.board canvas,.card,.cup,.exam .q,.actor,.runner,.step,.lesson,.scene,.controls,.ledger,.sizes,.table3 .thing,.game,.game .jab,.wkbox,.cipherstrip,.err,.vp-opt,.more-btn,.view-panel,.turtle pre,.mush pre,.check){border-radius:4px;box-shadow:none}
+body.astro :is(.idea,.try,.demo,.demo .dm-stage,.key,.bench,.board,.board canvas,.card,.cup,.exam .q,.actor,.runner,.step,.lesson,.scene,.controls,.ledger,.sizes,.table3 .thing,.game,.game .jab,.wkbox,.cipherstrip,.err,.turtle pre,.mush pre,.check){border-radius:4px;box-shadow:none}
 body.astro :is(.idea,.demo,.key,.bench,.board,.try,.lesson,.scene,.ledger,.sizes,.controls,.turtle pre){border-width:1px;background:var(--panel)}
 body.astro :is(.idea,.demo,.key,.bench){border-left-width:3px}
 body.astro .idea{border-color:color-mix(in srgb,var(--green) 35%,transparent);border-left-color:var(--green)}
@@ -762,8 +709,7 @@ body.astro:not(.light) .ledger h3,body.astro:not(.light) .sizes h3{color:var(--s
 body.astro:not(.light){--text-green:color-mix(in srgb,var(--green) 62%,var(--ink))}
 body.astro:not(.light) :is(.turtle pre,.lbody .idea p,.formula,.board .readout b){color:var(--text-green)}
 body.astro:not(.light) .turtle pre{border-left:3px solid color-mix(in srgb,var(--green) 55%,transparent)}
-body.astro.light .lbody p b,body.astro.light .lbody li b{color:#1f2630}
-body.astro .eyebrow,body.astro .db-brand,body.astro .dm-n{font-family:"Share Tech Mono",ui-monospace,monospace}
+body.astro .eyebrow,body.astro .dm-n{font-family:"Share Tech Mono",ui-monospace,monospace}
 body.astro h1,body.astro h2,body.astro h3,body.astro .deck-btn .t,body.astro .tab-btn .fun,body.astro .actor .name,body.astro .caption,body.astro .step .n,body.astro .verdict,body.astro .lesson>summary,body.astro .line,body.astro .card .t,body.astro .runner .n,body.astro .game h4,body.astro .table3 .thing h4,body.astro .foot.credit strong,body.astro .game .jab b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;text-shadow:none;letter-spacing:0}
 body.astro header h1{color:var(--worm);font-size:0;line-height:0}
 body.astro .h1-wonder,body:not(.astro) .h1-astro{display:none}
@@ -818,46 +764,15 @@ body.astro header>p,body.astro .tab>.lede,body.astro .sec-blurb p{font-size:13.5
    screen its two columns scroll on their own. body[data-view] is dock | rail | cards | hud | classic (the script's views:begin
    block); body.docked is any but classic, body.dockrow dock and cards (the whole menu in one row of the bar), body.rail the rail. */
 .dock{display:contents}
-.dockbar{display:none}
-.view-panel[hidden],.dock .db-cards:empty{display:none}
-.card-off{display:none!important}
 .db-btn{font:600 12.5px/1 "Exo 2",sans-serif;letter-spacing:.03em;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;height:30px;min-width:30px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:color .15s,border-color .15s,background .15s}
 .db-btn:hover:not(:disabled){border-color:var(--sec);color:var(--sec)} .db-btn:disabled{opacity:.3;cursor:default}
 .db-btn[aria-expanded="true"],.db-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--sec) 18%,transparent);border-color:var(--sec);color:var(--sec)}
 .db-btn svg{width:17px;height:17px}
 body.astro .db-btn{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 /* classic: the gear floats bottom right */
-body[data-view="classic"] .dockbar{display:flex;position:fixed;right:16px;bottom:16px;z-index:40}
-body[data-view="classic"] .dockbar>:not(.db-tools),body[data-view="classic"] .db-tools>:not(.view-gear){display:none}
-body[data-view="classic"] .view-gear{width:44px;height:44px;border-radius:50%;background:var(--panel);box-shadow:0 8px 30px rgba(0,0,0,.35)} body[data-view="classic"] .view-gear svg{width:22px;height:22px}
 /* the gear's panel */
-.view-panel{position:fixed;right:16px;bottom:calc(var(--dock-h,0px) + 12px);z-index:60;width:min(470px,calc(100vw - 32px));max-height:calc(100vh - var(--dock-h,0px) - 40px);overflow:auto;
-  background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:2px solid var(--sec);border-radius:8px;padding:14px 16px 16px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:grid;gap:14px}
-body[data-view="classic"] .view-panel{bottom:72px} body.rail .view-panel{left:calc(var(--rail-w) + 12px);right:auto;bottom:16px}
-.vp-head{display:flex;align-items:center;justify-content:space-between;font:400 11px/1 "Share Tech Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--sec)}
-.vp-head .db-btn{height:26px;min-width:26px;padding:0;border:0}
-.vp-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.vp-opt{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto 1fr;column-gap:10px;align-items:start;text-align:left;font:inherit;color:var(--ink);background:var(--black);border:1px solid var(--line);border-radius:7px;padding:8px;cursor:pointer}
-.vp-opt svg{grid-row:1/3;width:56px;height:40px;color:var(--muted)} .vp-opt .n{font:600 13px/1.2 "Exo 2",sans-serif} .vp-opt .d{font-size:11.5px;line-height:1.35;color:var(--muted)}
-.vp-opt:hover{border-color:var(--sec)} .vp-opt[aria-checked="true"]{border-color:var(--sec);background:color-mix(in srgb,var(--sec) 10%,var(--black))} .vp-opt[aria-checked="true"] svg{color:var(--sec)}
-.vp-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.vp-row .lbl,.vp-more .lbl{font:400 11px/1 "Share Tech Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:4px;min-width:7ch}
-.vp-row button{font:600 12px/1 "Exo 2",sans-serif;border:1px solid var(--line);background:var(--black);color:var(--ink);border-radius:7px;padding:7px 11px;cursor:pointer}
-.vp-row button[hidden]{display:none} .vp-row button[aria-pressed="true"]{background:color-mix(in srgb,var(--sec) 18%,var(--black));border-color:var(--sec);color:var(--sec)}
 /* the themes: a swatch each (the ground as the frame, two accents and the text inside) */
-.vp-theme{display:grid!important;gap:6px} body:not(.astro) .vp-theme{display:none!important}
-.vp-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.vp-th{display:flex;align-items:center;gap:9px;font:600 12.5px/1.1 "Exo 2",sans-serif;border:1px solid var(--line);background:var(--black);color:var(--ink);border-radius:7px;padding:5px 9px 5px 5px;cursor:pointer;text-align:left}
-.vp-th i{flex:0 0 auto;width:34px;height:24px;border-radius:4px;background:linear-gradient(135deg,var(--b) 0 36%,var(--c) 36% 68%,var(--d) 68%);border:4px solid var(--a);box-shadow:0 0 0 1px var(--line)}
-.vp-th:hover{border-color:var(--sec)} .vp-th[aria-checked="true"]{border-color:var(--sec);background:color-mix(in srgb,var(--sec) 14%,var(--black))}
-.vp-th small{display:block;font:400 10.5px/1.2 "Share Tech Mono",monospace;letter-spacing:.06em;color:var(--muted);margin-top:3px}
-.vp-fit{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)} .vp-fit input{accent-color:var(--sec);width:15px;height:15px}
-.vp-more{display:grid;gap:6px} .vp-more[hidden]{display:none}
-.more-btn{display:grid;gap:2px;text-align:left;font:inherit;border:1px solid var(--line);background:var(--black);border-radius:7px;padding:8px 12px;cursor:pointer;color:var(--ink)}
-.more-btn:hover{border-color:var(--sec)} .more-btn .t{font:600 13.5px/1.2 "Exo 2",sans-serif} .more-btn .s{font:11px/1.2 "Share Tech Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.vp-credit{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px} .vp-credit a{color:var(--sec)}
-.vp-link{font-size:12.5px;color:var(--muted);line-height:1.4} .vp-link a{color:var(--sec)}
-@media (max-width:520px){.vp-opts,.vp-themes{grid-template-columns:1fr}}
+
 /* docked (dock, rail, cards, hud): the page is a screen. The header is gone (the worm rides in the bar), the open tab is a pane
    the height of what is left above the bar, a lesson's body scrolls under its title, in two columns that scroll on their own on a
    wide screen. The page itself never scrolls. */
@@ -876,57 +791,17 @@ body.docked .lbody.spread>.lcol{min-height:0;overflow:auto;overscroll-behavior:c
 body.docked ::-webkit-scrollbar{width:8px;height:8px} body.docked ::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px} body.docked ::-webkit-scrollbar-track{background:transparent}
 /* the bar */
 body.docked .dock{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-body.docked .dockbar{display:flex;align-items:center;gap:10px;padding:6px 20px 8px;min-width:0}
-.db-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap;font:11px/1.2 "Share Tech Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.db-brand .db-worm{display:none;height:15px;width:auto;color:var(--worm,#e03c31)} body.astro .db-brand .db-worm{display:block} body.astro .db-brand .db-eb{display:none}
-.db-brand .db-site{font:600 11px/1 "Share Tech Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--sec);padding-left:12px;border-left:1px solid var(--line)} .db-brand .db-site:empty{display:none}
-.db-brand .db-cr{letter-spacing:.04em;text-transform:none;font-family:"Exo 2",sans-serif;font-size:12px} .db-brand a{color:var(--sec);text-decoration:none} .db-brand a:hover{text-decoration:underline}
-.db-where{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12.5px/1.2 "Exo 2",sans-serif;color:var(--muted);text-align:center}
-.db-cards{display:flex;align-items:center;gap:5px;flex:0 0 auto}
-.db-cards button{width:9px;height:9px;border-radius:50%;padding:0;border:1px solid var(--sec);background:transparent;cursor:pointer}
-.db-cards button[aria-current="true"]{background:var(--sec);width:24px;border-radius:999px}
-.db-cards .cn{font:600 12px/1 "Exo 2",sans-serif;color:var(--ink);margin-left:6px;white-space:nowrap}
 .db-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto}
-.db-menu{display:none}
 /* dock and cards: the whole menu in one row above the brand line; the chips are quiet text, the open one tinted */
-body.dockrow .menus{display:flex;align-items:center;gap:14px;padding:8px 20px 0;min-width:0}
-body.dockrow .deck{display:flex;gap:4px;margin:0;flex:0 0 auto;padding:0;border-radius:0;background:transparent;border:0}
-body.dockrow .deck-btn{padding:6px 12px;border-radius:7px;display:block;background:var(--panel-2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
-body.dockrow .deck-btn .s{display:none} body.dockrow .deck-btn .t{font-size:13px;white-space:nowrap;color:inherit;font-weight:600}
-body.dockrow .deck-btn:hover:not([aria-selected="true"]){border-color:var(--c);color:var(--c);box-shadow:none}
-body.dockrow .deck-btn[aria-selected="true"]{background:color-mix(in srgb,var(--c) 20%,var(--panel));color:var(--c);border-color:var(--c)} body.dockrow .deck-btn[aria-selected="true"] .t{color:var(--c)}
-body.dockrow .secframe{display:block;margin:0;flex:1 1 auto;min-width:0}
-body.dockrow .secframe::before{display:none}
-body.dockrow .sec{display:flex;align-items:center;gap:14px;min-width:0} body.dockrow .sec[hidden]{display:none}
-body.dockrow .sec-blurb{margin:0;flex:0 0 auto;order:2}
-body.dockrow .sec-blurb>.fun,body.dockrow .sec-blurb>p{display:none}
-body.dockrow .tabs{display:flex;flex-wrap:wrap;gap:4px;padding:0;border:0;flex:1 1 auto;min-width:0}
-body.dockrow .tab-btn{flex:0 0 auto;padding:5px 10px;border-radius:7px;gap:2px;background:var(--panel-2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
-body.dockrow .tab-btn .std{display:none} body.dockrow .tab-btn .fun{font:500 12.5px/1.2 "Exo 2",sans-serif;white-space:nowrap;letter-spacing:0}
-body.dockrow .tab-btn:hover:not([disabled]):not([aria-selected="true"]){color:var(--c);border-color:var(--c);box-shadow:none}
-body.dockrow .tab-btn[aria-selected="true"]{background:color-mix(in srgb,var(--c) 22%,var(--panel));color:var(--c);border-color:var(--c);box-shadow:none}
-body.dockrow .tabs.lessons .tab-btn.exam{flex-direction:row;align-items:baseline;gap:5px} body.dockrow .tabs.lessons .tab-btn.exam .std{display:inline;font-size:9px}
-body.dockrow .rwmodes{flex-wrap:nowrap;gap:4px;padding:0;border:0;background:transparent} body.dockrow .rwmodes .lbl{margin:0 4px 0 0}
-body.dockrow .rwmodes button{padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel-2);color:var(--ink);box-shadow:none} body.dockrow .rwmodes button:hover:not([aria-pressed="true"]){border-color:var(--sec);color:var(--sec)} body.dockrow .rwmodes button .fun{display:none} body.dockrow .rwmodes button .std{font-size:12px}
-body.dockrow .rwmodes button[aria-pressed="true"]{background:color-mix(in srgb,var(--sec) 22%,var(--panel));color:var(--sec);border-color:var(--sec)} body.dockrow .rwmodes button[aria-pressed="true"] .std{color:var(--sec)}
-body.astro.docked :is(.deck-btn .t,.tab-btn .fun,.rwmodes button .std,.db-where,.db-cards .cn){font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-@media (max-width:1180px){body.dockrow .menus{flex-wrap:wrap;row-gap:6px} body.dockrow .secframe{flex-basis:100%;order:3} body.dockrow .sec-blurb{margin-left:auto}}
-@media (max-width:860px){body.dockrow .db-brand .db-eb{display:none} body.dockrow .sec{flex-wrap:wrap;row-gap:4px} body.dockrow .sec>.tabs{flex-basis:100%} body.dockrow .sec-blurb{order:0;margin-left:0}}
-@media (max-width:560px){body.docked .db-brand{display:none} body.docked .dockbar{gap:6px} body.dockrow .deck-btn{padding:6px 9px} body.dockrow .deck-btn .t{font-size:12px} body.docked>.wrap{padding:0 14px}}
+body.astro.docked :is(.deck-btn .t,.tab-btn .fun,.rwmodes button .std){font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+
+@media (max-width:560px){body.docked>.wrap{padding:0 14px}}
 /* heads-up: the bar is one slim line; the full menu slides up from it */
-body.hud .db-menu{display:inline-flex}
-body.hud .menus{position:absolute;left:0;right:0;bottom:100%;max-height:min(72vh,640px);overflow:auto;padding:16px 20px 14px;background:var(--panel);border-top:1px solid var(--line);
-  box-shadow:0 -24px 60px rgba(0,0,0,.4);transform:translateY(12px);opacity:0;visibility:hidden;transition:transform .25s,opacity .2s,visibility 0s .25s}
-body.hud .dock.open .menus{transform:none;opacity:1;visibility:visible;transition:transform .25s,opacity .2s}
-body.hud .menus>*{max-width:1180px;margin-inline:auto}
 /* the rail: the menus down the left side, the brand and the tools at the top of it; the pane takes the rest of the screen */
 body.rail{--rail-w:252px}
 body.rail .dock{left:0;right:auto;top:0;bottom:0;width:var(--rail-w);border-top:0;border-right:1px solid var(--line);padding:0;overflow:hidden}
 body.rail>.wrap{margin-left:var(--rail-w);height:100dvh;padding:0 32px}
-body.rail .dockbar{order:-1;flex-wrap:wrap;gap:8px 10px;padding:14px 14px 12px;border-bottom:1px solid var(--line)}
-body.rail .db-brand{flex:1 1 100%;gap:10px} body.rail .db-brand .db-cr{display:none} body.rail .db-brand .db-worm{height:18px}
-body.rail .db-where{flex:1 1 100%;text-align:left;white-space:normal;font-size:12px}
-body.rail .db-cards{flex:1 1 100%;flex-wrap:wrap} body.rail .db-tools{margin-left:0;flex-wrap:wrap}
+body.rail .db-tools{margin-left:0;flex-wrap:wrap}
 body.rail .menus{display:flex;flex-direction:column;gap:16px;padding:14px 14px 16px;flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin}
 body.rail .deck{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:0}
 body.rail .deck-btn{display:block;padding:7px 10px;border-radius:7px;background:var(--panel-2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
@@ -957,8 +832,7 @@ body.rail .rwmodes button[aria-pressed="true"]{background:color-mix(in srgb,var(
 .lbody.spread>.lcol{display:grid;gap:14px;align-content:start;min-width:0} .lbody.spread>.lcol>.try{order:1}   /* Try this after the key it uses */
 .lbody.spread.one-col{grid-template-columns:minmax(0,1fr)} .lbody.spread.one-col>.lcol:empty,.lbody.spread.one-col>.lcol.idle{display:none}
 /* flight cards: one card of a lesson at a time */
-body[data-view="cards"] .lbody{min-height:0} body[data-view="cards"] #tab-reeling .lesson>.lbody{max-width:960px;margin:0 auto;width:100%} body[data-view="cards"] .lbody.spread.one-col{max-width:820px}
-@media (prefers-reduced-motion: no-preference){body[data-view="cards"] .card-in{animation:cardin .28s ease-out}}
+
 @keyframes cardin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 /* one compact type scale in the docked views, the same at every depth and in both skins (Ridley, 2026-10-23: readable sizes,
    more on the screen). :is() takes its strongest selector's weight, so each line beats the per-block sizes it replaces. */
@@ -974,9 +848,8 @@ body.docked .lbody.spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} bod
 /* the theme switch (the space skin only: Wonderland has one look) */
 .db-theme{display:none} body.astro .db-theme{display:inline-flex}
 /* one page, two sections: the deck switches between them in place */
-.deck-btn.site-only{display:none!important} body[data-site] .deck-btn.site-only{display:grid!important} body[data-site]:is(.dockrow,.rail) .deck-btn.site-only{display:block!important}
-body[data-site]:not(.dockrow):not(.rail) .deck{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:900px){body[data-site]:not(.dockrow):not(.rail) .deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.deck-btn.site-only{display:none!important} body[data-site] .deck-btn.site-only{display:grid!important} body[data-site]:is(.rail) .deck-btn.site-only{display:block!important}
+
 </style>
 <style id="console-style">
 /* CONSOLE BLUE (2026-12-04, the default theme): the same console look as PQC-Card. Backlit blue blocks for the menus, a sky-blue
@@ -1014,8 +887,8 @@ body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="reference
 body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="tls"]{--sec:#7fe9df;--sec-2:#8ccfff}
 
 /* type: Antonio capitals for the chrome and the titles, mono for the small labels */
-body.astro:is([data-theme="console"],[data-theme="classic"]) :is(h1,h2,h3,.tab>h2,.lesson>summary,.deck-btn .t,.tab-btn .fun,.tab-btn .std,.rwmodes button,.caption,.step .n,.verdict,.card .t,.runner .n,.game h4,.table3 .thing h4,.ledger h3,.sizes h3,.actor .name,.vp-head,.vp-opt .n,.more-btn .t){font-family:var(--f-disp);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
-body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.eyebrow,.db-brand,.dm-n,.skinlevel .lbl,.vp-row .lbl,.vp-more .lbl,.vp-th small,.more-btn .s,.db-where){font-family:var(--f-mono);letter-spacing:.08em}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(h1,h2,h3,.tab>h2,.lesson>summary,.deck-btn .t,.tab-btn .fun,.tab-btn .std,.rwmodes button,.caption,.step .n,.verdict,.card .t,.runner .n,.game h4,.table3 .thing h4,.ledger h3,.sizes h3,.actor .name){font-family:var(--f-disp);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.eyebrow,.dm-n,.skinlevel .lbl){font-family:var(--f-mono);letter-spacing:.08em}
 body.astro:is([data-theme="console"],[data-theme="classic"]) :is(code,pre,.mono,.turtle pre,.formula,.board .readout){font-family:var(--f-mono)}
 body.astro:is([data-theme="console"],[data-theme="classic"]) .tab>h2{color:#78b4ff;text-shadow:0 0 18px var(--k-glow);font-size:clamp(26px,2.6vw,34px);line-height:1.05}
 body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="classroom"] .tab>h2,body.astro:is([data-theme="console"],[data-theme="classic"])[data-sec="classroom"] .lesson>summary{color:#7fd4ff}
@@ -1044,20 +917,17 @@ body.astro:is([data-theme="console"],[data-theme="classic"]) button.act{font:600
 body.astro:is([data-theme="console"],[data-theme="classic"]) button.act.primary{background:linear-gradient(180deg,#5c9ef2,#2f6fd8);color:#eef5ff;box-shadow:0 0 12px var(--k-glow)}
 body.astro:is([data-theme="console"],[data-theme="classic"]) button.act.reset{background:linear-gradient(180deg,var(--k-deep2),var(--k-deep))}
 body.astro:is([data-theme="console"],[data-theme="classic"]) button.act:hover:not(:disabled){filter:none;background:var(--k-hov);color:#fff}
-body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.skinlevel button,.vp-row button:not(.vp-th),.db-btn){font-family:var(--f-disp);letter-spacing:.07em;text-transform:uppercase;border:0;border-radius:999px;color:#eef5ff;background:linear-gradient(180deg,#2f64e0,#1f4abd)}
-body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.skinlevel button,.vp-row button:not(.vp-th),.db-btn):hover:not(:disabled){background:#5a95fa;color:#fff;border:0}
-body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.skinlevel button[aria-pressed="true"],.vp-row button[aria-pressed="true"],.db-btn[aria-pressed="true"],.db-btn[aria-expanded="true"]){background:var(--k-sel);color:#021024;border:0}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.skinlevel button,.db-btn){font-family:var(--f-disp);letter-spacing:.07em;text-transform:uppercase;border:0;border-radius:999px;color:#eef5ff;background:linear-gradient(180deg,#2f64e0,#1f4abd)}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.skinlevel button,.db-btn):hover:not(:disabled){background:#5a95fa;color:#fff;border:0}
+body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.skinlevel button[aria-pressed="true"],.db-btn[aria-pressed="true"],.db-btn[aria-expanded="true"]){background:var(--k-sel);color:#021024;border:0}
 body.astro:is([data-theme="console"],[data-theme="classic"]) .db-btn:disabled{opacity:.3}
 body.astro:is([data-theme="console"],[data-theme="classic"]) .lesson>summary .num{border-radius:999px;background:linear-gradient(180deg,var(--k-s1),var(--k-s1b));color:#eef5ff;border:0}
 body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.controls select,.board select,.controls input[type=text],.board input[type=text],.board input[type=number]){border-radius:999px;font-family:var(--f-mono)}
 
 /* the gear's panel: an elbow on top */
-body.astro:is([data-theme="console"],[data-theme="classic"]) .view-panel{border:0;border-top:10px solid var(--k-deep2);border-left:10px solid var(--k-deep2);border-radius:22px 10px 10px 10px;background:var(--panel)}
-body.astro:is([data-theme="console"],[data-theme="classic"]) :is(.vp-opt,.vp-th,.more-btn){border-radius:10px}
 
 /* ---- the rail (Console view): PQC-Card's elbow rail ---- */
 body.astro:is([data-theme="console"],[data-theme="classic"]).rail .dock{background:transparent;border-right:0}
-body.astro:is([data-theme="console"],[data-theme="classic"]).rail .dockbar{border-bottom:0;padding:16px 14px 6px}
 body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus{gap:4px;padding:0 14px 16px}
 /* the cap: an elbow block above the first menu; the foot: an elbow below the last */
 body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus::before{content:"";flex:0 0 auto;height:44px;border-radius:24px 24px 0 24px;background:linear-gradient(180deg,var(--k-deep2),var(--k-deep));box-shadow:0 0 12px rgba(90,80,220,.35);margin-bottom:2px}
@@ -1103,19 +973,6 @@ body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus:has(.de
 body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus:has(.deck-btn[data-sec="reference"][aria-selected="true"]) .secframe{order:11}
 body.astro:is([data-theme="console"],[data-theme="classic"]).rail .menus:has(.deck-btn[data-sec="kids"][aria-selected="true"]) .secframe{order:13}
 /* ---- the other views: the deck and the tabs as backlit pills ---- */
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .deck-btn{border:0;border-radius:22px 0 0 22px;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);color:#eef5ff;box-shadow:inset 0 0 12px rgba(110,170,255,.3)}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .deck-btn .s{color:#cfe3ff;font-family:var(--f-mono)}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .deck-btn[aria-selected="true"]{background:var(--c);color:#021024}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .deck-btn[aria-selected="true"] :is(.t,.s){color:#021024}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tab-btn{border:0;border-radius:0;background:linear-gradient(180deg,var(--k-s1),var(--k-s1b));color:#eef5ff}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tab-btn :is(.std,.fun){color:inherit}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tab-btn:first-child{border-radius:16px 0 0 16px} body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tab-btn:last-child{border-radius:0 16px 16px 0}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tab-btn[aria-selected="true"]{background:var(--k-on);color:var(--k-ondark);box-shadow:none}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .tabs{border-bottom:0;gap:3px}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .rwmodes button{border:0;border-radius:999px;background:linear-gradient(180deg,var(--k-s3),var(--k-s3b));color:#eef5ff}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .rwmodes button[aria-pressed="true"]{background:var(--k-on);color:var(--k-ondark)}
-body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .rwmodes button[aria-pressed="true"] :is(.std,.fun){color:var(--k-ondark)} body.astro:is([data-theme="console"],[data-theme="classic"]):not(.rail) .rwmodes button :is(.std,.fun){color:inherit}
-body.astro:is([data-theme="console"],[data-theme="classic"]) .dockbar{border-top-color:var(--k-deep2)}
 @media (prefers-reduced-motion:reduce){body.astro:is([data-theme="console"],[data-theme="classic"]) *{transition:none}}
 
 /* CLASSIC (2026-12-06): the Research Ledger's Classic theme, the original console colours: black ground, peach, gold, lavender and
@@ -1156,9 +1013,9 @@ body.astro[data-theme="classic"] button.act{color:#f3e9dc;background:#17152a}
 body.astro[data-theme="classic"] button.act.primary{background:#ff9966;color:#000;box-shadow:none}
 body.astro[data-theme="classic"] button.act.reset{background:#cc99cc;color:#000}
 body.astro[data-theme="classic"] button.act:hover:not(:disabled){background:#f3e9dc;color:#000}
-body.astro[data-theme="classic"] :is(.skinlevel button,.vp-row button:not(.vp-th),.db-btn){color:#f3e9dc;background:#17152a}
-body.astro[data-theme="classic"] :is(.skinlevel button,.vp-row button:not(.vp-th),.db-btn):hover:not(:disabled){background:#f3e9dc;color:#000}
-body.astro[data-theme="classic"] :is(.skinlevel button[aria-pressed="true"],.vp-row button[aria-pressed="true"],.db-btn[aria-pressed="true"],.db-btn[aria-expanded="true"]){background:#ffcc66;color:#000}
+body.astro[data-theme="classic"] :is(.skinlevel button,.db-btn){color:#f3e9dc;background:#17152a}
+body.astro[data-theme="classic"] :is(.skinlevel button,.db-btn):hover:not(:disabled){background:#f3e9dc;color:#000}
+body.astro[data-theme="classic"] :is(.skinlevel button[aria-pressed="true"],.db-btn[aria-pressed="true"],.db-btn[aria-expanded="true"]){background:#ffcc66;color:#000}
 body.astro[data-theme="classic"] .lesson>summary .num{background:#ff9966;color:#000}
 body.astro[data-theme="classic"].rail .menus::before,body.astro[data-theme="classic"].rail .menus::after{box-shadow:none;background:#cc99cc}
 body.astro[data-theme="classic"].rail .deck-btn{color:#000;box-shadow:none}
@@ -1171,9 +1028,6 @@ body.astro[data-theme="classic"].rail .tab-btn:hover:not([disabled]):not([aria-s
 body.astro[data-theme="classic"].rail .rwmodes button{color:#f3e9dc}
 body.astro[data-theme="classic"].rail .rwmodes button:hover:not([aria-pressed="true"]){background:#f3e9dc;color:#000}
 body.astro[data-theme="classic"].rail .deck-ext{color:#99ccff} body.astro[data-theme="classic"].rail .deck-ext:hover:not(:active){background:#f3e9dc;color:#000;border-color:#f3e9dc}
-body.astro[data-theme="classic"]:not(.rail) .deck-btn{color:#000;box-shadow:none} body.astro[data-theme="classic"]:not(.rail) .deck-btn .s{color:#000}
-body.astro[data-theme="classic"]:not(.rail) .deck-btn[aria-selected="true"]{background:#f3e9dc;color:#000} body.astro[data-theme="classic"]:not(.rail) .deck-btn[aria-selected="true"] :is(.t,.s){color:#000}
-body.astro[data-theme="classic"]:not(.rail) .tab-btn{color:#f3e9dc} body.astro[data-theme="classic"]:not(.rail) .rwmodes button{color:#f3e9dc}
 
 /* ==== THE RESEARCH LEDGER'S LOOK (2026-12-06): the rail, the masthead and the landing cards copied from the Spaced Research Ledger
    (assets/console.css + site.css) so the two sites read as one. Rail items: Antonio 600 14.4px, .08em, uppercase, right-aligned,
@@ -1197,7 +1051,6 @@ body.rail .masthead{display:flex;align-items:center;gap:10px;height:52px;padding
 body:not(.astro) .thm{display:none}
 :is(.thm button,#mh-tools .db-btn){font:600 11.84px/1 var(--f-disp,"Antonio",sans-serif);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:0;border-radius:999px;padding:8px 14px 7px;background:var(--panel-2);color:var(--muted);box-shadow:none}
 #mh-tools .db-btn{min-width:0;height:auto}
-.mh-tools .view-gear{padding:5px 10px} .mh-tools .view-gear svg{width:16px;height:16px;display:block}
 :is(.thm button,#mh-tools .db-btn):hover:not(:disabled){background:var(--ink);color:var(--ground)}
 .thm button[aria-pressed="true"],#mh-tools .db-btn[aria-expanded="true"]{background:#8ccfff;color:#01030a}
 body.astro[data-theme="classic"] :is(.thm button[aria-pressed="true"],#mh-tools .db-btn[aria-expanded="true"]){background:#ffcc66;color:#000}
@@ -1211,7 +1064,6 @@ body.astro[data-theme="console"] .mh-bar .mh-sg{background:#2a2f8c} body.astro[d
 body.astro[data-theme="classic"] .mh-bar .mh-el{background:#ff9966;box-shadow:none}
 body.astro[data-theme="classic"] .mh-bar .mh-sg{background:#cc99cc} body.astro[data-theme="classic"] .mh-bar .mh-sb{background:#ffcc66}
 /* the rail view: the title block and its buttons leave the rail (they are in the masthead now) */
-body.rail .dockbar{display:none}
 /* the rail view scrolls as one page, as on the Ledger: the menu stays put on the left, no pane or column scrolls on its own */
 html:has(body.rail){overflow:auto}
 body.rail{height:auto;overflow:visible}
@@ -1334,13 +1186,53 @@ body.astro[data-theme="classic"] #tab-home .card-ext .card-link{--lc:#cc99cc}
 /* Classroom lesson titles (2026-12-07): no number badge; the title is the same size as the tutorial's scene titles (.tab>h2) */
 .lesson>summary .num{display:none}
 body.astro:is([data-theme="console"],[data-theme="classic"]) .lesson>summary{font-size:clamp(26px,2.6vw,34px);line-height:1.05}
+
+/* ==== ONE LAYOUT (2026-12-10): the left menu is the only view; the gear and the old views are gone (deprecated/). ==== */
+/* the credit and the sources line close every page */
+body.rail>.wrap>.foot{display:block;max-width:72ch;margin:28px 0 0;font-size:13px;color:var(--muted)}
+body.rail>.wrap>.foot.credit{margin-top:48px;padding-top:14px;border-top:1px solid var(--line)}
+.mh-menu,.mh-where,.rail-foot,.layout-btn{display:none}
+.scrim[hidden]{display:none}
+.layout-btn{font:600 11.84px/1 var(--f-disp,"Antonio",sans-serif);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:1px solid var(--rl-line,var(--line));border-radius:999px;padding:8px 14px 7px;background:transparent;color:var(--rl-link,var(--sec))}
+.layout-btn:hover{background:var(--rl-on,var(--ink));color:var(--rl-ondark,var(--ground));border-color:var(--rl-on,var(--ink))}
+/* a phone showing the full website: one button back to the mobile version */
+body.phone-full .mh-mobile{display:inline-flex}
+
+/* ==== THE MOBILE VERSION (2026-12-10): body.phone. A top bar (☰ Menu, the section, ◂ ▸); the rail slides in from the left as a
+   drawer over a dimmed page and holds every menu, the Classroom's detail level, Blue / Classic and "Full website". ==== */
+body.phone{--rail-w:min(320px,86vw)}
+body.phone>.wrap{margin:0!important;padding:0 14px 32px!important;max-width:none}
+/* the top bar */
+body.phone .masthead{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;height:auto;margin:0 -14px 10px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:var(--ground);border-bottom:1px solid var(--line)}
+body.phone .mh-menu{display:inline-flex;align-items:center;flex:0 0 auto;font:600 13px/1 var(--f-disp,"Antonio",sans-serif);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:0;border-radius:999px 6px 6px 999px;min-height:42px;padding:0 16px;background:var(--rl-trim,#2a2f8c);color:#eef5ff}
+body.astro[data-theme="classic"].phone .mh-menu{background:#cc99cc;color:#000}
+body.phone .mh-menu[aria-expanded="true"]{background:var(--rl-on,#8ccfff);color:var(--rl-ondark,#021024)}
+body.phone .mh-where{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px/1.1 var(--f-disp,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--sec)}
+body.phone .mh-bar,body.phone #mh-theme,body.phone #mh-detail,body.phone .mh-mobile{display:none!important}
+body.phone .mh-tools{flex:0 0 auto;flex-wrap:nowrap}
+body.phone #mh-tools .db-btn{min-width:42px;min-height:42px;padding:0 12px;font-size:16px}
+/* the drawer */
+body.phone .dock{position:fixed;top:0;bottom:0;left:0!important;right:auto;width:var(--rail-w);z-index:50;display:flex;flex-direction:column;background:var(--ground)!important;box-shadow:12px 0 40px rgb(0 0 0 / .5);border-right:1px solid var(--line);
+  transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+body.phone.menu-open .dock{transform:none;visibility:visible;transition:transform .22s ease}
+body.phone .menus{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain}
+body.astro.rail.phone .menus .rwmodes{display:grid}
+body.phone .rail-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;order:100;padding:14px 0 4px}
+body.phone .rail-foot .thm button,body.phone .rail-foot .layout-btn{min-height:40px}
+body.phone .rail-foot .layout-btn{display:inline-flex;align-items:center}
+body.phone .menus .rwmodes button[hidden]{display:none}
+body.phone .scrim{position:fixed;inset:0;z-index:45;background:rgb(0 0 0 / .6)}
+body.phone.menu-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){body.phone .dock{transition:none}}
 </style>
 
 <div class="wrap">
 <script>window.__SITE = {"site": "all", "title": "PQC Wonderland", "label": "", "urls": {}}; document.body.dataset.site = "all";</script>
-<script>(function(){ var astro = true; try { astro = localStorage.getItem('rabbit-hole-skin') !== 'wonder'; } catch (e) {} if (astro) document.body.classList.add('astro');
-  try { var t = localStorage.getItem('rabbit-hole-theme'); if (t === 'light') t = 'dawn'; if (t === 'dark') t = 'terminal'; if (/^(console|classic|terminal|nebula|phosphor|glacier|paper|dawn)$/.test(t || '')){ document.body.dataset.theme = t; if (t === 'paper' || t === 'dawn') document.body.classList.add('light'); } } catch (e) {}
-  setTimeout(function(){ document.body.classList.add('astro-ready'); }, 2500); })();</script>
+<script>(function(){ var b = document.body; b.classList.add('astro', 'docked', 'rail'); b.dataset.view = 'rail';
+  try { var t = localStorage.getItem('rabbit-hole-theme'); b.dataset.theme = t === 'classic' ? 'classic' : 'console';
+    var small = matchMedia('(max-width: 640px), (max-height: 500px) and (max-width: 950px)').matches || document.documentElement.classList.contains('wide-vp');
+    if (small) b.classList.add(localStorage.getItem('pqc-layout') === 'full' ? 'phone-full' : 'phone'); } catch (e) { b.dataset.theme = 'console'; }
+  setTimeout(function(){ b.classList.add('astro-ready'); }, 2500); })();</script>
 <header>
   <div>
     <div class="eyebrow">PQC Wonderland ▸ post-quantum tutorial ▸ stardate 1865.07.04 ▸ <span id="realdate">2026-09-24</span></div>
@@ -1442,54 +1334,21 @@ body.astro:is([data-theme="console"],[data-theme="classic"]) .lesson>summary{fon
     </nav>
   </div>
 </div>
-</div>
-<div class="dockbar" id="dockbar">
-  <span class="db-brand">
-    <svg class="worm db-worm" viewBox="0 0 1404 100" role="img" aria-label="PQC Wonderland" preserveAspectRatio="xMinYMid meet"><g fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 0)" d="M11 89V11h31a22 22 0 0 1 0 44H11"/><path transform="translate(90 0)" d="M50 11a39 39 0 1 0 .1 0M60 60l26 26"/><path transform="translate(206 0)" d="M86 23A39 39 0 1 0 86 77"/><path transform="translate(368 0)" d="M11 11v56a22 22 0 0 0 44 0V37M55 37v30a22 22 0 0 0 44 0V11"/><path transform="translate(496 0)" d="M50 11a39 39 0 1 0 .1 0"/><path transform="translate(612 0)" d="M11 89V11h22a22 22 0 0 1 22 22v56"/><path transform="translate(706 0)" d="M11 89V11h25a39 39 0 0 1 0 78H11"/><path transform="translate(808 0)" d="M73 11H33a22 22 0 0 0-22 22v34a22 22 0 0 0 22 22h40M11 50h54"/><path transform="translate(908 0)" d="M11 89V11h31a22 22 0 0 1 0 44H11M44 55l31 34"/><path transform="translate(1010 0)" d="M11 11v56a22 22 0 0 0 22 22h40"/><path transform="translate(1108 0)" d="M11 89V50a39 39 0 0 1 78 0v39"/><path transform="translate(1224 0)" d="M11 89V11h22a22 22 0 0 1 22 22v56"/><path transform="translate(1318 0)" d="M11 89V11h25a39 39 0 0 1 0 78H11"/></g></svg><span class="db-site" id="db-site"></span>
-    <span class="db-eb">PQC Wonderland ▸ post-quantum tutorial</span><span class="db-cr">by <a href="https://github.com/RidleyDiSiena">Ridley DiSiena</a></span></span>
-  <span class="db-where" id="dock-where"></span>
-  <span class="db-cards" id="dock-cards"></span>
-  <span class="db-tools">
-    <button type="button" class="db-btn" id="dock-prev" aria-label="Previous" title="Previous (←)">◂</button>
-    <button type="button" class="db-btn" id="dock-next" aria-label="Next" title="Next (→)">▸</button>
-    <button type="button" class="db-btn db-theme" id="theme-btn" aria-label="Blue or Classic" title="Blue or Classic">Blue</button>
-    <button type="button" class="db-btn db-menu" id="dock-menu" aria-expanded="false" aria-controls="menus">☰ Menu</button>
-    <button type="button" class="db-btn view-gear" id="view-gear" aria-expanded="false" aria-controls="view-panel" aria-label="View and settings" title="View and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="10.3" y="1.2" width="3.4" height="5" rx="1"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(45 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(90 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(135 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(180 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(225 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(270 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="7"/></g><circle cx="12" cy="12" r="2.8" fill="var(--panel-2)"/></svg></button>
-  </span>
+<div class="rail-foot" id="rail-foot">
+  <span class="thm thm-pick" role="group" aria-label="Colours"><button type="button" data-t="console" aria-pressed="true">Blue</button><button type="button" data-t="classic" aria-pressed="false">Classic</button></span>
+  <button type="button" class="layout-btn" data-layout="full">Full website</button>
 </div>
 </div>
+</div>
+<div class="scrim" id="scrim" hidden></div>
 <div class="gl-pop" id="gl-pop" role="dialog" aria-labelledby="gl-pop-t" hidden><button type="button" class="gl-pop-x" aria-label="Close">✕</button><h4 id="gl-pop-t"></h4><p class="gl-pop-d"></p><a class="gl-pop-go" href="#glossary">Open in the glossary →</a></div>
-<div class="view-panel" id="view-panel" role="dialog" aria-label="View and settings" hidden>
-  <div class="vp-head"><span>View</span><button type="button" class="db-btn" id="view-close" aria-label="Close">✕</button></div>
-  <div class="vp-opts" role="radiogroup" aria-label="Layout">
-    <button type="button" class="vp-opt" role="radio" data-view="rail" aria-checked="true"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="1" width="16" height="42" rx="3" fill="currentColor"/><rect x="21" y="6" width="30" height="3" rx="1.5" fill="currentColor"/><rect x="21" y="12" width="18" height="27" rx="2" fill="currentColor" opacity=".35"/><rect x="42" y="12" width="17" height="27" rx="2" fill="currentColor" opacity=".6"/></svg><span class="n">Console</span><span class="d">The menus down the left side; the lesson takes the rest of the screen.</span></button>
-    <button type="button" class="vp-opt" role="radio" data-view="dock" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="5" width="18" height="3" rx="1.5" fill="currentColor"/><rect x="5" y="11" width="22" height="18" rx="2" fill="currentColor" opacity=".35"/><rect x="30" y="11" width="29" height="18" rx="2" fill="currentColor" opacity=".6"/><rect x="1" y="32" width="62" height="11" rx="0" fill="currentColor"/></svg><span class="n">Mission control</span><span class="d">One bar along the bottom holds every menu; the lesson fills the screen above it.</span></button>
-    <button type="button" class="vp-opt" role="radio" data-view="cards" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="5" width="18" height="3" rx="1.5" fill="currentColor"/><rect x="12" y="11" width="40" height="17" rx="3" fill="currentColor" opacity=".6"/><rect x="56" y="13" width="5" height="13" rx="2" fill="currentColor" opacity=".25"/><rect x="3" y="13" width="5" height="13" rx="2" fill="currentColor" opacity=".25"/><rect x="1" y="32" width="62" height="11" fill="currentColor"/></svg><span class="n">Flight cards</span><span class="d">One part of a lesson at a time: the idea, the demo, each board. Step with ◂ ▸ or the arrow keys.</span></button>
-    <button type="button" class="vp-opt" role="radio" data-view="hud" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="5" width="18" height="3" rx="1.5" fill="currentColor"/><rect x="5" y="11" width="54" height="23" rx="2" fill="currentColor" opacity=".4"/><rect x="1" y="37" width="62" height="6" fill="currentColor"/><path d="M29 33l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="n">Heads-up</span><span class="d">A slim bar; the menu slides up from it when you want it.</span></button>
-    <button type="button" class="vp-opt" role="radio" data-view="classic" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="5" width="26" height="4" rx="2" fill="currentColor"/><rect x="5" y="12" width="54" height="6" rx="2" fill="currentColor" opacity=".7"/><rect x="5" y="21" width="54" height="4" rx="2" fill="currentColor" opacity=".45"/><rect x="5" y="28" width="54" height="15" rx="2" fill="currentColor" opacity=".25"/></svg><span class="n">Classic</span><span class="d">Menus on top, the lesson scrolling below, as before.</span></button>
-  </div>
-  <p class="vp-phone">Phone layout: the scenes and lessons are under ☰ Menu, and ◂ ▸ step through them. Turn the phone sideways for wider boards. Pick a colour scheme below.</p>
-  <label class="vp-fit"><input type="checkbox" id="view-fit" checked> Fit the demo to the screen</label>
-  <div class="vp-row"><span class="lbl">Detail</span><button type="button" data-rwmode="b" aria-pressed="false">Simple</button><button type="button" data-rwmode="n" aria-pressed="false" hidden>Normal</button><button type="button" data-rwmode="a" aria-pressed="false">Advanced</button><button type="button" data-rwmode="x" aria-pressed="false" hidden>Expert</button></div>
-  <div class="vp-row vp-theme"><span class="lbl">Theme</span>
-    <div class="vp-themes" role="radiogroup" aria-label="Theme">
-      <button type="button" class="vp-th" role="radio" data-theme="console" aria-checked="true" style="--a:#01030a;--b:#3d7fe6;--c:#8ccfff;--d:#3a3aa6"><i></i><span>Console blue<small>dark · backlit blues</small></span></button>
-      <button type="button" class="vp-th" role="radio" data-theme="classic" aria-checked="false" style="--a:#000;--b:#ff9966;--c:#ffcc66;--d:#cc99cc"><i></i><span>Classic<small>dark · peach, gold, lavender</small></span></button>
-      <button type="button" class="vp-th" role="radio" data-theme="terminal" aria-checked="false" style="--a:#07090d;--b:#5cc98e;--c:#58b9c9;--d:#9c8ae0"><i></i><span>Terminal<small>dark · grey, green, cyan</small></span></button>
-      <button type="button" class="vp-th" role="radio" data-theme="nebula" aria-checked="false" style="--a:#0a0614;--b:#b596ff;--c:#ee8fd3;--d:#6fd7ea"><i></i><span>Nebula<small>dark · purple, pink</small></span></button>
-      <button type="button" class="vp-th" role="radio" data-theme="phosphor" aria-checked="false" style="--a:#030806;--b:#3dff8a;--c:#45e3d6;--d:#b8ff5c"><i></i><span>Phosphor<small>dark · terminal green</small></span></button>
-      <button type="button" class="vp-th" role="radio" data-theme="glacier" aria-checked="false" style="--a:#060b16;--b:#5b8dff;--c:#8fc6ff;--d:#4fd8ff"><i></i><span>Glacier<small>dark · blue, light blue</small></span></button>
-      <button type="button" class="vp-th" role="radio" data-theme="paper" aria-checked="false" style="--a:#d8d4cb;--b:#0b3d91;--c:#fc3d21;--d:#0e7c86"><i></i><span>Paper<small>light · warm grey</small></span></button>
-      <button type="button" class="vp-th" role="radio" data-theme="dawn" aria-checked="false" style="--a:#ccd2db;--b:#1c67e3;--c:#0a86a0;--d:#5d55d6"><i></i><span>Dawn<small>light · cool grey</small></span></button>
-    </div></div>
-  <div class="vp-row"><span class="lbl">Look</span><button type="button" class="vp-skin" data-skin="astro" aria-pressed="false">PQC Wonderland</button><button type="button" class="vp-skin" data-skin="wonder" aria-pressed="false">Down the Rabbit Hole</button></div>
-  <p class="vp-credit">Created by <strong>Ridley DiSiena</strong> · <a href="https://github.com/RidleyDiSiena">github.com/RidleyDiSiena</a> · <a href="https://ridleydisiena.github.io/spaced-research-ledger/">Spaced Research Ledger</a> · <a href="credits.html">Credits &amp; sources</a></p>
-</div>
 
 <!-- ============================ MASTHEAD (rail view): the Research Ledger's ============================ -->
 <div class="masthead" id="masthead">
+  <button type="button" class="mh-menu" id="mh-menu" aria-expanded="false" aria-controls="dock">☰ Menu</button>
+  <span class="mh-where" id="mh-where"></span>
   <div class="mh-bar" aria-hidden="true"><span class="mh-el"></span><span class="mh-sb"></span><span class="mh-sg"></span></div>
-  <span class="mh-tools" id="mh-tools"><span class="thm mh-detail" id="mh-detail" role="group" aria-label="Detail"><span class="lbl">Detail</span><button type="button" data-rwmode="b" aria-pressed="false">Simple</button><button type="button" data-rwmode="n" aria-pressed="false" hidden>Normal</button><button type="button" data-rwmode="a" aria-pressed="true">Advanced</button><button type="button" data-rwmode="x" aria-pressed="false" hidden>Expert</button></span><span class="thm" id="mh-theme" role="group" aria-label="Theme"><button type="button" data-t="console" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span></span>
+  <span class="mh-tools" id="mh-tools"><span class="thm mh-detail" id="mh-detail" role="group" aria-label="Detail"><span class="lbl">Detail</span><button type="button" data-rwmode="b" aria-pressed="false">Simple</button><button type="button" data-rwmode="n" aria-pressed="false" hidden>Normal</button><button type="button" data-rwmode="a" aria-pressed="true">Advanced</button><button type="button" data-rwmode="x" aria-pressed="false" hidden>Expert</button></span><span class="thm thm-pick" id="mh-theme" role="group" aria-label="Colours"><button type="button" data-t="console" aria-pressed="true" title="Console blue (default)">Blue</button><button type="button" data-t="classic" aria-pressed="false" title="Classic console colours">Classic</button></span><span class="db-tools"><button type="button" class="db-btn" id="dock-prev" aria-label="Previous" title="Previous (←)">◂</button><button type="button" class="db-btn" id="dock-next" aria-label="Next" title="Next (→)">▸</button></span><button type="button" class="layout-btn mh-mobile" data-layout="mobile">Mobile version</button></span>
 </div>
 
 <!-- ============================ HOME: the landing page ============================ -->
@@ -6043,120 +5902,63 @@ function showTab(hash, push=true){
   viewSync();
 }
 // views:begin
-// ---------- the page's layouts (Ridley, 2026-10-23; overhauled 2026-10-24): the menus and the branding in a bar, the lesson's title on
-// top, and in a docked view the page itself never scrolls: the open tab is a pane (--tab-h), a lesson's body (--lb-h) scrolls under its
-// title, and on a wide screen its two columns scroll on their own. Five views, picked under the gear and stored as rabbit-hole-view:
-//   rail     'Console' (the default, Ridley 2026-10-24): the menus down the left side, the brand and the tools at the top of the rail
-//   dock     'Mission control': one bar along the bottom holds the sections, the lessons or scenes, the depth and the tools
-//   cards    'Flight cards': the bottom bar; one part of a lesson (the idea, the demo, a board) on screen at a time, ◂ ▸ to step
-//   hud      'Heads-up': a slim bar (where you are, ◂ ▸, Menu, the gear); the menus slide up from it as a drawer
-//   classic  the page as it was: the menus on top, the lesson scrolling below; the gear floats bottom right
-// 'Fit the demo' (rabbit-hole-fit) sizes an open demo's picture to the room its pane has, at most about half the screen tall; the
-// lesson around it stays full size (Ridley: the demo fits on the screen, not the whole page).
-const VIEWS = ['dock', 'rail', 'cards', 'hud', 'classic'], VIEW_KEY = 'rabbit-hole-view', FIT_KEY = 'rabbit-hole-fit', VIEW_MIN = 180;   // the smallest picture, px tall
+// ---------- the layout (2026-12-10): ONE view, the left menu (the Research Ledger's rail), in Blue or Classic. The old views
+// (Mission control, Flight cards, Heads-up, Classic layout) and the gear that picked them are retired: their code is kept, not
+// loaded, in deprecated/. On a phone (or any narrow window) the same rail becomes a drawer behind a ☰ Menu button in a top bar;
+// there a "Full website" button switches to the desktop layout (zoomed out on a phone), and "Mobile version" switches back.
+// The full-website choice is stored as pqc-layout = full; desktop visitors never see either button.
 const SITE = window.__SITE || null;
-const VIEW = { pick: 'rail', fit: true, ready: false, card: 0, cards: [], host: null, raf: 0 };   // Console (the left menu) is the default (Ridley, 2026-10-24; again 2026-12-04)
-try { let v = localStorage.getItem(VIEW_KEY);   // once: undo ca36983's brief move of the left menu (rail) to Mission control (dock)
-  if (localStorage.getItem(VIEW_KEY + '-v2') && !localStorage.getItem(VIEW_KEY + '-v3') && v === 'dock'){ v = 'rail'; localStorage.setItem(VIEW_KEY, v); } localStorage.setItem(VIEW_KEY + '-v3', '1'); if (VIEWS.includes(v)) VIEW.pick = v; VIEW.fit = localStorage.getItem(FIT_KEY) !== 'off'; } catch (e) {}
-const viewEff = () => ['home', 'tutorial', 'classroom', 'tls', 'weaknesses', 'reference', 'kids'].includes(document.body.dataset.sec) && !document.body.classList.contains('matrix') ? (document.body.classList.contains('phone') ? 'hud' : VIEW.pick) : 'classic';
-const viewSpread = v => v !== 'classic' && innerWidth >= (v === 'rail' ? 1240 : 1100);
+const VIEW = { pick: 'rail', fit: true, ready: false, raf: 0 };
+const viewEff = () => 'rail';
+const viewSpread = () => innerWidth >= 1240;
 const paneTab = () => document.querySelector('.wrap > .tab:not([hidden])');
-// two columns: the words on the left, the demo, the boards and the bench on the right; every block keeps its order within its
-// column (the astronaut skin's `.lbody > p:nth-of-type(n)` selectors also match inside `.lbody > .lcol`)
+// two columns on a wide screen: the words on the left, the demo, the boards and the bench on the right; every block keeps its
+// order within its column (the astronaut skin's `.lbody > p:nth-of-type(n)` selectors also match inside `.lbody > .lcol`)
 function spreadOn(lb){ if (lb._orig) return; lb._orig = [...lb.children]; const L = document.createElement('div'), R = document.createElement('div');
   L.className = 'lcol lcol-l'; R.className = 'lcol lcol-r'; for (const c of lb._orig) (c.matches('.demo, .board, .bench') ? R : L).appendChild(c); lb.append(L, R); lb.classList.add('spread'); }
 function spreadOff(lb){ if (!lb._orig) return; lb._orig.forEach(c => lb.appendChild(c)); lb.querySelectorAll(':scope > .lcol').forEach(e => e.remove()); lb._orig = null; lb.classList.remove('spread', 'one-col'); }
-const lbBlocks = lb => lb._orig || [...lb.children];
-// the cards of what is open: a lesson's blocks grouped as the idea (its words), the demo, each board with its key, its Try-this
-// list and the words after it, and the Expert's bench; a scene's blocks up to its stage, then each panel below
-function cardsOf(host){ host.querySelectorAll('.card-off').forEach(e => e.classList.remove('card-off'));
-  const items = (host.classList.contains('lbody') ? lbBlocks(host) : [...host.children]).filter(e => getComputedStyle(e).display !== 'none');
-  const cards = [{ name: 'The idea', els: [] }]; let cur = cards[0], tryEl = null;
-  if (!host.classList.contains('lbody')){ cards[0].name = 'The scene'; let big = false;
-    for (const e of items){ const isBig = e.matches('.stage, .wall, .tri, .sizes, .board, section, .table3');
-      if (isBig && big){ cur = { name: (e.querySelector('h3, h4') || {}).textContent || 'More', els: [] }; cards.push(cur); } if (isBig) big = true; cur.els.push(e); }
-    return cards.filter(c => c.els.length); }
-  for (const e of items){
-    if (e.matches('.demo')){ cur = { name: 'Watch it work', els: [e], solo: true }; cards.push(cur); }
-    else if (e.matches('.bench')){ cur = { name: "Expert's bench", els: [e], solo: true }; cards.push(cur); }
-    else if (e.matches('.try')) tryEl = e;
-    else if (e.matches('.key')){ cur = { name: 'The board', els: [e], key: true }; cards.push(cur); }
-    else if (e.matches('.board')){ if (!(cur.key && !cur.board)){ cur = { name: 'The board', els: [] }; cards.push(cur); } cur.els.push(e); cur.board = true; if (tryEl){ cur.els.push(tryEl); tryEl = null; } }
-    else (cur.solo ? cards[0] : cur).els.push(e); }
-  if (tryEl) cards[cards.length - 1].els.push(tryEl);
-  const out = cards.filter(c => c.els.length), nb = out.filter(c => c.board).length; let k = 0;
-  out.forEach(c => { if (c.board && nb > 1) c.name = `Board ${++k} of ${nb}`; }); return out; }
-function viewHost(){ if (document.body.dataset.sec === 'home' || document.body.dataset.sec === 'weaknesses' || document.body.dataset.sec === 'reference' || document.body.dataset.sec === 'kids') return null;   // the reference shelf and the kids' pages read as one page, not flight cards
-  if (document.body.dataset.sec === 'classroom') return $(lesson) && $(lesson).querySelector('.lbody'); return paneTab(); }
-// back to the top of whatever scrolls: the page, the open pane, a lesson's body and its columns
+// back to the top of the page
 function viewTop(){ scrollTo(0, 0); const t = paneTab(); if (t){ t.scrollTop = 0; t.querySelectorAll('.lbody, .lcol').forEach(e => { e.scrollTop = 0; }); } }
-function cardShow(k){ const C = VIEW.cards; if (!C.length) return; VIEW.card = Math.max(0, Math.min(C.length - 1, k)); const on = new Set(C[VIEW.card].els);
-  C.forEach(c => c.els.forEach(e => { e.classList.toggle('card-off', !on.has(e)); e.classList.toggle('card-in', on.has(e)); }));
-  const host = VIEW.host; if (host && host.classList.contains('spread')){ const cols = [...host.querySelectorAll(':scope > .lcol')], busy = cols.map(c => [...c.children].some(e => on.has(e)));
-    host.classList.toggle('one-col', busy.filter(Boolean).length < 2); cols.forEach((c, i) => c.classList.toggle('idle', !busy[i])); }
-  $('dock-cards').innerHTML = C.length > 1 ? C.map((c, i) => `<button type="button" aria-label="${escHtml(c.name)}" title="${escHtml(c.name)}"${i === VIEW.card ? ' aria-current="true"' : ''} data-card="${i}"></button>`).join('') + `<span class="cn">${escHtml(C[VIEW.card].name)}</span>` : '';
-  viewButtons(); viewTop(); viewFit(); }
-function cardsBuild(v){ const host = viewHost();
-  if (v !== 'cards' || !host){ document.querySelectorAll('.card-off').forEach(e => e.classList.remove('card-off')); document.querySelectorAll('.lbody.one-col').forEach(l => l.classList.remove('one-col'));
-    document.querySelectorAll('.lcol.idle').forEach(c => c.classList.remove('idle')); VIEW.cards = []; VIEW.host = null; $('dock-cards').innerHTML = ''; return; }
-  const same = host === VIEW.host; VIEW.host = host; VIEW.cards = cardsOf(host); cardShow(same ? VIEW.card : 0); }
-// where you are, for the heads-up bar; the ◂ ▸ buttons go card by card, then lesson by lesson (or scene by scene)
+// the ◂ ▸ buttons go scene by scene (or lesson by lesson) within the open section
 function viewSteps(){ const sec = document.body.dataset.sec;
   if (sec === 'classroom') return LESSONS.map(id => ({ go: () => showTab('reeling/' + lessonKey(id)), on: id === lesson }));
   return [...document.querySelectorAll(`#sec-${sec} .tab-btn[data-tab]`)].filter(b => !b.closest('[hidden]')).map(b => ({ go: () => showTab(b.dataset.tab), on: b.getAttribute('aria-selected') === 'true' })); }
-function viewButtons(){ const s = viewSteps(), i = s.findIndex(x => x.on), cards = viewEff() === 'cards' ? VIEW.cards.length : 0;
-  $('dock-prev').disabled = i <= 0 && !(cards && VIEW.card > 0); $('dock-next').disabled = i >= s.length - 1 && !(cards && VIEW.card < cards - 1); }
-function viewStep(d){ const v = viewEff();
-  if (v === 'cards' && VIEW.cards.length){ const k = VIEW.card + d; if (k >= 0 && k < VIEW.cards.length) return cardShow(k); }
-  const s = viewSteps(), i = s.findIndex(x => x.on) + d; if (!s[i]) return; s[i].go(); if (v === 'cards' && d < 0) cardShow(VIEW.cards.length - 1); viewTop(); }
-function whereSync(){ const sec = document.querySelector('.deck-btn[aria-selected="true"] .t'), sel = document.querySelector(document.body.dataset.sec === 'classroom' ? '.tab-btn[data-lesson][aria-selected="true"]' : `#sec-${document.body.dataset.sec} .tab-btn[data-tab][aria-selected="true"]`);
+function viewButtons(){ const s = viewSteps(), i = s.findIndex(x => x.on); $('dock-prev').disabled = i <= 0; $('dock-next').disabled = i < 0 || i >= s.length - 1; }
+function viewStep(d){ const s = viewSteps(), i = s.findIndex(x => x.on) + d; if (!s[i]) return; s[i].go(); viewTop(); }
+function whereSync(){ const sel = document.querySelector(document.body.dataset.sec === 'classroom' ? '.tab-btn[data-lesson][aria-selected="true"]' : `#sec-${document.body.dataset.sec} .tab-btn[data-tab][aria-selected="true"]`);
   const part = sel ? [...sel.querySelectorAll('.std, .fun')].map(e => e.textContent.trim()).filter(Boolean).join(' · ') : '';
-  $('dock-where').textContent = '';   // the section name is already in the menu; the scene's name is the subtitle in the pane
+  // the phone's top bar names the open section
+  const sec = document.querySelector('.deck-btn[aria-selected="true"] .t'); if ($('mh-where')) $('mh-where').textContent = sec ? sec.textContent.trim() : '';
   // the scene's subtitle (e.g. "FIPS 203 · ML-KEM · Key encapsulation") sits under the open scene's title, in the pane
   document.querySelectorAll('.pane-sub').forEach(e => e.remove());
   const open = document.querySelector('section.tab:not([hidden])'), h2 = open && open.querySelector(':scope > h2');
   if (h2 && part && document.body.dataset.sec !== 'classroom'){ const ps = document.createElement('p'); ps.className = 'pane-sub'; ps.textContent = part; h2.after(ps); }
   document.querySelectorAll('.tab-btn[data-lesson], .tab-btn[data-tab]').forEach(b => { b.title = [...b.querySelectorAll('.std, .fun')].map(e => e.textContent.trim()).join(' · '); }); }
-// the bar's height (the rail takes no height) and the panes: the open tab gets the room under its top edge, a lesson's body the
-// room under its title; the page never scrolls, the panes do
-function dockMeasure(){ const b = document.body, h = $('dock').getBoundingClientRect().height; b.style.setProperty('--dock-h', (b.classList.contains('docked') && !b.classList.contains('rail') ? h : 0) + 'px'); }
-function viewPanes(){ const b = document.body, st = b.style, tab = paneTab();
-  if (!b.classList.contains('docked') || !tab){ st.removeProperty('--tab-h'); st.removeProperty('--lb-h'); return; }
-  const low = innerHeight - (parseFloat(st.getPropertyValue('--dock-h')) || 0);
-  st.setProperty('--tab-h', Math.max(200, Math.floor(low - tab.getBoundingClientRect().top)) + 'px');
-  const lb = tab.querySelector('.lesson:not([hidden]) > .lbody'); if (lb) st.setProperty('--lb-h', Math.max(160, Math.floor(low - lb.getBoundingClientRect().top)) + 'px'); else st.removeProperty('--lb-h'); }
-// fit: each open demo's picture gets the height its pane has left once its words and buttons are counted, never growing while it
-// stays open (a step with more words would otherwise make the picture jump)
+// the page scrolls as one page, so the panes take no measured height
+function viewPanes(){ const st = document.body.style; st.removeProperty('--tab-h'); st.removeProperty('--lb-h'); }
+// fit: each open demo's picture is at most about half the screen tall, never growing while it stays open (a step with more words
+// would otherwise make the picture jump)
 function viewFit(){ cancelAnimationFrame(VIEW.raf); VIEW.raf = requestAnimationFrame(() => { viewPanes();
-  const on = VIEW.ready && viewEff() !== 'classic' && VIEW.fit && innerWidth > 560;
+  const on = VIEW.ready && VIEW.fit && innerWidth > 560;
   document.querySelectorAll('.demo').forEach(d => { const svg = d.querySelector('.dm-stage svg'), body = d.querySelector('.dm-body');
     if (!on || !svg || !body || body.hidden || !d.offsetParent){ d.style.removeProperty('--dm-svg-h'); d._fitH = 0; return; }
-    const pane = d.closest('.lcol, .lbody, .tab'), room = pane ? pane.clientHeight : innerHeight, rest = d.getBoundingClientRect().height - svg.getBoundingClientRect().height;
-    const h = Math.max(VIEW_MIN, Math.min(innerHeight * 0.46, room - 24 - rest));   // fits, and no bigger than it needs
+    const rest = d.getBoundingClientRect().height - svg.getBoundingClientRect().height;
+    const h = Math.max(180, Math.min(innerHeight * 0.46, innerHeight - 24 - rest));
     d._fitH = d._fitH ? Math.min(d._fitH, h) : h; d.style.setProperty('--dm-svg-h', Math.floor(d._fitH) + 'px'); }); }); }
-// a demo just opened: fit it, then bring all of it on screen in its pane if it is not already
+// a demo just opened: fit it, then bring all of it on screen if it is not already
 function viewDemo(d){ if (!VIEW.ready || !d) return; d._fitH = 0; viewFit(); requestAnimationFrame(() => requestAnimationFrame(() => {
-  if (!document.body.classList.contains('docked') || !VIEW.fit) return; const pane = d.closest('.lcol, .lbody, .tab'); if (!pane) return;
-  const r = d.getBoundingClientRect(), p = pane.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) pane.scrollBy({ top: r.top - p.top - 8, behavior: 'smooth' }); })); }
-function drawer(open){ $('dock').classList.toggle('open', open); $('dock-menu').setAttribute('aria-expanded', String(open)); }
-function viewPanel(open){ $('view-panel').hidden = !open; $('view-gear').setAttribute('aria-expanded', String(open)); if (open) drawer(false); }
-function viewSync(){ if (!VIEW.ready) return; const v = viewEff(), b = document.body;
-  b.dataset.view = v; b.classList.toggle('docked', v !== 'classic'); b.classList.toggle('dockrow', v === 'dock' || v === 'cards'); b.classList.toggle('hud', v === 'hud'); b.classList.toggle('rail', v === 'rail');
-  document.querySelectorAll('.vp-opt').forEach(o => o.setAttribute('aria-checked', String(o.dataset.view === VIEW.pick))); $('view-fit').checked = VIEW.fit;
-  document.querySelectorAll('.vp-skin').forEach(o => o.setAttribute('aria-pressed', String((o.dataset.skin === 'astro') === b.classList.contains('astro'))));
-  const sp = viewSpread(v); document.querySelectorAll('#tab-reeling .lesson:not(#rw-lx) > .lbody').forEach(lb => sp ? spreadOn(lb) : spreadOff(lb));
-  { const tools = document.querySelector('.db-tools'), to = v === 'rail' ? $('mh-tools') : $('dockbar'); if (tools && to && tools.parentNode !== to) to.appendChild(tools); }   // rail: the tools sit in the masthead, as on the Research Ledger
-  if (v !== 'hud') drawer(false); dockMeasure(); cardsBuild(v); whereSync(); viewButtons(); viewFit(); requestAnimationFrame(rwRedraw); }
-function viewSet(pick){ if (!VIEWS.includes(pick)) return; VIEW.pick = pick; try { localStorage.setItem(VIEW_KEY, pick); } catch (e) {}
-  if (viewEff() !== pick && pick !== 'classic') showTab(SITE_HOME); else viewSync(); viewTop(); }
+  const r = d.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollBy({ top: r.top - 72, behavior: 'smooth' }); })); }
+// the phone's menu drawer
+function drawer(open){ const b = document.body; open = !!open && b.classList.contains('phone'); b.classList.toggle('menu-open', open);
+  $('mh-menu').setAttribute('aria-expanded', String(open)); $('scrim').hidden = !open; if (open) $('menus').scrollTop = 0; }
+function viewSync(){ if (!VIEW.ready) return; const b = document.body;
+  b.dataset.view = 'rail'; b.classList.add('docked', 'rail');
+  const sp = viewSpread(); document.querySelectorAll('#tab-reeling .lesson:not(#rw-lx) > .lbody').forEach(lb => sp ? spreadOn(lb) : spreadOff(lb));
+  whereSync(); viewButtons(); viewFit(); requestAnimationFrame(rwRedraw); }
+const viewSet = () => viewSync();   // kept for scripts: there is one view
 $('dock-prev').addEventListener('click', () => viewStep(-1)); $('dock-next').addEventListener('click', () => viewStep(1));
-$('dock-cards').addEventListener('click', ev => { const b = ev.target.closest('[data-card]'); if (b) cardShow(+b.dataset.card); });
-$('dock-menu').addEventListener('click', () => drawer(!$('dock').classList.contains('open')));
-$('view-gear').addEventListener('click', () => viewPanel($('view-panel').hidden)); $('view-close').addEventListener('click', () => viewPanel(false));
-document.querySelectorAll('.vp-opt').forEach(o => o.addEventListener('click', () => viewSet(o.dataset.view)));
-$('view-fit').addEventListener('change', e => { VIEW.fit = e.target.checked; try { localStorage.setItem(FIT_KEY, VIEW.fit ? 'on' : 'off'); } catch (er) {} viewFit(); });
-document.querySelectorAll('.vp-skin').forEach(o => o.addEventListener('click', async () => { if (window.__rabbitHole && window.__rabbitHole.skin) await window.__rabbitHole.skin.set(o.dataset.skin === 'astro'); viewSync(); }));
-document.querySelectorAll('.more-btn[data-sec]').forEach(o => o.addEventListener('click', () => { viewPanel(false); showTab(o.dataset.sec); viewTop(); }));
+$('mh-menu').addEventListener('click', () => drawer(!document.body.classList.contains('menu-open')));
+$('scrim').addEventListener('click', () => drawer(false));
 // the section deck, the scene tabs and the lesson tabs: each click goes through showTab, which also rewrites the link
 document.querySelectorAll('.deck-btn[data-sec]').forEach(o => o.addEventListener('click', () => { showTab(o.dataset.sec); viewTop(); }));
 document.querySelectorAll('.tab-btn[data-tab]').forEach(o => o.addEventListener('click', () => { showTab(o.dataset.tab); viewTop(); }));
@@ -6283,46 +6085,28 @@ $('gl-pop').addEventListener('click', ev => { if (ev.target.closest('a[href^="#g
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') glPopClose(true); });
 addEventListener('scroll', ev => { if (!ev.target.closest || !ev.target.closest('#gl-pop')) glPopClose(false); }, true);
 addEventListener('resize', () => glPopClose(false)); addEventListener('hashchange', () => glPopClose(false));
-$('menus').addEventListener('click', ev => { if (ev.target.closest('.tab-btn')) drawer(false); });
-document.addEventListener('click', ev => { if (!$('view-panel').hidden && !ev.target.closest('#view-panel, #view-gear')) viewPanel(false);
-  if ($('dock').classList.contains('open') && !ev.target.closest('#dock')) drawer(false); });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape'){ viewPanel(false); drawer(false); return; }
-  if (!document.body.classList.contains('docked') || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || !['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+// on the phone, picking a page in the drawer closes it (a section button only opens its sub-menu)
+$('menus').addEventListener('click', ev => { if (ev.target.closest('.tab-btn, .deck-home, .deck-ext')) drawer(false); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape'){ drawer(false); return; }
+  if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || !['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
   const a = document.activeElement; if (a && (a.closest('input, select, textarea, [contenteditable], canvas') || a.isContentEditable)) return;
   ev.preventDefault(); viewStep(ev.key === 'ArrowLeft' ? -1 : 1); });
-// refit when the bar changes size or the screen does (a new size starts each demo's fit afresh)
-const viewRO = new ResizeObserver(() => { dockMeasure(); viewFit(); });
-viewRO.observe($('dock'));
-let viewW = innerWidth; addEventListener('resize', () => { document.querySelectorAll('.demo').forEach(d => { d._fitH = 0; });
-  if (viewSpread(VIEW.pick) !== viewSpread.last || Math.abs(innerWidth - viewW) > 40){ viewW = innerWidth; viewSync(); } else viewFit(); viewSpread.last = viewSpread(VIEW.pick); });
-viewSpread.last = viewSpread(VIEW.pick);
+// a new screen size starts each demo's fit afresh; crossing the two-column width re-lays the lessons
+addEventListener('resize', () => { document.querySelectorAll('.demo').forEach(d => { d._fitH = 0; });
+  if (viewSpread() !== viewSpread.last){ viewSpread.last = viewSpread(); viewSync(); } else viewFit(); });
+viewSpread.last = viewSpread();
 new MutationObserver(() => viewSync()).observe($('tab-reeling'), { attributes: true, attributeFilter: ['data-mode'] });
-// the space skin's themes (2026-10-24): four dark (terminal, nebula, phosphor, glacier) and two light (paper, dawn), picked under
-// the gear and stored as rabbit-hole-theme; the bar's ☾/☀ flips between the last dark and the last light one (rabbit-hole-theme-dark,
-// -light). Old values: 'light' was the first light theme (now paper), 'dark' the terminal.
-const THEMES = { console: 'dark', classic: 'dark', terminal: 'dark', nebula: 'dark', phosphor: 'dark', glacier: 'dark', paper: 'light', dawn: 'light' }, THEME_KEY = 'rabbit-hole-theme';
-const THEME = { pick: 'console', dark: 'console', light: 'dawn' };   // Console blue is the default since 2026-12-04 (PQC-Card's look)
-   // the light/dark switch's light side is Dawn (Ridley, 2026-10-31)
-try { let t = localStorage.getItem(THEME_KEY); if (t === 'light') t = 'dawn'; if (THEMES[t]) THEME.pick = t; const d = localStorage.getItem(THEME_KEY + '-dark'), l = localStorage.getItem(THEME_KEY + '-light');
-  // once: the switch used to save Paper as everyone's light side; move that to Dawn unless Paper is what is on screen now (a real pick)
-  let lt = l; if (!localStorage.getItem(THEME_KEY + '-v2')){ if (lt === 'paper' && THEME.pick !== 'paper'){ lt = 'dawn'; localStorage.setItem(THEME_KEY + '-light', 'dawn'); } localStorage.setItem(THEME_KEY + '-v2', '1'); }
-  // once (2026-12-04): Terminal was the default; a visitor still on it moves to Console blue, the new default
-  if (!localStorage.getItem(THEME_KEY + '-v3')){ if (THEME.pick === 'terminal'){ THEME.pick = 'console'; localStorage.setItem(THEME_KEY, 'console'); } if (d === 'terminal'){ localStorage.setItem(THEME_KEY + '-dark', 'console'); } localStorage.setItem(THEME_KEY + '-v3', '1'); }
-  { const d2 = localStorage.getItem(THEME_KEY + '-dark'); if (THEMES[d2] === 'dark') THEME.dark = d2; } if (THEMES[lt] === 'light') THEME.light = lt; THEME[THEMES[THEME.pick]] = THEME.pick; } catch (e) {}
-function themeSync(){ const b = document.body, light = THEMES[THEME.pick] === 'light'; b.dataset.theme = THEME.pick; b.classList.toggle('light', light);
-  // the bar's button flips Blue (Console blue) and Classic (the Research Ledger's Classic: peach, gold, lavender), as on the Research Ledger and PQC-Card; the gear still has every theme
-  const t = $('theme-btn'); if (t){ const blue = THEME.pick === 'console', nm = blue ? 'Blue' : THEME.pick === 'classic' ? 'Classic' : THEME.pick[0].toUpperCase() + THEME.pick.slice(1); t.textContent = nm; t.setAttribute('aria-pressed', String(!blue)); t.title = blue ? 'Blue; click for Classic' : nm + '; click for Blue'; }
-  document.querySelectorAll('.vp-th').forEach(o => o.setAttribute('aria-checked', String(o.dataset.theme === THEME.pick)));
-  document.querySelectorAll('#mh-theme [data-t]').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.t === THEME.pick))); }
-function themeSet(name){ if (name === 'light' || name === true) name = THEME.light; if (name === 'dark' || name === false) name = THEME.dark; if (!THEMES[name]) return;
-  THEME.pick = name; THEME[THEMES[name]] = name; try { localStorage.setItem(THEME_KEY, name); localStorage.setItem(THEME_KEY + '-' + THEMES[name], name); } catch (e) {}
+// two colour schemes (2026-12-10): Blue (console, the default) and Classic, the Research Ledger's pair, stored as rabbit-hole-theme.
+// A visitor who had picked one of the retired themes (terminal, nebula, phosphor, glacier, paper, dawn) gets Blue.
+const THEMES = ['console', 'classic'], THEME_KEY = 'rabbit-hole-theme';
+const THEME = { pick: 'console' };
+try { const t = localStorage.getItem(THEME_KEY); if (THEMES.includes(t)) THEME.pick = t; else if (t) localStorage.setItem(THEME_KEY, 'console'); } catch (e) {}
+function themeSync(){ const b = document.body; b.dataset.theme = THEME.pick; b.classList.remove('light');
+  document.querySelectorAll('.thm-pick [data-t]').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.t === THEME.pick))); }
+function themeSet(name){ if (!THEMES.includes(name)) return; THEME.pick = name; try { localStorage.setItem(THEME_KEY, name); } catch (e) {}
   themeSync(); requestAnimationFrame(rwRedraw); if (VIEW.ready && document.fonts) document.fonts.ready.then(() => viewSync()); }
-if ($('mh-theme')) $('mh-theme').addEventListener('click', ev => { const b = ev.target.closest('[data-t]'); if (b) themeSet(b.dataset.t); });
-if ($('theme-btn')) $('theme-btn').addEventListener('click', () => themeSet(THEME.pick === 'console' ? 'classic' : 'console'));
-document.querySelectorAll('.vp-th').forEach(b => b.addEventListener('click', () => themeSet(b.dataset.theme))); themeSync();
-// a site build: the brand names the page and the gear's 'More demos' is not needed (the deck has the three pages);
-// the Look row keeps both skin buttons
-if (SITE){ const s = $('db-site'); if (s) s.textContent = SITE.label || ''; const more = document.querySelector('.vp-more'); if (more) more.hidden = true; }
+document.querySelectorAll('.thm-pick').forEach(g => g.addEventListener('click', ev => { const b = ev.target.closest('[data-t]'); if (b) themeSet(b.dataset.t); }));
+themeSync();
 VIEW.ready = true;
 // views:end
 window.addEventListener('hashchange', () => showTab(location.hash.slice(1), false));
@@ -6332,7 +6116,7 @@ if (window.__SITE && window.__SITE.site !== 'all'){ const first = String(initial
   if (s0 && s0 !== window.__SITE.site){ if (location.hash && window.__SITE.urls[s0] && !FRAMED) location.replace(window.__SITE.urls[s0] + location.hash); initial = ''; } else if (!s0) initial = ''; }
 tpDriver.reset(); dmDriver.reset(); wyDriver.reset(); ttDriver.reset(); pwDriver.reset(); bpDriver.reset(); hqDriver.reset(); sqDriver.reset(); ghDriver.reset(); qaDriver.reset(); drawWall();
 try { $('realdate').textContent = new Date().toISOString().slice(0, 10); $('pqsrc').textContent = 'bundled'; } catch (e) {}
-window.__rabbitHole = { PQ, last: LAST, drivers: { tp: tpDriver, dm: dmDriver, wy: wyDriver, tt: ttDriver, pw: pwDriver, bp: bpDriver, hq: hqDriver, rw: rwDriver, sq: sqDriver, gh: ghDriver, qa: qaDriver }, demos: { DEMOS, open: dmOpen, go: dmGo, close: dmClose, state: dmState, rng: dmRng }, theme: { set: themeSet, get: () => THEME.pick, all: () => Object.keys(THEMES) }, site: { go: siteGo, framed: FRAMED }, view: { set: viewSet, get: () => VIEW.pick, step: viewStep, card: k => cardShow(k), cards: () => VIEW.cards.map(c => c.name), demoH: L => parseFloat(($('rw-demo' + L) || { style: { getPropertyValue: () => '' } }).style.getPropertyValue('--dm-svg-h')) || 0, fit: on => { VIEW.fit = !!on; viewFit(); } } }; showTab(initial || SITE_HOME, false);
+window.__rabbitHole = { PQ, last: LAST, drivers: { tp: tpDriver, dm: dmDriver, wy: wyDriver, tt: ttDriver, pw: pwDriver, bp: bpDriver, hq: hqDriver, rw: rwDriver, sq: sqDriver, gh: ghDriver, qa: qaDriver }, demos: { DEMOS, open: dmOpen, go: dmGo, close: dmClose, state: dmState, rng: dmRng }, theme: { set: themeSet, get: () => THEME.pick, all: () => [...THEMES] }, site: { go: siteGo, framed: FRAMED }, view: { set: viewSet, get: () => 'rail', step: viewStep, layout: () => document.body.classList.contains('phone') ? 'mobile' : 'full', demoH: L => parseFloat(($('rw-demo' + L) || { style: { getPropertyValue: () => '' } }).style.getPropertyValue('--dm-svg-h')) || 0, fit: on => { VIEW.fit = !!on; viewFit(); } } }; showTab(initial || SITE_HOME, false);
 
 // ============================ PQC WONDERLAND: the astronaut skin (the lite edition's second skin) ============================
 // Ridley, 2026-10-02: the same page without the lore, light, in a modern flat palette (the red worm only on the title), astronauts for people, Alice and Bob
@@ -6381,19 +6165,26 @@ document.querySelectorAll('#skin-level button').forEach(b => b.addEventListener(
 new MutationObserver(() => { skinSyncLevel(); if (SKIN.on && SKIN.dict) skinApply(); }).observe($('tab-reeling'), { attributes: true, attributeFilter: ['data-mode'] });
 $('skin-switch').addEventListener('click', () => skinSet(!document.body.classList.contains('astro')));
 window.__rabbitHole.skin = { set: skinSet, get: () => SKIN.on, level: skinLevel, refresh: () => { if (SKIN.on) skinApply(); }, ready: () => SKIN.ready };
-let skin0 = 'astro'; try { skin0 = localStorage.getItem(SKIN_KEY) || skin0; } catch (e) {}
-skinSet(skin0 !== 'wonder', false);   // same rule as the boot script: anything but 'wonder' is the space skin
-// ---------- phones (Ridley, 2026-10-31): a narrow screen, or a short one held sideways, gets one layout, the heads-up bar, in the
-// space skin (without overwriting the skin saved for other screens), with the colour schemes under the gear. body.phone and
-// body.phone-land drive the CSS; turning the phone re-measures.
+skinSet(true, false);   // always the space skin (2026-12-10: the Look choice went with the gear); the self-checks may still call skin.set(false)
+// ---------- the mobile version (2026-12-10): a narrow screen, or a short one held sideways, gets body.phone: the rail is a drawer
+// under ☰ Menu, the top bar holds Menu, where you are and ◂ ▸, and the drawer's foot holds Blue / Classic and "Full website".
+// "Full website" (pqc-layout = full) shows the desktop layout; on a phone the boot script widens the viewport to 1280px so it looks
+// as it does on a computer, zoomed out. "Mobile version" then sits in the masthead. Neither button shows on a computer screen.
 const PHONE_MQ = matchMedia('(max-width: 640px), (max-height: 500px) and (max-width: 950px)');
-function phoneSync(){ const b = document.body, on = PHONE_MQ.matches, was = b.classList.contains('phone');
-  b.classList.toggle('phone', on); b.classList.toggle('phone-land', on && innerWidth > innerHeight);
+const LAYOUT_KEY = 'pqc-layout';
+const layoutFull = () => { try { return localStorage.getItem(LAYOUT_KEY) === 'full'; } catch (e) { return false; } };
+const smallScreen = () => PHONE_MQ.matches || document.documentElement.classList.contains('wide-vp');
+function phoneSync(){ const b = document.body, small = smallScreen(), on = small && !layoutFull(), was = b.classList.contains('phone');
+  b.classList.toggle('phone', on); b.classList.toggle('phone-full', small && !on);
   if (on && !SKIN.on) skinSet(true, false);
-  else if (!on && was){ let s0 = 'astro'; try { s0 = localStorage.getItem(SKIN_KEY) || s0; } catch (e) {} if ((s0 !== 'wonder') !== SKIN.on) skinSet(s0 !== 'wonder', false); }
-  if (on !== was){ viewPanel(false); drawer(false); }
+  if (on !== was) drawer(false);
   themeSync(); viewSync(); }
+function layoutSet(full){ try { if (full) localStorage.setItem(LAYOUT_KEY, 'full'); else localStorage.removeItem(LAYOUT_KEY); } catch (e) {}
+  // a phone's zoomed-out desktop view needs the page to load with the wider viewport: reload, keeping the place
+  const phoneDevice = Math.min(screen.width, screen.height) <= 500;
+  if (phoneDevice && full !== document.documentElement.classList.contains('wide-vp')){ location.reload(); return; }
+  phoneSync(); viewTop(); }
+document.querySelectorAll('[data-layout]').forEach(o => o.addEventListener('click', () => layoutSet(o.dataset.layout === 'full')));
 PHONE_MQ.addEventListener('change', phoneSync); addEventListener('orientationchange', () => setTimeout(phoneSync, 120));
-addEventListener('resize', () => { const b = document.body; if (b.classList.contains('phone')) b.classList.toggle('phone-land', innerWidth > innerHeight); });
 phoneSync();
 </script>

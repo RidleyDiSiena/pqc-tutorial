@@ -1,0 +1,225 @@
+/* ======== JS: views machinery (views:begin to the deck click handlers) ======== */
+// views:begin
+// ---------- the page's layouts (Ridley, 2026-10-23; overhauled 2026-10-24): the menus and the branding in a bar, the lesson's title on
+// top, and in a docked view the page itself never scrolls: the open tab is a pane (--tab-h), a lesson's body (--lb-h) scrolls under its
+// title, and on a wide screen its two columns scroll on their own. Five views, picked under the gear and stored as rabbit-hole-view:
+//   rail     'Console' (the default, Ridley 2026-10-24): the menus down the left side, the brand and the tools at the top of the rail
+//   dock     'Mission control': one bar along the bottom holds the sections, the lessons or scenes, the depth and the tools
+//   cards    'Flight cards': the bottom bar; one part of a lesson (the idea, the demo, a board) on screen at a time, ◂ ▸ to step
+//   hud      'Heads-up': a slim bar (where you are, ◂ ▸, Menu, the gear); the menus slide up from it as a drawer
+//   classic  the page as it was: the menus on top, the lesson scrolling below; the gear floats bottom right
+// 'Fit the demo' (rabbit-hole-fit) sizes an open demo's picture to the room its pane has, at most about half the screen tall; the
+// lesson around it stays full size (Ridley: the demo fits on the screen, not the whole page).
+const VIEWS = ['dock', 'rail', 'cards', 'hud', 'classic'], VIEW_KEY = 'rabbit-hole-view', FIT_KEY = 'rabbit-hole-fit', VIEW_MIN = 180;   // the smallest picture, px tall
+const SITE = window.__SITE || null;
+const VIEW = { pick: 'rail', fit: true, ready: false, card: 0, cards: [], host: null, raf: 0 };   // Console (the left menu) is the default (Ridley, 2026-10-24; again 2026-12-04)
+try { let v = localStorage.getItem(VIEW_KEY);   // once: undo ca36983's brief move of the left menu (rail) to Mission control (dock)
+  if (localStorage.getItem(VIEW_KEY + '-v2') && !localStorage.getItem(VIEW_KEY + '-v3') && v === 'dock'){ v = 'rail'; localStorage.setItem(VIEW_KEY, v); } localStorage.setItem(VIEW_KEY + '-v3', '1'); if (VIEWS.includes(v)) VIEW.pick = v; VIEW.fit = localStorage.getItem(FIT_KEY) !== 'off'; } catch (e) {}
+const viewEff = () => ['home', 'tutorial', 'classroom', 'tls', 'weaknesses', 'reference', 'kids'].includes(document.body.dataset.sec) && !document.body.classList.contains('matrix') ? (document.body.classList.contains('phone') ? 'hud' : VIEW.pick) : 'classic';
+const viewSpread = v => v !== 'classic' && innerWidth >= (v === 'rail' ? 1240 : 1100);
+const paneTab = () => document.querySelector('.wrap > .tab:not([hidden])');
+// two columns: the words on the left, the demo, the boards and the bench on the right; every block keeps its order within its
+// column (the astronaut skin's `.lbody > p:nth-of-type(n)` selectors also match inside `.lbody > .lcol`)
+function spreadOn(lb){ if (lb._orig) return; lb._orig = [...lb.children]; const L = document.createElement('div'), R = document.createElement('div');
+  L.className = 'lcol lcol-l'; R.className = 'lcol lcol-r'; for (const c of lb._orig) (c.matches('.demo, .board, .bench') ? R : L).appendChild(c); lb.append(L, R); lb.classList.add('spread'); }
+function spreadOff(lb){ if (!lb._orig) return; lb._orig.forEach(c => lb.appendChild(c)); lb.querySelectorAll(':scope > .lcol').forEach(e => e.remove()); lb._orig = null; lb.classList.remove('spread', 'one-col'); }
+const lbBlocks = lb => lb._orig || [...lb.children];
+// the cards of what is open: a lesson's blocks grouped as the idea (its words), the demo, each board with its key, its Try-this
+// list and the words after it, and the Expert's bench; a scene's blocks up to its stage, then each panel below
+function cardsOf(host){ host.querySelectorAll('.card-off').forEach(e => e.classList.remove('card-off'));
+  const items = (host.classList.contains('lbody') ? lbBlocks(host) : [...host.children]).filter(e => getComputedStyle(e).display !== 'none');
+  const cards = [{ name: 'The idea', els: [] }]; let cur = cards[0], tryEl = null;
+  if (!host.classList.contains('lbody')){ cards[0].name = 'The scene'; let big = false;
+    for (const e of items){ const isBig = e.matches('.stage, .wall, .tri, .sizes, .board, section, .table3');
+      if (isBig && big){ cur = { name: (e.querySelector('h3, h4') || {}).textContent || 'More', els: [] }; cards.push(cur); } if (isBig) big = true; cur.els.push(e); }
+    return cards.filter(c => c.els.length); }
+  for (const e of items){
+    if (e.matches('.demo')){ cur = { name: 'Watch it work', els: [e], solo: true }; cards.push(cur); }
+    else if (e.matches('.bench')){ cur = { name: "Expert's bench", els: [e], solo: true }; cards.push(cur); }
+    else if (e.matches('.try')) tryEl = e;
+    else if (e.matches('.key')){ cur = { name: 'The board', els: [e], key: true }; cards.push(cur); }
+    else if (e.matches('.board')){ if (!(cur.key && !cur.board)){ cur = { name: 'The board', els: [] }; cards.push(cur); } cur.els.push(e); cur.board = true; if (tryEl){ cur.els.push(tryEl); tryEl = null; } }
+    else (cur.solo ? cards[0] : cur).els.push(e); }
+  if (tryEl) cards[cards.length - 1].els.push(tryEl);
+  const out = cards.filter(c => c.els.length), nb = out.filter(c => c.board).length; let k = 0;
+  out.forEach(c => { if (c.board && nb > 1) c.name = `Board ${++k} of ${nb}`; }); return out; }
+function viewHost(){ if (document.body.dataset.sec === 'home' || document.body.dataset.sec === 'weaknesses' || document.body.dataset.sec === 'reference' || document.body.dataset.sec === 'kids') return null;   // the reference shelf and the kids' pages read as one page, not flight cards
+  if (document.body.dataset.sec === 'classroom') return $(lesson) && $(lesson).querySelector('.lbody'); return paneTab(); }
+// back to the top of whatever scrolls: the page, the open pane, a lesson's body and its columns
+function viewTop(){ scrollTo(0, 0); const t = paneTab(); if (t){ t.scrollTop = 0; t.querySelectorAll('.lbody, .lcol').forEach(e => { e.scrollTop = 0; }); } }
+function cardShow(k){ const C = VIEW.cards; if (!C.length) return; VIEW.card = Math.max(0, Math.min(C.length - 1, k)); const on = new Set(C[VIEW.card].els);
+  C.forEach(c => c.els.forEach(e => { e.classList.toggle('card-off', !on.has(e)); e.classList.toggle('card-in', on.has(e)); }));
+  const host = VIEW.host; if (host && host.classList.contains('spread')){ const cols = [...host.querySelectorAll(':scope > .lcol')], busy = cols.map(c => [...c.children].some(e => on.has(e)));
+    host.classList.toggle('one-col', busy.filter(Boolean).length < 2); cols.forEach((c, i) => c.classList.toggle('idle', !busy[i])); }
+  $('dock-cards').innerHTML = C.length > 1 ? C.map((c, i) => `<button type="button" aria-label="${escHtml(c.name)}" title="${escHtml(c.name)}"${i === VIEW.card ? ' aria-current="true"' : ''} data-card="${i}"></button>`).join('') + `<span class="cn">${escHtml(C[VIEW.card].name)}</span>` : '';
+  viewButtons(); viewTop(); viewFit(); }
+function cardsBuild(v){ const host = viewHost();
+  if (v !== 'cards' || !host){ document.querySelectorAll('.card-off').forEach(e => e.classList.remove('card-off')); document.querySelectorAll('.lbody.one-col').forEach(l => l.classList.remove('one-col'));
+    document.querySelectorAll('.lcol.idle').forEach(c => c.classList.remove('idle')); VIEW.cards = []; VIEW.host = null; $('dock-cards').innerHTML = ''; return; }
+  const same = host === VIEW.host; VIEW.host = host; VIEW.cards = cardsOf(host); cardShow(same ? VIEW.card : 0); }
+// where you are, for the heads-up bar; the ◂ ▸ buttons go card by card, then lesson by lesson (or scene by scene)
+function viewSteps(){ const sec = document.body.dataset.sec;
+  if (sec === 'classroom') return LESSONS.map(id => ({ go: () => showTab('reeling/' + lessonKey(id)), on: id === lesson }));
+  return [...document.querySelectorAll(`#sec-${sec} .tab-btn[data-tab]`)].filter(b => !b.closest('[hidden]')).map(b => ({ go: () => showTab(b.dataset.tab), on: b.getAttribute('aria-selected') === 'true' })); }
+function viewButtons(){ const s = viewSteps(), i = s.findIndex(x => x.on), cards = viewEff() === 'cards' ? VIEW.cards.length : 0;
+  $('dock-prev').disabled = i <= 0 && !(cards && VIEW.card > 0); $('dock-next').disabled = i >= s.length - 1 && !(cards && VIEW.card < cards - 1); }
+function viewStep(d){ const v = viewEff();
+  if (v === 'cards' && VIEW.cards.length){ const k = VIEW.card + d; if (k >= 0 && k < VIEW.cards.length) return cardShow(k); }
+  const s = viewSteps(), i = s.findIndex(x => x.on) + d; if (!s[i]) return; s[i].go(); if (v === 'cards' && d < 0) cardShow(VIEW.cards.length - 1); viewTop(); }
+function whereSync(){ const sec = document.querySelector('.deck-btn[aria-selected="true"] .t'), sel = document.querySelector(document.body.dataset.sec === 'classroom' ? '.tab-btn[data-lesson][aria-selected="true"]' : `#sec-${document.body.dataset.sec} .tab-btn[data-tab][aria-selected="true"]`);
+  const part = sel ? [...sel.querySelectorAll('.std, .fun')].map(e => e.textContent.trim()).filter(Boolean).join(' · ') : '';
+  $('dock-where').textContent = '';   // the section name is already in the menu; the scene's name is the subtitle in the pane
+  // the scene's subtitle (e.g. "FIPS 203 · ML-KEM · Key encapsulation") sits under the open scene's title, in the pane
+  document.querySelectorAll('.pane-sub').forEach(e => e.remove());
+  const open = document.querySelector('section.tab:not([hidden])'), h2 = open && open.querySelector(':scope > h2');
+  if (h2 && part && document.body.dataset.sec !== 'classroom'){ const ps = document.createElement('p'); ps.className = 'pane-sub'; ps.textContent = part; h2.after(ps); }
+  document.querySelectorAll('.tab-btn[data-lesson], .tab-btn[data-tab]').forEach(b => { b.title = [...b.querySelectorAll('.std, .fun')].map(e => e.textContent.trim()).join(' · '); }); }
+// the bar's height (the rail takes no height) and the panes: the open tab gets the room under its top edge, a lesson's body the
+// room under its title; the page never scrolls, the panes do
+function dockMeasure(){ const b = document.body, h = $('dock').getBoundingClientRect().height; b.style.setProperty('--dock-h', (b.classList.contains('docked') && !b.classList.contains('rail') ? h : 0) + 'px'); }
+function viewPanes(){ const b = document.body, st = b.style, tab = paneTab();
+  if (!b.classList.contains('docked') || !tab){ st.removeProperty('--tab-h'); st.removeProperty('--lb-h'); return; }
+  const low = innerHeight - (parseFloat(st.getPropertyValue('--dock-h')) || 0);
+  st.setProperty('--tab-h', Math.max(200, Math.floor(low - tab.getBoundingClientRect().top)) + 'px');
+  const lb = tab.querySelector('.lesson:not([hidden]) > .lbody'); if (lb) st.setProperty('--lb-h', Math.max(160, Math.floor(low - lb.getBoundingClientRect().top)) + 'px'); else st.removeProperty('--lb-h'); }
+// fit: each open demo's picture gets the height its pane has left once its words and buttons are counted, never growing while it
+// stays open (a step with more words would otherwise make the picture jump)
+function viewFit(){ cancelAnimationFrame(VIEW.raf); VIEW.raf = requestAnimationFrame(() => { viewPanes();
+  const on = VIEW.ready && viewEff() !== 'classic' && VIEW.fit && innerWidth > 560;
+  document.querySelectorAll('.demo').forEach(d => { const svg = d.querySelector('.dm-stage svg'), body = d.querySelector('.dm-body');
+    if (!on || !svg || !body || body.hidden || !d.offsetParent){ d.style.removeProperty('--dm-svg-h'); d._fitH = 0; return; }
+    const pane = d.closest('.lcol, .lbody, .tab'), room = pane ? pane.clientHeight : innerHeight, rest = d.getBoundingClientRect().height - svg.getBoundingClientRect().height;
+    const h = Math.max(VIEW_MIN, Math.min(innerHeight * 0.46, room - 24 - rest));   // fits, and no bigger than it needs
+    d._fitH = d._fitH ? Math.min(d._fitH, h) : h; d.style.setProperty('--dm-svg-h', Math.floor(d._fitH) + 'px'); }); }); }
+// a demo just opened: fit it, then bring all of it on screen in its pane if it is not already
+function viewDemo(d){ if (!VIEW.ready || !d) return; d._fitH = 0; viewFit(); requestAnimationFrame(() => requestAnimationFrame(() => {
+  if (!document.body.classList.contains('docked') || !VIEW.fit) return; const pane = d.closest('.lcol, .lbody, .tab'); if (!pane) return;
+  const r = d.getBoundingClientRect(), p = pane.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) pane.scrollBy({ top: r.top - p.top - 8, behavior: 'smooth' }); })); }
+function drawer(open){ $('dock').classList.toggle('open', open); $('dock-menu').setAttribute('aria-expanded', String(open)); }
+function viewPanel(open){ $('view-panel').hidden = !open; $('view-gear').setAttribute('aria-expanded', String(open)); if (open) drawer(false); }
+function viewSync(){ if (!VIEW.ready) return; const v = viewEff(), b = document.body;
+  b.dataset.view = v; b.classList.toggle('docked', v !== 'classic'); b.classList.toggle('dockrow', v === 'dock' || v === 'cards'); b.classList.toggle('hud', v === 'hud'); b.classList.toggle('rail', v === 'rail');
+  document.querySelectorAll('.vp-opt').forEach(o => o.setAttribute('aria-checked', String(o.dataset.view === VIEW.pick))); $('view-fit').checked = VIEW.fit;
+  document.querySelectorAll('.vp-skin').forEach(o => o.setAttribute('aria-pressed', String((o.dataset.skin === 'astro') === b.classList.contains('astro'))));
+  const sp = viewSpread(v); document.querySelectorAll('#tab-reeling .lesson:not(#rw-lx) > .lbody').forEach(lb => sp ? spreadOn(lb) : spreadOff(lb));
+  { const tools = document.querySelector('.db-tools'), to = v === 'rail' ? $('mh-tools') : $('dockbar'); if (tools && to && tools.parentNode !== to) to.appendChild(tools); }   // rail: the tools sit in the masthead, as on the Research Ledger
+  if (v !== 'hud') drawer(false); dockMeasure(); cardsBuild(v); whereSync(); viewButtons(); viewFit(); requestAnimationFrame(rwRedraw); }
+function viewSet(pick){ if (!VIEWS.includes(pick)) return; VIEW.pick = pick; try { localStorage.setItem(VIEW_KEY, pick); } catch (e) {}
+  if (viewEff() !== pick && pick !== 'classic') showTab(SITE_HOME); else viewSync(); viewTop(); }
+$('dock-prev').addEventListener('click', () => viewStep(-1)); $('dock-next').addEventListener('click', () => viewStep(1));
+$('dock-cards').addEventListener('click', ev => { const b = ev.target.closest('[data-card]'); if (b) cardShow(+b.dataset.card); });
+$('dock-menu').addEventListener('click', () => drawer(!$('dock').classList.contains('open')));
+$('view-gear').addEventListener('click', () => viewPanel($('view-panel').hidden)); $('view-close').addEventListener('click', () => viewPanel(false));
+document.querySelectorAll('.vp-opt').forEach(o => o.addEventListener('click', () => viewSet(o.dataset.view)));
+$('view-fit').addEventListener('change', e => { VIEW.fit = e.target.checked; try { localStorage.setItem(FIT_KEY, VIEW.fit ? 'on' : 'off'); } catch (er) {} viewFit(); });
+document.querySelectorAll('.vp-skin').forEach(o => o.addEventListener('click', async () => { if (window.__rabbitHole && window.__rabbitHole.skin) await window.__rabbitHole.skin.set(o.dataset.skin === 'astro'); viewSync(); }));
+document.querySelectorAll('.more-btn[data-sec]').forEach(o => o.addEventListener('click', () => { viewPanel(false); showTab(o.dataset.sec); viewTop(); }));
+
+
+/* ======== JS: drawer, gear, keys, resize ======== */
+$('menus').addEventListener('click', ev => { if (ev.target.closest('.tab-btn')) drawer(false); });
+document.addEventListener('click', ev => { if (!$('view-panel').hidden && !ev.target.closest('#view-panel, #view-gear')) viewPanel(false);
+  if ($('dock').classList.contains('open') && !ev.target.closest('#dock')) drawer(false); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape'){ viewPanel(false); drawer(false); return; }
+  if (!document.body.classList.contains('docked') || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || !['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+  const a = document.activeElement; if (a && (a.closest('input, select, textarea, [contenteditable], canvas') || a.isContentEditable)) return;
+  ev.preventDefault(); viewStep(ev.key === 'ArrowLeft' ? -1 : 1); });
+// refit when the bar changes size or the screen does (a new size starts each demo's fit afresh)
+const viewRO = new ResizeObserver(() => { dockMeasure(); viewFit(); });
+viewRO.observe($('dock'));
+let viewW = innerWidth; addEventListener('resize', () => { document.querySelectorAll('.demo').forEach(d => { d._fitH = 0; });
+  if (viewSpread(VIEW.pick) !== viewSpread.last || Math.abs(innerWidth - viewW) > 40){ viewW = innerWidth; viewSync(); } else viewFit(); viewSpread.last = viewSpread(VIEW.pick); });
+viewSpread.last = viewSpread(VIEW.pick);
+new MutationObserver(() => viewSync()).observe($('tab-reeling'), { attributes: true, attributeFilter: ['data-mode'] });
+
+/* ======== JS: the eight themes and the gear's theme picker ======== */
+// the space skin's themes (2026-10-24): four dark (terminal, nebula, phosphor, glacier) and two light (paper, dawn), picked under
+// the gear and stored as rabbit-hole-theme; the bar's ☾/☀ flips between the last dark and the last light one (rabbit-hole-theme-dark,
+// -light). Old values: 'light' was the first light theme (now paper), 'dark' the terminal.
+const THEMES = { console: 'dark', classic: 'dark', terminal: 'dark', nebula: 'dark', phosphor: 'dark', glacier: 'dark', paper: 'light', dawn: 'light' }, THEME_KEY = 'rabbit-hole-theme';
+const THEME = { pick: 'console', dark: 'console', light: 'dawn' };   // Console blue is the default since 2026-12-04 (PQC-Card's look)
+   // the light/dark switch's light side is Dawn (Ridley, 2026-10-31)
+try { let t = localStorage.getItem(THEME_KEY); if (t === 'light') t = 'dawn'; if (THEMES[t]) THEME.pick = t; const d = localStorage.getItem(THEME_KEY + '-dark'), l = localStorage.getItem(THEME_KEY + '-light');
+  // once: the switch used to save Paper as everyone's light side; move that to Dawn unless Paper is what is on screen now (a real pick)
+  let lt = l; if (!localStorage.getItem(THEME_KEY + '-v2')){ if (lt === 'paper' && THEME.pick !== 'paper'){ lt = 'dawn'; localStorage.setItem(THEME_KEY + '-light', 'dawn'); } localStorage.setItem(THEME_KEY + '-v2', '1'); }
+  // once (2026-12-04): Terminal was the default; a visitor still on it moves to Console blue, the new default
+  if (!localStorage.getItem(THEME_KEY + '-v3')){ if (THEME.pick === 'terminal'){ THEME.pick = 'console'; localStorage.setItem(THEME_KEY, 'console'); } if (d === 'terminal'){ localStorage.setItem(THEME_KEY + '-dark', 'console'); } localStorage.setItem(THEME_KEY + '-v3', '1'); }
+  { const d2 = localStorage.getItem(THEME_KEY + '-dark'); if (THEMES[d2] === 'dark') THEME.dark = d2; } if (THEMES[lt] === 'light') THEME.light = lt; THEME[THEMES[THEME.pick]] = THEME.pick; } catch (e) {}
+function themeSync(){ const b = document.body, light = THEMES[THEME.pick] === 'light'; b.dataset.theme = THEME.pick; b.classList.toggle('light', light);
+  // the bar's button flips Blue (Console blue) and Classic (the Research Ledger's Classic: peach, gold, lavender), as on the Research Ledger and PQC-Card; the gear still has every theme
+  const t = $('theme-btn'); if (t){ const blue = THEME.pick === 'console', nm = blue ? 'Blue' : THEME.pick === 'classic' ? 'Classic' : THEME.pick[0].toUpperCase() + THEME.pick.slice(1); t.textContent = nm; t.setAttribute('aria-pressed', String(!blue)); t.title = blue ? 'Blue; click for Classic' : nm + '; click for Blue'; }
+  document.querySelectorAll('.vp-th').forEach(o => o.setAttribute('aria-checked', String(o.dataset.theme === THEME.pick)));
+  document.querySelectorAll('#mh-theme [data-t]').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.t === THEME.pick))); }
+function themeSet(name){ if (name === 'light' || name === true) name = THEME.light; if (name === 'dark' || name === false) name = THEME.dark; if (!THEMES[name]) return;
+  THEME.pick = name; THEME[THEMES[name]] = name; try { localStorage.setItem(THEME_KEY, name); localStorage.setItem(THEME_KEY + '-' + THEMES[name], name); } catch (e) {}
+  themeSync(); requestAnimationFrame(rwRedraw); if (VIEW.ready && document.fonts) document.fonts.ready.then(() => viewSync()); }
+if ($('mh-theme')) $('mh-theme').addEventListener('click', ev => { const b = ev.target.closest('[data-t]'); if (b) themeSet(b.dataset.t); });
+if ($('theme-btn')) $('theme-btn').addEventListener('click', () => themeSet(THEME.pick === 'console' ? 'classic' : 'console'));
+document.querySelectorAll('.vp-th').forEach(b => b.addEventListener('click', () => themeSet(b.dataset.theme))); themeSync();
+// a site build: the brand names the page and the gear's 'More demos' is not needed (the deck has the three pages);
+// the Look row keeps both skin buttons
+if (SITE){ const s = $('db-site'); if (s) s.textContent = SITE.label || ''; const more = document.querySelector('.vp-more'); if (more) more.hidden = true; }
+
+
+/* ======== JS: phones on the heads-up view ======== */
+// ---------- phones (Ridley, 2026-10-31): a narrow screen, or a short one held sideways, gets one layout, the heads-up bar, in the
+// space skin (without overwriting the skin saved for other screens), with the colour schemes under the gear. body.phone and
+// body.phone-land drive the CSS; turning the phone re-measures.
+const PHONE_MQ = matchMedia('(max-width: 640px), (max-height: 500px) and (max-width: 950px)');
+function phoneSync(){ const b = document.body, on = PHONE_MQ.matches, was = b.classList.contains('phone');
+  b.classList.toggle('phone', on); b.classList.toggle('phone-land', on && innerWidth > innerHeight);
+  if (on && !SKIN.on) skinSet(true, false);
+  else if (!on && was){ let s0 = 'astro'; try { s0 = localStorage.getItem(SKIN_KEY) || s0; } catch (e) {} if ((s0 !== 'wonder') !== SKIN.on) skinSet(s0 !== 'wonder', false); }
+  if (on !== was){ viewPanel(false); drawer(false); }
+  themeSync(); viewSync(); }
+PHONE_MQ.addEventListener('change', phoneSync); addEventListener('orientationchange', () => setTimeout(phoneSync, 120));
+addEventListener('resize', () => { const b = document.body; if (b.classList.contains('phone')) b.classList.toggle('phone-land', innerWidth > innerHeight); });
+phoneSync();
+
+
+/* ======== HTML: the bottom bar (brand, where, cards, tools, gear) ======== */
+<div class="dockbar" id="dockbar">
+  <span class="db-brand">
+    <svg class="worm db-worm" viewBox="0 0 1404 100" role="img" aria-label="PQC Wonderland" preserveAspectRatio="xMinYMid meet"><g fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 0)" d="M11 89V11h31a22 22 0 0 1 0 44H11"/><path transform="translate(90 0)" d="M50 11a39 39 0 1 0 .1 0M60 60l26 26"/><path transform="translate(206 0)" d="M86 23A39 39 0 1 0 86 77"/><path transform="translate(368 0)" d="M11 11v56a22 22 0 0 0 44 0V37M55 37v30a22 22 0 0 0 44 0V11"/><path transform="translate(496 0)" d="M50 11a39 39 0 1 0 .1 0"/><path transform="translate(612 0)" d="M11 89V11h22a22 22 0 0 1 22 22v56"/><path transform="translate(706 0)" d="M11 89V11h25a39 39 0 0 1 0 78H11"/><path transform="translate(808 0)" d="M73 11H33a22 22 0 0 0-22 22v34a22 22 0 0 0 22 22h40M11 50h54"/><path transform="translate(908 0)" d="M11 89V11h31a22 22 0 0 1 0 44H11M44 55l31 34"/><path transform="translate(1010 0)" d="M11 11v56a22 22 0 0 0 22 22h40"/><path transform="translate(1108 0)" d="M11 89V50a39 39 0 0 1 78 0v39"/><path transform="translate(1224 0)" d="M11 89V11h22a22 22 0 0 1 22 22v56"/><path transform="translate(1318 0)" d="M11 89V11h25a39 39 0 0 1 0 78H11"/></g></svg><span class="db-site" id="db-site"></span>
+    <span class="db-eb">PQC Wonderland ▸ post-quantum tutorial</span><span class="db-cr">by <a href="https://github.com/RidleyDiSiena">Ridley DiSiena</a></span></span>
+  <span class="db-where" id="dock-where"></span>
+  <span class="db-cards" id="dock-cards"></span>
+  <span class="db-tools">
+    <button type="button" class="db-btn" id="dock-prev" aria-label="Previous" title="Previous (←)">◂</button>
+    <button type="button" class="db-btn" id="dock-next" aria-label="Next" title="Next (→)">▸</button>
+    <button type="button" class="db-btn db-theme" id="theme-btn" aria-label="Blue or Classic" title="Blue or Classic">Blue</button>
+    <button type="button" class="db-btn db-menu" id="dock-menu" aria-expanded="false" aria-controls="menus">☰ Menu</button>
+    <button type="button" class="db-btn view-gear" id="view-gear" aria-expanded="false" aria-controls="view-panel" aria-label="View and settings" title="View and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="10.3" y="1.2" width="3.4" height="5" rx="1"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(45 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(90 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(135 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(180 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(225 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(270 12 12)"/><rect x="10.3" y="1.2" width="3.4" height="5" rx="1" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="7"/></g><circle cx="12" cy="12" r="2.8" fill="var(--panel-2)"/></svg></button>
+  </span>
+</div>
+
+
+/* ======== HTML: the gear's panel (views, fit, detail, eight themes, look, credit) ======== */
+<div class="view-panel" id="view-panel" role="dialog" aria-label="View and settings" hidden>
+  <div class="vp-head"><span>View</span><button type="button" class="db-btn" id="view-close" aria-label="Close">✕</button></div>
+  <div class="vp-opts" role="radiogroup" aria-label="Layout">
+    <button type="button" class="vp-opt" role="radio" data-view="rail" aria-checked="true"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="1" width="16" height="42" rx="3" fill="currentColor"/><rect x="21" y="6" width="30" height="3" rx="1.5" fill="currentColor"/><rect x="21" y="12" width="18" height="27" rx="2" fill="currentColor" opacity=".35"/><rect x="42" y="12" width="17" height="27" rx="2" fill="currentColor" opacity=".6"/></svg><span class="n">Console</span><span class="d">The menus down the left side; the lesson takes the rest of the screen.</span></button>
+    <button type="button" class="vp-opt" role="radio" data-view="dock" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="5" width="18" height="3" rx="1.5" fill="currentColor"/><rect x="5" y="11" width="22" height="18" rx="2" fill="currentColor" opacity=".35"/><rect x="30" y="11" width="29" height="18" rx="2" fill="currentColor" opacity=".6"/><rect x="1" y="32" width="62" height="11" rx="0" fill="currentColor"/></svg><span class="n">Mission control</span><span class="d">One bar along the bottom holds every menu; the lesson fills the screen above it.</span></button>
+    <button type="button" class="vp-opt" role="radio" data-view="cards" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="5" width="18" height="3" rx="1.5" fill="currentColor"/><rect x="12" y="11" width="40" height="17" rx="3" fill="currentColor" opacity=".6"/><rect x="56" y="13" width="5" height="13" rx="2" fill="currentColor" opacity=".25"/><rect x="3" y="13" width="5" height="13" rx="2" fill="currentColor" opacity=".25"/><rect x="1" y="32" width="62" height="11" fill="currentColor"/></svg><span class="n">Flight cards</span><span class="d">One part of a lesson at a time: the idea, the demo, each board. Step with ◂ ▸ or the arrow keys.</span></button>
+    <button type="button" class="vp-opt" role="radio" data-view="hud" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="5" width="18" height="3" rx="1.5" fill="currentColor"/><rect x="5" y="11" width="54" height="23" rx="2" fill="currentColor" opacity=".4"/><rect x="1" y="37" width="62" height="6" fill="currentColor"/><path d="M29 33l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="n">Heads-up</span><span class="d">A slim bar; the menu slides up from it when you want it.</span></button>
+    <button type="button" class="vp-opt" role="radio" data-view="classic" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="5" width="26" height="4" rx="2" fill="currentColor"/><rect x="5" y="12" width="54" height="6" rx="2" fill="currentColor" opacity=".7"/><rect x="5" y="21" width="54" height="4" rx="2" fill="currentColor" opacity=".45"/><rect x="5" y="28" width="54" height="15" rx="2" fill="currentColor" opacity=".25"/></svg><span class="n">Classic</span><span class="d">Menus on top, the lesson scrolling below, as before.</span></button>
+  </div>
+  <p class="vp-phone">Phone layout: the scenes and lessons are under ☰ Menu, and ◂ ▸ step through them. Turn the phone sideways for wider boards. Pick a colour scheme below.</p>
+  <label class="vp-fit"><input type="checkbox" id="view-fit" checked> Fit the demo to the screen</label>
+  <div class="vp-row"><span class="lbl">Detail</span><button type="button" data-rwmode="b" aria-pressed="false">Simple</button><button type="button" data-rwmode="n" aria-pressed="false" hidden>Normal</button><button type="button" data-rwmode="a" aria-pressed="false">Advanced</button><button type="button" data-rwmode="x" aria-pressed="false" hidden>Expert</button></div>
+  <div class="vp-row vp-theme"><span class="lbl">Theme</span>
+    <div class="vp-themes" role="radiogroup" aria-label="Theme">
+      <button type="button" class="vp-th" role="radio" data-theme="console" aria-checked="true" style="--a:#01030a;--b:#3d7fe6;--c:#8ccfff;--d:#3a3aa6"><i></i><span>Console blue<small>dark · backlit blues</small></span></button>
+      <button type="button" class="vp-th" role="radio" data-theme="classic" aria-checked="false" style="--a:#000;--b:#ff9966;--c:#ffcc66;--d:#cc99cc"><i></i><span>Classic<small>dark · peach, gold, lavender</small></span></button>
+      <button type="button" class="vp-th" role="radio" data-theme="terminal" aria-checked="false" style="--a:#07090d;--b:#5cc98e;--c:#58b9c9;--d:#9c8ae0"><i></i><span>Terminal<small>dark · grey, green, cyan</small></span></button>
+      <button type="button" class="vp-th" role="radio" data-theme="nebula" aria-checked="false" style="--a:#0a0614;--b:#b596ff;--c:#ee8fd3;--d:#6fd7ea"><i></i><span>Nebula<small>dark · purple, pink</small></span></button>
+      <button type="button" class="vp-th" role="radio" data-theme="phosphor" aria-checked="false" style="--a:#030806;--b:#3dff8a;--c:#45e3d6;--d:#b8ff5c"><i></i><span>Phosphor<small>dark · terminal green</small></span></button>
+      <button type="button" class="vp-th" role="radio" data-theme="glacier" aria-checked="false" style="--a:#060b16;--b:#5b8dff;--c:#8fc6ff;--d:#4fd8ff"><i></i><span>Glacier<small>dark · blue, light blue</small></span></button>
+      <button type="button" class="vp-th" role="radio" data-theme="paper" aria-checked="false" style="--a:#d8d4cb;--b:#0b3d91;--c:#fc3d21;--d:#0e7c86"><i></i><span>Paper<small>light · warm grey</small></span></button>
+      <button type="button" class="vp-th" role="radio" data-theme="dawn" aria-checked="false" style="--a:#ccd2db;--b:#1c67e3;--c:#0a86a0;--d:#5d55d6"><i></i><span>Dawn<small>light · cool grey</small></span></button>
+    </div></div>
+  <div class="vp-row"><span class="lbl">Look</span><button type="button" class="vp-skin" data-skin="astro" aria-pressed="false">PQC Wonderland</button><button type="button" class="vp-skin" data-skin="wonder" aria-pressed="false">Down the Rabbit Hole</button></div>
+  <p class="vp-credit">Created by <strong>Ridley DiSiena</strong> · <a href="https://github.com/RidleyDiSiena">github.com/RidleyDiSiena</a> · <a href="https://ridleydisiena.github.io/spaced-research-ledger/">Spaced Research Ledger</a> · <a href="credits.html">Credits &amp; sources</a></p>
+</div>
+
+

@@ -34,11 +34,12 @@ is left out on purpose.
 
 ## 2. Mobile-friendly skin
 
-Done 2026-10-31 for the astronaut skin: phones (under 640 px wide, or short and sideways) get one layout, the heads-up bar,
-with the colour schemes under the gear and a side-sheet drawer when held sideways. The page also gained the doctype and
-viewport tag it was missing, without which phones drew it as a shrunk desktop page. Still to do:
+Redone 2026-12-10: the page has one layout, the left menu, in Blue or Classic (the gear, the four other views and the six
+other themes are retired; their code is in deprecated/). Phones (under 640 px wide, or short and sideways) get the mobile
+version: a top bar with ☰ Menu, the section's name and ◂ ▸, and the menu as a drawer from the left whose foot holds Blue /
+Classic and "Full website". Full website (stored as pqc-layout) lays the page out 1280 px wide, zoomed out, with a "Mobile
+version" button to go back; a computer screen never shows either button. Still to do:
 
-- The Wonderland skin on phones (phones show the astronaut skin for now; the saved skin is kept for larger screens).
 - Testing on real devices (checked so far in 390×844 and 844×390 frames in desktop Chrome).
 - Busy scenes still stack tall settings rows in portrait (Key encapsulation's is about 190 px).
 
